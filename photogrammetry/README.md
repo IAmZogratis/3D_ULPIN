@@ -125,8 +125,27 @@ The **SVAMITVA Scheme** (Survey of Villages and Mapping with Improvised Technolo
 ### A. Start a NodeODM worker
 
 ```bash
-docker run -d --name nodeodm -p 3000:3000 opendronemap/nodeodm
+docker compose up -d nodeodm                    # CPU, any machine
+docker compose --profile gpu up -d nodeodm-gpu  # NVIDIA GPU (NVIDIA Container Toolkit required)
 ```
+
+Run one of them. Both listen on `127.0.0.1:3000`; point the API elsewhere with `NODEODM_URL`
+(and `NODEODM_TOKEN` if the worker requires one).
+
+### Processing profiles: pick what your hardware can handle
+
+| Profile | For | Surfaces | Mesh / 3D Tiles | RAM for 100 x 12 MP photos |
+|---|---|---|---|---|
+| `lite` | Laptops, integrated graphics | 20 cm DEM, 10 cm orthophoto | no / no | ~4 GB |
+| `standard` | Most desktops | 10 cm DEM, 5 cm orthophoto | yes / no | ~7 GB |
+| `high` | Workstations | 5 cm DEM, 3 cm orthophoto | yes / yes | ~15 GB |
+| `ultra` | Servers, GPU workers | 2.5 cm DEM, 2 cm orthophoto, classified point cloud | yes / yes | ~34 GB |
+
+Memory estimates follow OpenDroneMap's published sizing (about 16 GB for 250 photos at default
+quality) and scale with photo count and megapixels. `--profile auto` (the default) reads the
+worker's RAM and cores and picks the best profile that fits with 15 % headroom; any profile can be
+forced. The GPU worker speeds up feature extraction and dense matching; it does not change what a
+profile produces. Every profile keeps the DSM and DTM the building extractor needs.
 
 ### B. Run a survey end to end
 
@@ -135,7 +154,8 @@ pip install -r requirements.txt
 python -m photogrammetry.run_survey \
     --images /path/to/drone/photos \
     --out runs/my-survey \
-    --city bengaluru
+    --city bengaluru \
+    --profile auto          # or lite / standard / high / ultra
 ```
 
 Steps: photos are uploaded to NodeODM in batches; Structure-from-Motion and
