@@ -192,10 +192,13 @@ class ODMClient:
             raise ODMError(f"Photogrammetry needs at least 2 overlapping photos, got {n_images}")
 
         payload = self.create_task_payload(name, options)
+        # NodeODM parses /task/new/init with multer, which reads multipart/form-data
+        # only: a urlencoded body is silently ignored and the task runs with defaults
+        # (no DSM/DTM). Send the fields as multipart parts.
         resp = self.http.post(
             self._url("/task/new/init"),
             params=self._params(),
-            data={"name": payload["name"], "options": json.dumps(payload["options"])},
+            files={"name": (None, payload["name"]), "options": (None, json.dumps(payload["options"]))},
             timeout=self.timeout_s,
         )
         uuid = self._json(resp)["uuid"]

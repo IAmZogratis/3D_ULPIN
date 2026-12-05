@@ -68,7 +68,10 @@ def test_create_task_uploads_in_batches_and_commits(tmp_path):
     assert uploads == [2, 2, 1]
     init_kw = session.calls[0][2]
     assert init_kw["params"] == {"token": "t"}
-    opts = {o["name"]: o["value"] for o in json.loads(init_kw["data"]["options"])}
+    # NodeODM only parses multipart/form-data here; a urlencoded body is ignored.
+    assert "data" not in init_kw
+    assert init_kw["files"]["name"] == (None, "s")
+    opts = {o["name"]: o["value"] for o in json.loads(init_kw["files"]["options"][1])}
     assert opts["dsm"] is True and opts["dtm"] is True
 
 
