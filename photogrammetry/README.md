@@ -174,7 +174,30 @@ the intermediate masks as GeoTIFFs.
 A public test set: `https://github.com/OpenDroneMap/odm_data_toledo` (87 DJI
 photos of a church and houses).
 
-### C. Limits to state honestly
+### C. Jobs API (what the web UI uses)
+
+Start the backend (`uvicorn backend.api.main:app`) with a worker running, then:
+
+```bash
+curl localhost:8000/api/drone/hardware?images=87          # worker capacity + recommended profile
+curl -F photos=@IMG_0001.JPG -F photos=@IMG_0002.JPG ... \
+     -F name="Ward 12" -F city=bengaluru -F profile=standard \
+     localhost:8000/api/drone/jobs                          # upload and start
+curl localhost:8000/api/drone/jobs/<id>                    # status, progress, ODM log tail
+curl localhost:8000/api/drone/jobs/<id>/buildings.geojson  # footprints
+curl -X POST localhost:8000/api/drone/jobs/<id>/extract \
+     -H 'Content-Type: application/json' -d '{"min_height_m": 3.5}'   # re-tune without reprocessing
+curl -X POST localhost:8000/api/drone/jobs/<id>/publish    # show the buildings in the 3D viewer
+```
+
+Jobs live in `runs/<id>/` (`ULPIN_RUNS_DIR` to move it) and survive restarts: a job waiting on
+NodeODM re-attaches to its task. `ULPIN_SAMPLE_DATASETS=/path/to/datasets` exposes server-side photo
+folders (one sub-folder per dataset) through `POST /api/drone/jobs/from-sample`, so a demo does not
+have to upload hundreds of megabytes through the browser. Limits: `ULPIN_MAX_PHOTOS` (default 2000),
+`ULPIN_MAX_PHOTO_MB` (default 80). Large uploads are spooled to `TMPDIR`; point it at a disk, not a
+RAM-backed `/tmp`.
+
+### D. Limits to state honestly
 
 - Footprints are roof outlines seen from above; eaves overhang the walls.
 - Floor counts are inferred from height (4 m ground floor, 3 m above) unless a plan supplies them.

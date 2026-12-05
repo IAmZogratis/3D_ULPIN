@@ -82,3 +82,9 @@ def test_cli_auto_profile_uses_worker_capacity(tmp_path):
     assert choose_profile("auto", small, images).id == "lite"
     assert choose_profile("auto", big, images).id == "high"
     assert choose_profile("ultra", small, images).id == "ultra"      # explicit choice always wins
+
+
+def test_busy_worker_warns_but_still_fits():
+    rec = recommend_profile(87, 16, 8, available_memory_gb=3.0)
+    std = next(v for v in rec["profiles"] if v["id"] == "standard")
+    assert std["fits"] and any("free right now" in n for n in std["notes"])

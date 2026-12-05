@@ -111,8 +111,13 @@ def get_profile(profile_id: Optional[str]) -> ProcessingProfile:
 
 
 def recommend_profile(image_count: int, total_memory_gb: float, cpu_cores: int,
-                      megapixels: float = 12.0, has_gpu: bool = False) -> Dict[str, Any]:
-    """Best profile a worker can finish, plus a verdict for every profile."""
+                      megapixels: float = 12.0, has_gpu: bool = False,
+                      available_memory_gb: Optional[float] = None) -> Dict[str, Any]:
+    """Best profile a worker can finish, plus a verdict for every profile.
+
+    Fit is judged on total memory (a worker's steady state). When the worker is
+    busy right now, `available_memory_gb` only adds a warning.
+    """
     budget = total_memory_gb * MEMORY_HEADROOM
     verdicts = []
     best = None
@@ -127,6 +132,9 @@ def recommend_profile(image_count: int, total_memory_gb: float, cpu_cores: int,
         fits = not reasons
         if fits and p.gpu_recommended and not has_gpu:
             reasons.append("runs, but slowly without an NVIDIA GPU worker")
+        if fits and available_memory_gb is not None and need > available_memory_gb:
+            reasons.append(f"only {available_memory_gb:.1f} GB free right now; close other work "
+                           "or wait for queued jobs")
         verdicts.append({"id": pid, "label": p.label, "fits": fits, "estimated_memory_gb": need,
                          "notes": reasons})
         if fits:
@@ -136,19 +144,22 @@ def recommend_profile(image_count: int, total_memory_gb: float, cpu_cores: int,
         "fits_any": best is not None,
         "profiles": verdicts,
         "inputs": {"image_count": image_count, "megapixels": megapixels,
-                   "total_memory_gb": round(total_memory_gb, 1), "cpu_cores": cpu_cores, "has_gpu": has_gpu},
+                   "total_memory_gb": round(total_memory_gb, 1), "cpu_cores": cpu_cores, "has_gpu": has_gpu,
+                   "available_memory_gb": available_memory_gb},
     }
 
 
 def detect_local_hardware() -> Dict[str, Any]:
     """What this machine has: RAM, cores, NVIDIA GPUs. Used when the worker is local."""
     mem_gb = 0.0
+    avail_gb: Optional[float] = None
     try:
         with open("/proc/meminfo") as fh:
             for line in fh:
                 if line.startswith("MemTotal:"):
                     mem_gb = int(line.split()[1]) / 1024 / 1024
-                    break
+                elif line.startswith("MemAvailable:"):
+                    avail_gb = round(int(line.split()[1]) / 1024 / 1024, 1)
     except OSError:
         try:
             mem_gb = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024 ** 3
@@ -171,6 +182,7 @@ def detect_local_hardware() -> Dict[str, Any]:
         "platform": platform.system(),
         "cpu_cores": os.cpu_count() or 1,
         "total_memory_gb": round(mem_gb, 1),
+        "available_memory_gb": avail_gb,
         "gpus": gpus,
         "cuda_capable": bool(gpus),
     }
