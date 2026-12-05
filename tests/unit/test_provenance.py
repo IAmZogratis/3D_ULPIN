@@ -283,3 +283,21 @@ def test_ifc_reader_provenance(tmp_path, ledger):
     assert prov.source_id == "test_ifc_json_1"
     assert prov.data_provenance == "PROXY"
     assert ledger.get("test_ifc_json_1") is not None
+
+
+def test_vector_without_crs_is_assumed_wgs84_and_reprojected(tmp_path):
+    """A lon/lat file with no CRS must be reprojected, not relabelled as the target CRS."""
+    import pytest
+    gpd = pytest.importorskip("geopandas")
+    from shapely.geometry import Point
+    from backend.ingestion.gis_reader import GISReader
+
+    path = tmp_path / "nocrs.shp"
+    gpd.GeoDataFrame({"name": ["a"]}, geometry=[Point(77.5946, 12.9716)], crs=None).to_file(path)
+    assert not path.with_suffix(".prj").exists()
+
+    data, prov = GISReader().read_vector(str(path), source_id="nocrs", data_provenance="REAL",
+                                         target_crs="EPSG:32643")
+    x, y = data.geometry.iloc[0].x, data.geometry.iloc[0].y
+    assert abs(x - 781481.0) < 1 and abs(y - 1435426.4) < 1     # metres, not degrees
+    assert "assumed" in prov.notes and "EPSG:32643" in prov.notes

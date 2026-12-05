@@ -107,15 +107,21 @@ class GISReader:
 
         gdf = gpd.read_file(path)
 
-        # Determine input CRS
-        src_crs = gdf.crs.to_string() if gdf.crs else "UNKNOWN"
+        # Determine input CRS. A file without one is taken as WGS84 lon/lat (the
+        # GeoJSON default) and then reprojected like any other input; stamping
+        # the target CRS on it directly would mislabel lon/lat as e.g. UTM metres.
+        if gdf.crs is None:
+            gdf = gdf.set_crs("EPSG:4326")
+            src_crs = "EPSG:4326 (assumed: file has no CRS)"
+        else:
+            src_crs = gdf.crs.to_string()
 
-        # Reproject to target CRS if needed
-        if gdf.crs is not None and gdf.crs.to_string() != CRS(target_crs).to_string():
+        if gdf.crs.to_string() != CRS(target_crs).to_string():
             gdf = gdf.to_crs(target_crs)
-        elif gdf.crs is None:
-            # Assume WGS84 if not specified (common for plain GeoJSON)
-            gdf = gdf.set_crs(target_crs, allow_override=True)
+            transform_note = f"reprojected from {src_crs} to {target_crs}"
+        else:
+            transform_note = f"source CRS {src_crs}"
+        notes = f"{notes}; {transform_note}" if notes else transform_note
 
         record = ProvenanceRecord(
             source_id=source_id,

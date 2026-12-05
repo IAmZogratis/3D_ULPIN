@@ -4,8 +4,7 @@ Extracts GPS coordinates, altitude (MSL and AGL), gimbal angles,
 and optical camera parameters for photogrammetric reconstruction.
 """
 from dataclasses import dataclass, field
-from typing import Optional, Dict, Any, List
-import math
+from typing import Optional, Dict, Any
 from PIL import Image, ExifTags
 
 @dataclass

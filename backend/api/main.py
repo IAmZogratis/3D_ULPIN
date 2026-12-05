@@ -5,6 +5,15 @@ Exposes the 7 core cadastral REST endpoints conforming strictly to docs/contract
 import os
 import json
 import logging
+
+# Read .env before any module that looks at the environment at import time
+# (CORS_ORIGINS, NODEODM_URL, ULPIN_* settings). Real environment variables win.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env"), override=False)
+except ImportError:  # python-dotenv is in requirements.txt; tolerate its absence
+    pass
+
 import trimesh
 import numpy as np
 from contextlib import asynccontextmanager
@@ -165,11 +174,15 @@ app = FastAPI(
 
 from fastapi.staticfiles import StaticFiles
 
+# CORS: the frontend sends no cookies or auth headers, so credentials stay off.
+# "*" with credentials on would let any website make credentialed calls.
+# Restrict origins in production with CORS_ORIGINS="https://app.example.org,https://other".
+_cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -217,6 +230,12 @@ except ImportError as exc:
 @app.get("/", include_in_schema=False)
 def root():
     return RedirectResponse(url="/docs")
+
+
+@app.get("/audit/verify", summary="Verify the hash-chained audit log")
+def verify_audit_log():
+    """Recomputes every audit-log hash; reports the first row that was altered, if any."""
+    return get_registry_store().verify_audit_chain()
 
 
 @app.get("/health", summary="Health check endpoint")
