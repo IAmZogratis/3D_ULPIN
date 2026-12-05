@@ -3091,3 +3091,30 @@ box footprint and a fixed 36 m / 48 m roof; `ODMClient` never sent a request. Ou
 
 ### Status
 Complete.
+
+---
+
+## Entry 0087 — 2026-12-05 18:40 IST
+
+### Type
+CHANGE — PROCESSING PROFILES (lite / standard / high / ultra) AND CPU / GPU WORKERS
+
+### Context & Goal
+Photogrammetry cost depends on the machine. A user whose hardware cannot run full quality must be
+able to pick a lighter category; others can pick heavier ones.
+
+### Changes
+1. `photogrammetry/profiles.py`: four profiles, each a complete set of ODM options (all verified
+   against NodeODM 3.6.2 `/options`) that always keeps DSM + DTM; a memory model calibrated on ODM's
+   published sizing; `recommend_profile` picks the best fit (15 % headroom) and explains every verdict;
+   local hardware detection (RAM, cores, NVIDIA GPUs via nvidia-smi).
+2. `run_survey.py`: `--profile auto|lite|standard|high|ultra` (replaces `--fast`); `auto` sizes against
+   the worker's `/info`; per-profile extraction tuning (e.g. coarser simplification on lite).
+3. `docker-compose.yml`: `nodeodm` (CPU) and `nodeodm-gpu` (NVIDIA, `--profile gpu`), loopback only.
+4. README: profile table and worker setup.
+
+### Tests
+`test_profiles.py`: option names, ordering, recommendation matrix, GPU note, CLI auto choice.
+
+### Status
+Complete.
