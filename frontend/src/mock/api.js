@@ -356,12 +356,7 @@ export async function resolveRID(rid, include_geometry = false) {
   }
 
   // Search across pilot buildings
-  const allBuildings = [
-    ...bengaluruBuildings,
-    ...mumbaiBuildings,
-    ...netherlandsBuildings,
-    ...singaporeBuildings
-  ];
+  const allBuildings = await loadAllPilotBuildings();
 
   for (const b of allBuildings) {
     if (b.canonical_rid === rid || b.building_id === rid || b.prototype_3d_id === rid) {
@@ -511,12 +506,7 @@ export async function getSpatialCover(bbox, { cls, data_provenance, lod = 'B' } 
 
   await delay(100);
 
-  const allBuildings = [
-    ...bengaluruBuildings,
-    ...mumbaiBuildings,
-    ...netherlandsBuildings,
-    ...singaporeBuildings
-  ];
+  const allBuildings = await loadAllPilotBuildings();
 
   const features = allBuildings.map(b => ({
     type: 'Feature',

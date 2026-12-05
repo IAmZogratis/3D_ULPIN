@@ -553,6 +553,21 @@ class RegistryStore:
             conn.commit()
             return this_hash
 
+    def list_audit_entries(self, rid: str, action_prefix: Optional[str] = None,
+                           limit: int = 200) -> List[Dict[str, Any]]:
+        """Audit-log rows for one record, newest first."""
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            if action_prefix:
+                cursor.execute("""SELECT * FROM audit_log WHERE rid = ? AND action LIKE ?
+                                  ORDER BY log_id DESC LIMIT ?;""", (rid, action_prefix + "%", limit))
+            else:
+                cursor.execute("SELECT * FROM audit_log WHERE rid = ? ORDER BY log_id DESC LIMIT ?;",
+                               (rid, limit))
+            return [{"log_id": r["log_id"], "rid": r["rid"], "action": r["action"], "actor": r["actor"],
+                     "finding_id": r["finding_id"], "payload": json.loads(r["payload_json"]),
+                     "this_hash": r["this_hash"], "created_at": r["created_at"]} for r in cursor.fetchall()]
+
     def verify_audit_chain(self) -> Dict[str, Any]:
         """Recompute every audit-log hash. Any edited, inserted or deleted row breaks the chain."""
         with self._get_connection() as conn:

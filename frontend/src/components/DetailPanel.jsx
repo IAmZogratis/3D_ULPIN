@@ -836,12 +836,18 @@ export default function DetailPanel({
   onEnterInterior,
   isCollapsed,
   onToggleCollapse,
-  _onOpenValidationConsole,
+  onOpenValidationConsole,
   onOpenStrata,
   _onOpenExport,
   onReturnToEarth,
   onCitySelect
 }) {
+  // Stored tier results win over the summary field when they disagree: a FAIL
+  // in any tier is never shown as VALID.
+  const tierStatuses = (building?.tier_results || []).map(t => t.status);
+  const shownStatus = tierStatuses.includes('FAIL') ? 'INVALID'
+    : tierStatuses.includes('WARN') ? 'REVIEW'
+    : building?.validation_status;
   const [activeTab, setActiveTab] = useState('floors');
   const [filterQuery, setFilterQuery] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
@@ -1103,9 +1109,19 @@ export default function DetailPanel({
               </div>
               <div>
                 <div style={{ fontSize: '9px', color: '#71717a' }}>Validation Status</div>
-                <div style={{ fontSize: '11px', fontWeight: 600, color: '#10b981', marginTop: '2px' }}>
-                  ● ISO 19152 Valid
-                </div>
+                <button
+                  type="button"
+                  onClick={onOpenValidationConsole}
+                  disabled={!onOpenValidationConsole}
+                  title="Open the validation console: runs the checks and records examiner decisions"
+                  style={{
+                    fontSize: '11px', fontWeight: 600, marginTop: '2px', padding: 0, background: 'none', border: 0,
+                    cursor: onOpenValidationConsole ? 'pointer' : 'default', textAlign: 'left',
+                    color: { VALID: '#10b981', REVIEW: '#f59e0b', INVALID: '#ef4444' }[shownStatus] || '#94a3b8',
+                  }}
+                >
+                  ● {shownStatus || 'Not validated'} · Review ›
+                </button>
               </div>
               <div>
                 <div style={{ fontSize: '9px', color: '#71717a' }}>Ground Elevation</div>

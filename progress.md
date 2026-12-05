@@ -3340,3 +3340,40 @@ both new tests reject it. 234 tests pass.
 
 ### Status
 Complete.
+
+---
+
+## Entry 0095 — 2026-12-05 23:35 IST
+
+### Type
+FIX — CITY SELECTION CRASH, SILENT PASS IN THE VALIDATION CONSOLE, UNDEFINED REFERENCES
+
+### Findings and fixes
+1. `App.jsx` read `selected` (undefined; the state is `selectedBuilding`) whenever the city changed:
+   choosing a city or a search result in another city blanked the whole app (ReferenceError,
+   introduced in a1bb457). Fixed.
+2. `oxlint` had no browser environment and no `no-undef`, so this class of bug passed lint. Enabled;
+   it found three more: `mock/api.js` offline fallbacks used removed globals (`bengaluruBuildings`
+   etc.; now `loadAllPilotBuildings()`), `App.jsx` called the nonexistent `setShowAtlas` (dead prop
+   removed), `WorkbenchCockpit` called the nonexistent `setDropdownOpen` in a hidden dead block
+   (removed).
+3. Validation console: without stored tier results every building showed T0–T4 PASS with nothing
+   run ("zero silent PASS" was violated by the console itself); a clicked finding got an invented
+   explain object (confidence 0.94, evidence EV-001, "spatial conflict"); examiner actions lived only
+   in React state under a hard-coded "EXAMINER-OFFICER-401". Now: the console runs
+   `POST /api/validation/run` and maps the real checks to T0–T2 (T3/T4 UNVERIFIABLE with the reason;
+   unreachable backend -> all UNVERIFIABLE); passed checks are listed; explain shows only recorded
+   fields; actions go to `POST /api/examiner/actions` (hash-chained audit log; override needs a
+   justification) and the trail comes from `GET /api/examiner/actions`.
+4. Detail panel: "● ISO 19152 Valid" was hard-coded green for every building. Now the real status
+   (a FAIL in stored tier results is never shown as VALID) and it opens the console, which was
+   reachable only from the conflict-workflow demo.
+
+### Verification
+Playwright: search -> select -> console -> accept a finding; the decision appears in
+`/api/examiner/actions` with its hash. De Rotterdam (no stored tiers) shows live checks, T2 FAIL
+from the validator, T3/T4 UNVERIFIABLE. `npm test` 10/10, `oxlint` clean with no-undef, build OK;
+backend tests pass.
+
+### Status
+Complete.
