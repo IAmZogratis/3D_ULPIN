@@ -14,16 +14,15 @@ import VerticalStrataExplorer from './components/VerticalStrataExplorer.jsx';
 import OpenAPISandboxModal from './components/OpenAPISandboxModal.jsx';
 import CadastreExportModal from './components/CadastreExportModal.jsx';
 import PhotogrammetryPage  from './components/PhotogrammetryPage.jsx';
+import { QUALITY_PRESETS, detectQuality, resolveQuality, saveQualityChoice } from './utils/graphicsQuality.js';
 import { getBuildings, getParcels, getAllPilotDataAsync, ALL_FALLBACK_PARCELS } from './mock/api.js';
 
-// Read quality preset from URL — mirrors the same logic in CesiumViewer.jsx so
-// DEFAULT_LAYERS.tileset3d is consistent with what CesiumViewer initializes.
-const _appQuality = new URLSearchParams(window.location.search).get('quality');
-const _osmDefault = _appQuality === 'balanced' ? false : true; // high (default) → true
+// Graphics quality decides which heavy layers start on (Google 3D mesh, OSM buildings).
+const INITIAL_QUALITY = resolveQuality();
 
 const DEFAULT_LAYERS = {
-  google3d:    true,
-  tileset3d:   _osmDefault, // `high`: true (original); `balanced`: false (perf opt-in)
+  google3d:    QUALITY_PRESETS[INITIAL_QUALITY.id].google3d,
+  tileset3d:   QUALITY_PRESETS[INITIAL_QUALITY.id].osmDefault,
   shadows:     false,
   parcels:     true,
   buildings:   true,
@@ -74,6 +73,18 @@ export default function App() {
   const [loading, setLoading]             = useState(false);
   const [selectedBuilding, setSelected]   = useState(null);
   const [layers, setLayers]               = useState(DEFAULT_LAYERS);
+  const [quality, setQuality]             = useState(INITIAL_QUALITY);
+
+  // User picked a graphics preset (or Auto): remember it, apply it live, and
+  // switch the heavy layers to that preset's defaults.
+  const handleQualityChange = useCallback((choice) => {
+    saveQualityChoice(choice);
+    const detected = detectQuality();
+    const id = choice === 'auto' ? detected.id : choice;
+    setQuality({ id, choice, source: choice === 'auto' ? 'auto' : 'saved', detected });
+    setLayers(prev => ({ ...prev, google3d: QUALITY_PRESETS[id].google3d,
+                         tileset3d: QUALITY_PRESETS[id].osmDefault }));
+  }, []);
   const [explodedFloor, setExplodedFloor] = useState(null);
   const [showPhotogrammetryPage, setShowPhotogrammetryPage] = useState(false);
   const [cityBanner, setCityBanner]       = useState(null);
@@ -322,6 +333,8 @@ export default function App() {
           onOpenExport={() => setShowExport(true)}
           onOpenAtlas={() => setShowAtlas(true)}
           onOpenPhotogrammetry={() => setShowPhotogrammetryPage(true)}
+          quality={quality}
+          onQualityChange={handleQualityChange}
           allBuildings={allBuildings}
           onSelectBuilding={handleBuildingSelectFromSearch}
         />
@@ -359,6 +372,8 @@ export default function App() {
               interiorMode={interiorActive}
               currentFloorIdx={currentFloorIdx}
               onCameraControlsReady={handleCameraControlsReady}
+              quality={quality.id}
+              paused={showPhotogrammetryPage}
             />
           </Suspense>
         )}

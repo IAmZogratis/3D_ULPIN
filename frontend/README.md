@@ -1,16 +1,43 @@
-# React + Vite
+# Tesseract frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite + CesiumJS client for the 3D ULPIN cadastre: the globe, pilot cities, vertical
+property volumes, and the drone photogrammetry studio.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev          # http://localhost:5173, expects the API on http://localhost:8000
+npm run build        # production bundle in dist/
+npm test             # unit tests (node --test, no extra dependencies)
+npm run lint         # oxlint
+```
 
-## React Compiler
+## Configuration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Set these in `frontend/.env.local` (never commit it):
 
-## Expanding the Oxlint configuration
+| Variable | Purpose |
+|---|---|
+| `VITE_BACKEND_URL` | API base URL (default `http://localhost:8000`) |
+| `VITE_CESIUM_ION_TOKEN` | Cesium ion token for terrain, imagery and the Google 3D mesh via ion |
+| `VITE_GOOGLE_MAPS_API_KEY` | Optional: stream Google Photorealistic 3D Tiles directly |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Graphics quality
+
+The globe runs on any GPU. The **Graphics** button (bottom left) offers four presets:
+
+| Preset | For | What changes |
+|---|---|---|
+| Low | Integrated/old GPUs, software rendering, battery | Resolution capped at 1x DPR, coarse terrain, Google 3D mesh off (not even downloaded), no MSAA/HDR/water |
+| Balanced | Laptops, mid-range and mobile GPUs | Google mesh at reduced detail, DPR capped at 1.5, no MSAA |
+| High | Dedicated GPUs | Full resolution, Google mesh, 2x MSAA, HDR, water |
+| Ultra | High-end GPUs | Sharpest terrain and mesh, 4x MSAA, larger tile caches |
+
+**Auto** (the default) reads the GPU name from WebGL plus device memory and core count:
+software renderers get Low, integrated and mobile GPUs Balanced, dedicated GPUs High. Ultra is
+never chosen automatically. Changes apply immediately, without reloading, and are remembered per
+device. `?quality=low|balanced|high|ultra` in the URL overrides the saved choice (handy for demos
+and testing). The menu shows the average time to draw a frame, so the effect of a preset is visible.
+
+While the full-screen photogrammetry studio is open, the globe stops rendering.

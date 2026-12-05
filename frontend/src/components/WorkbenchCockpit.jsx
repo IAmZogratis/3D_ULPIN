@@ -1,4 +1,5 @@
 import CitySelector from './CitySelector.jsx';
+import GraphicsMenu from './GraphicsMenu.jsx';
 import BuildingSearchQuery from './BuildingSearchQuery.jsx';
 
 export default function WorkbenchCockpit({
@@ -19,6 +20,8 @@ export default function WorkbenchCockpit({
   onOpenExport,
   sidebarOpen = false,
   onOpenPhotogrammetry,
+  quality,
+  onQualityChange,
   allBuildings = [],
   onSelectBuilding,
 }) {
@@ -257,8 +260,8 @@ export default function WorkbenchCockpit({
 
 
       {/* ── Bottom Controls ─────────────────────────────────────── */}
-      {/* Bottom Left: Layers Toggle Pill */}
-      <div style={{ position: 'fixed', left: 24, bottom: 20, zIndex: 90 }}>
+      {/* Bottom Left: Layers + Graphics quality */}
+      <div style={{ position: 'fixed', left: 24, bottom: 20, zIndex: 90, display: 'flex', gap: 8 }}>
         <button
           onClick={onToggleLayerPanel}
           style={{
@@ -283,6 +286,7 @@ export default function WorkbenchCockpit({
           </svg>
           <span>Layers</span>
         </button>
+        {quality && <GraphicsMenu quality={quality} onChange={onQualityChange} />}
       </div>
 
       {/* Bottom Center: Primary Action Pill — removed per user request */}
