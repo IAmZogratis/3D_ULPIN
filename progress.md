@@ -3502,3 +3502,26 @@ basement 917–920.5 m above its 916 m ground; NLD-BLD-00001 floor 44 ends 0.5 m
 
 ### Status
 Complete.
+
+---
+
+## Entry 0101 — 2026-12-06 00:50 IST
+
+### Type
+FIX — ROOT CAUSE OF THE DROPPED NODEODM CONNECTIONS; LIMITS FOR SHARED DEPLOYMENTS
+
+### Root cause (follow-up to 0097)
+The end-to-end job kept logging "Worker not answering (ConnectionError)" while NodeODM answered in
+3 ms. NodeODM (Node.js) closes idle keep-alive connections after ~5 s and jobs poll every 5 s, so a
+poll often reuses a connection the server has just closed: reproduced against the live worker, 4 of
+16 polls at 5 s intervals failed with RemoteDisconnected. `ODMClient`'s default session now retries
+idempotent GETs on a fresh connection (urllib3 Retry, GET only; uploads and commits are never
+retried): 0 of 16 failed. The resilience from 0097 stays as the second line of defence.
+
+### Limits
+`ULPIN_MAX_ACTIVE_JOBS` (default 3) and `ULPIN_MIN_FREE_DISK_GB` (default 5): new jobs are refused
+with a clear 400 when either is exceeded, and uploads stop if the disk runs low mid-upload, so a
+public deployment cannot be filled up. Documented in `.env.example` and the photogrammetry README.
+
+### Status
+Complete.
