@@ -17,11 +17,12 @@ except ImportError:  # python-dotenv is in requirements.txt; tolerate its absenc
 import trimesh
 import numpy as np
 from contextlib import asynccontextmanager
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Path, status
 from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 
 from backend.api.schemas import (
     AllocateRequest, AllocateResponse,
@@ -230,6 +231,32 @@ except ImportError as exc:
 @app.get("/", include_in_schema=False)
 def root():
     return RedirectResponse(url="/docs")
+
+
+class ExaminerActionRequest(BaseModel):
+    building_id: str = Field(..., min_length=1, max_length=120)
+    action: Literal["ACCEPT", "REJECT", "OVERRIDE"]
+    examiner: str = Field(..., min_length=2, max_length=80)
+    note: str = Field("", max_length=2000)
+    finding_id: Optional[str] = Field(None, max_length=200)
+    tier: Optional[str] = Field(None, max_length=8)
+
+
+@app.post("/api/examiner/actions", status_code=201, summary="Record an examiner decision on a finding")
+def record_examiner_action(req: ExaminerActionRequest):
+    """Appends the decision to the hash-chained audit log. Overrides need a justification."""
+    if req.action == "OVERRIDE" and len(req.note.strip()) < 10:
+        raise HTTPException(status_code=422, detail="A statutory override needs a justification of at least 10 characters")
+    store = get_registry_store()
+    this_hash = store.append_audit_log(
+        rid=req.building_id, action=f"EXAMINER_{req.action}", actor=req.examiner.strip(),
+        payload={"note": req.note.strip(), "tier": req.tier}, finding_id=req.finding_id)
+    return store.list_audit_entries(req.building_id, "EXAMINER_", limit=1)[0] | {"this_hash": this_hash}
+
+
+@app.get("/api/examiner/actions", summary="Examiner decisions recorded for a building")
+def list_examiner_actions(building_id: str = Query(..., min_length=1, max_length=120)):
+    return get_registry_store().list_audit_entries(building_id, "EXAMINER_")
 
 
 @app.get("/audit/verify", summary="Verify the hash-chained audit log")

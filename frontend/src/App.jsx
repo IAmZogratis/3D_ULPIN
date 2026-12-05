@@ -245,7 +245,7 @@ export default function App() {
   const [prevCity, setPrevCity] = useState(city);
   if (city !== prevCity) {
     setPrevCity(city);
-    if (selected && selected.city !== city) {
+    if (selectedBuilding && selectedBuilding.city !== city) {
       setSelected(null);
     }
     setExplodedFloor(null);
@@ -380,7 +380,6 @@ export default function App() {
           onOpenStrata={() => setShowStrata(true)}
           onOpenSandbox={() => setShowSandbox(true)}
           onOpenExport={() => setShowExport(true)}
-          onOpenAtlas={() => setShowAtlas(true)}
           onOpenPhotogrammetry={() => setShowPhotogrammetryPage(true)}
           quality={quality}
           onQualityChange={handleQualityChange}

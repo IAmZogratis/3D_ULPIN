@@ -25,7 +25,6 @@ export default function WorkbenchCockpit({
   allBuildings = [],
   onSelectBuilding,
 }) {
-  const isOrbit = !city;
   const rightOffset = sidebarOpen ? 408 : 24;
 
   return (
@@ -287,63 +286,6 @@ export default function WorkbenchCockpit({
           <span>Layers</span>
         </button>
         {quality && <GraphicsMenu quality={quality} onChange={onQualityChange} />}
-      </div>
-
-      {/* Bottom Center: Primary Action Pill — removed per user request */}
-      <div style={{ display: 'none' }}>
-        {isOrbit ? (
-          <button
-            onClick={() => setDropdownOpen(prev => !prev)}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 8,
-              padding: '10px 24px', borderRadius: 999,
-              background: '#09090b',
-              border: '1px solid rgba(255, 255, 255, 0.22)',
-              color: '#ffffff',
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 13, fontWeight: 700,
-              letterSpacing: '0.5px', cursor: 'pointer',
-              boxShadow: '0 4px 24px rgba(0, 0, 0, 0.8)',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = '#18181b'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.45)'; e.currentTarget.style.transform = 'scale(1.03)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = '#09090b'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.22)'; e.currentTarget.style.transform = 'scale(1)'; }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="22" y1="12" x2="18" y2="12"/>
-              <line x1="6" y1="12" x2="2" y2="12"/>
-              <line x1="12" y1="6" x2="12" y2="2"/>
-              <line x1="12" y1="22" x2="12" y2="18"/>
-            </svg>
-            <span>SELECT PILOT CITY ▾</span>
-          </button>
-        ) : (
-          <button
-            onClick={onResetOrbit}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 8,
-              padding: '10px 22px', borderRadius: 999,
-              background: '#09090b',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
-              color: '#ffffff',
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 12, fontWeight: 600,
-              letterSpacing: '0.3px', cursor: 'pointer',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.6)',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.40)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)'; }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.85 }}>
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/>
-            </svg>
-            <span>RETURN TO GLOBE</span>
-          </button>
-        )}
       </div>
 
       {/* Bottom Right: Zoom & Orientation Controls */}

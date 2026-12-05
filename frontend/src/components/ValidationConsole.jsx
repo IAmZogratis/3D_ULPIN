@@ -1,44 +1,80 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { tiersFromReport, unreachableTiers } from '../utils/validationTiers.js';
+
+const BACKEND_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000';
+const EXAMINER_KEY = 'tesseract.examinerName';
 
 export default function ValidationConsole({ building, onClose, _onSelectExplain }) {
   const [activeTier, setActiveTier] = useState('T2');
   const [selectedFinding, setSelectedFinding] = useState(null);
-  const [examinerAction, setExaminerAction] = useState(null);
   const [overrideNote, setOverrideNote] = useState('');
+  const [examiner, setExaminer] = useState(() => {
+    try { return localStorage.getItem(EXAMINER_KEY) || ''; } catch { return ''; }
+  });
   const [actionHistory, setActionHistory] = useState([]);
+  const [actionError, setActionError] = useState('');
+  // Validation results keyed by building, so a stale run is never shown.
+  const [run, setRun] = useState({ id: null, tiers: null, error: '' });
+  const buildingId = building?.building_id;
+
+  useEffect(() => {
+    if (!buildingId || building?.tier_results) return undefined;
+    let live = true;
+    fetch(`${BACKEND_BASE_URL}/api/validation/run?building_id=${encodeURIComponent(buildingId)}`, { method: 'POST' })
+      .then(async r => {
+        if (!r.ok) throw new Error((await r.json().catch(() => null))?.detail || `HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(report => live && setRun({ id: buildingId, tiers: tiersFromReport(buildingId, report), error: '' }))
+      .catch(err => live && setRun({ id: buildingId, error: err.message,
+                                     tiers: unreachableTiers(buildingId, `Validation did not run: ${err.message}`) }));
+    fetch(`${BACKEND_BASE_URL}/api/examiner/actions?building_id=${encodeURIComponent(buildingId)}`)
+      .then(r => (r.ok ? r.json() : []))
+      .then(list => live && setActionHistory(list))
+      .catch(() => {});
+    return () => { live = false; };
+  }, [buildingId, building?.tier_results]);
 
   if (!building) return null;
 
-  const tiers = building.tier_results || [
-    { tier: 'T0', name: 'Data Integrity & Schema', status: 'PASS', findings: [] },
-    { tier: 'T1', name: 'Geometric 2-Manifold Validity', status: 'PASS', findings: [] },
-    { tier: 'T2', name: 'Cadastral Topology & Containment', status: 'PASS', findings: [] },
-    { tier: 'T3', name: 'Plan-vs-As-Built Hungarian Reconciliation', status: 'PASS', findings: [] },
-    { tier: 'T4', name: 'Administrative & Rights Consistency', status: 'PASS', findings: [] }
-  ];
+  const tiers = building.tier_results || (run.id === buildingId ? run.tiers : null);
+  const loading = !tiers;
 
   const evidence = building.evidence_sufficiency || {
-    available: ['E1 (Airborne LiDAR)', 'E2 (Exterior UAV)'],
-    required_for_full_pass: ['E1', 'E2', 'E3', 'E4'],
-    unverifiable_checks: ['Unit Interior Partition Alignment (requires E3 terrestrial scan)']
+    available: [building.source || 'Source not recorded'],
+    required_for_full_pass: [],
+    unverifiable_checks: ['Plan-vs-as-built reconciliation (no linked plan)', 'Rights consistency (no linked RRR records)'],
   };
 
   const explainObjects = building.explain_objects || [];
 
-  const handleAction = (action) => {
-    if (!overrideNote && action === 'OVERRIDE') {
-      alert('Statutory override requires an examiner justification note.');
+  const handleAction = async (action) => {
+    setActionError('');
+    if (examiner.trim().length < 2) {
+      setActionError('Enter your name as the examiner first.');
       return;
     }
-    const record = {
-      action,
-      examiner_id: 'EXAMINER-OFFICER-401',
-      timestamp: new Date().toISOString(),
-      note: overrideNote || `Finding ${action.toLowerCase()}ed by examiner.`
-    };
-    setExaminerAction(action);
-    setActionHistory(prev => [record, ...prev]);
-    setOverrideNote('');
+    if (action === 'OVERRIDE' && overrideNote.trim().length < 10) {
+      setActionError('A statutory override needs a justification of at least 10 characters.');
+      return;
+    }
+    try {
+      localStorage.setItem(EXAMINER_KEY, examiner.trim());
+    } catch { /* private mode */ }
+    try {
+      const r = await fetch(`${BACKEND_BASE_URL}/api/examiner/actions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ building_id: buildingId, action, examiner: examiner.trim(), note: overrideNote.trim(),
+                               finding_id: selectedFinding?.finding_id, tier: activeTier }),
+      });
+      const body = await r.json().catch(() => null);
+      if (!r.ok) throw new Error(body?.detail || `HTTP ${r.status}`);
+      setActionHistory(prev => [body, ...prev]);
+      setOverrideNote('');
+    } catch (err) {
+      setActionError(`Not recorded: ${err.message}`);
+    }
   };
 
   const getStatusBadge = (status) => {
@@ -105,7 +141,8 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
 
         {/* Tier Selector Tabs */}
         <div style={{ display: 'flex', gap: '6px', borderBottom: '1px solid var(--border)', paddingBottom: '8px', overflowX: 'auto' }}>
-          {tiers.map(t => (
+          {loading && <span style={{ fontSize: '12px', color: 'var(--text-secondary)', padding: '6px' }}>Running validation…</span>}
+          {(tiers || []).map(t => (
             <button
               key={t.tier}
               className={`btn ${activeTier === t.tier ? 'btn-primary' : 'btn-ghost'}`}
@@ -122,7 +159,7 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
         {/* Tier Content Details */}
         <div style={{ marginTop: '16px', maxHeight: '420px', overflowY: 'auto' }}>
           {(() => {
-            const curTier = tiers.find(t => t.tier === activeTier);
+            const curTier = (tiers || []).find(t => t.tier === activeTier);
             if (!curTier) return null;
 
             return (
@@ -134,16 +171,19 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
                   {getStatusBadge(curTier.status)}
                 </div>
 
+                {curTier.passed?.length > 0 && (
+                  <div style={{ marginBottom: '10px', fontSize: '12px', color: 'var(--text-secondary)' }}>
+                    {curTier.passed.map(c => (
+                      <div key={c.id} style={{ padding: '3px 0' }}>
+                        <span style={{ color: '#10b981', fontWeight: 600, marginRight: '6px' }}>PASS</span>
+                        {c.name}: {c.detail}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {curTier.findings?.length === 0 ? (
-                  <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-secondary)', background: 'rgba(255,255,255,0.02)', borderRadius: '8px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
-                      </svg>
-                    </div>
-                    <div style={{ fontSize: '13px', fontWeight: 500, color: '#f3f4f6' }}>All mathematical predicates satisfied in this tier</div>
-                    <div style={{ fontSize: '11px', marginTop: '4px' }}>ISO 19107 solid 2-manifold closed surface & volume conservation invariants verified.</div>
+                  <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-secondary)', background: 'rgba(255,255,255,0.02)', borderRadius: '8px', fontSize: '12px' }}>
+                    No open findings in this tier.
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -157,14 +197,12 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
                           cursor: 'pointer'
                         }}
                         onClick={() => {
+                          // Only what the finding actually contains; nothing invented.
                           const exp = explainObjects.find(e => e.finding_id === f.finding_id) || {
                             finding_id: f.finding_id,
                             finding_type: f.finding_type,
                             severity: f.severity,
-                            confidence: 0.94,
-                            rule: { rule_id: f.rule_id, description: f.message, tolerance: 'Statutory threshold', policy_reference: 'Cadastral Framework' },
-                            evidence: { evidence_ids: ['EV-001'], evidence_class: 'E1', sigma_measurement: 0.1, data_provenance: ['REAL'] },
-                            geometry_overlay: { magnitude: 'Spatial conflict detected' }
+                            rule: { rule_id: f.rule_id, description: f.message },
                           };
                           setSelectedFinding(exp);
                         }}
@@ -213,17 +251,21 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
                   <div style={{ color: 'var(--text-secondary)', fontSize: '11px' }}>Rule Violated</div>
                   <div className="mono" style={{ fontWeight: 600 }}>{selectedFinding.rule?.rule_id}</div>
                   <div style={{ fontSize: '11px', marginTop: '2px' }}>{selectedFinding.rule?.description}</div>
-                  <div style={{ marginTop: '4px', color: '#38bdf8', fontSize: '11px' }}>
-                    <strong>Policy Ref:</strong> {selectedFinding.rule?.policy_reference}
-                  </div>
+                  {selectedFinding.rule?.policy_reference && (
+                    <div style={{ marginTop: '4px', color: '#38bdf8', fontSize: '11px' }}>
+                      <strong>Policy Ref:</strong> {selectedFinding.rule.policy_reference}
+                    </div>
+                  )}
                 </div>
 
                 <div>
                   <div style={{ color: 'var(--text-secondary)', fontSize: '11px' }}>Evidence & Confidence</div>
-                  <div><strong>Evidence Class:</strong> {selectedFinding.evidence?.evidence_class}</div>
-                  <div><strong>Sigma Measurement:</strong> {selectedFinding.evidence?.sigma_measurement} m</div>
-                  <div><strong>Confidence:</strong> {(selectedFinding.confidence * 100).toFixed(1)}%</div>
-                  <div><strong>Discrepancy Magnitude:</strong> <span style={{ color: '#ef4444', fontWeight: 600 }}>{selectedFinding.geometry_overlay?.magnitude}</span></div>
+                  <div><strong>Evidence Class:</strong> {selectedFinding.evidence?.evidence_class ?? 'not recorded'}</div>
+                  <div><strong>Sigma Measurement:</strong> {selectedFinding.evidence?.sigma_measurement != null ? `${selectedFinding.evidence.sigma_measurement} m` : 'not recorded'}</div>
+                  <div><strong>Confidence:</strong> {selectedFinding.confidence != null ? `${(selectedFinding.confidence * 100).toFixed(1)}%` : 'not recorded'}</div>
+                  {selectedFinding.geometry_overlay?.magnitude && (
+                    <div><strong>Discrepancy Magnitude:</strong> <span style={{ color: '#ef4444', fontWeight: 600 }}>{selectedFinding.geometry_overlay.magnitude}</span></div>
+                  )}
                 </div>
               </div>
 
@@ -231,7 +273,7 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
               <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
                 <div style={{ fontWeight: 600, fontSize: '12px', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span>T5 Examiner Action Console:</span>
-                  {examinerAction && <span className="badge badge-valid">CURRENT: {examinerAction}</span>}
+                  {actionHistory[0] && <span className="badge badge-valid">LAST: {actionHistory[0].action.replace('EXAMINER_', '')}</span>}
                 </div>
 
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -257,10 +299,19 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
                   </button>
                 </div>
 
-                <div style={{ marginTop: '8px' }}>
+                <div style={{ marginTop: '8px', display: 'flex', gap: '8px' }}>
                   <input
                     type="text"
-                    placeholder="Enter statutory justification note for override..."
+                    placeholder="Examiner name"
+                    aria-label="Examiner name"
+                    className="input-search"
+                    style={{ width: '180px', fontSize: '11px', padding: '6px 10px' }}
+                    value={examiner}
+                    onChange={e => setExaminer(e.target.value)}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Note (required for a statutory override)..."
                     className="input-search"
                     style={{ width: '100%', fontSize: '11px', padding: '6px 10px' }}
                     value={overrideNote}
@@ -268,12 +319,16 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
                   />
                 </div>
 
+                {actionError && <div style={{ marginTop: '8px', fontSize: '11px', color: '#fca5a5' }}>{actionError}</div>}
                 {actionHistory.length > 0 && (
                   <div style={{ marginTop: '10px', fontSize: '11px' }}>
-                    <div style={{ color: 'var(--text-secondary)' }}>Audit Trail:</div>
-                    {actionHistory.map((h, i) => (
-                      <div key={i} className="mono" style={{ fontSize: '10px', color: 'var(--accent)', marginTop: '2px' }}>
-                        [{h.timestamp.slice(11, 19)}] {h.examiner_id}: {h.action} — {h.note}
+                    <div style={{ color: 'var(--text-secondary)' }}>Audit trail (hash-chained, server-side):</div>
+                    {actionHistory.map(h => (
+                      <div key={h.log_id} className="mono" style={{ fontSize: '10px', color: 'var(--accent)', marginTop: '2px' }}
+                           title={`hash ${h.this_hash}`}>
+                        [{h.created_at.slice(0, 19).replace('T', ' ')}] {h.actor}: {h.action.replace('EXAMINER_', '')}
+                        {h.payload?.tier ? ` (${h.payload.tier})` : ''}{h.payload?.note ? ` — ${h.payload.note}` : ''}
+                        {' '}#{h.this_hash.slice(0, 10)}
                       </div>
                     ))}
                   </div>
