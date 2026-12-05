@@ -3118,3 +3118,34 @@ able to pick a lighter category; others can pick heavier ones.
 
 ### Status
 Complete.
+
+---
+
+## Entry 0088 — 2026-12-05 18:50 IST
+
+### Type
+CHANGE — PHOTOGRAMMETRY JOBS API (upload, progress, cancel, results, publish)
+
+### Changes
+1. `photogrammetry/jobs.py`: background jobs with on-disk state (`runs/<id>/job.json`, atomic writes);
+   CREATED -> UPLOADING -> QUEUED -> PROCESSING -> DOWNLOADING -> EXTRACTING -> COMPLETED / FAILED /
+   CANCELED; ODM log tail and stage messages; cancel forwards to NodeODM; restart re-attaches to the
+   running ODM task instead of re-uploading; re-extraction with new thresholds; upload validation
+   (type, count, size, sanitised names; failed creations leave nothing behind).
+2. `photogrammetry/api/jobs_routes.py`: `/api/drone/profiles`, `/hardware`, `/samples`, `/jobs` CRUD,
+   `/result`, `/buildings.geojson`, `/extract`, `/publish`, `/jobs/from-sample` (server-side datasets
+   only, by name).
+3. `photogrammetry/api/publish.py`: results -> the app's building records (real footprints,
+   `DERIVED`, provenance, legal-status note); re-publish replaces; published jobs restored at startup.
+4. `backend/api/main.py`: mounts the router, resumes jobs on startup; import failures are logged
+   instead of silently swallowed.
+5. Profiles: warn when a worker has less free memory than a profile needs right now; local hardware
+   reports free memory.
+
+### Tests
+`test_jobs.py` (fake NodeODM): full run, validation, sanitising, failure, offline worker, cancel,
+restart + resume without re-upload, re-extract, samples, HTTP upload -> poll -> result -> publish.
+Live check: `/api/drone/hardware?images=87` against the local NodeODM 3.6.2 worker.
+
+### Status
+Complete.

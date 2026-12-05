@@ -4,6 +4,7 @@ Exposes the 7 core cadastral REST endpoints conforming strictly to docs/contract
 """
 import os
 import json
+import logging
 import trimesh
 import numpy as np
 from contextlib import asynccontextmanager
@@ -146,6 +147,11 @@ async def lifespan(app: FastAPI):
     get_rrr_store()
     get_allocator()
     get_h4_validator()
+    if _jobs_startup is not None:
+        try:
+            _jobs_startup()
+        except Exception as exc:  # noqa: BLE001 - jobs must not block the API from starting
+            logging.getLogger("tesseract").warning("photogrammetry job startup failed: %s", exc)
     yield
     # Shutdown
 
@@ -191,12 +197,21 @@ try:
 except ImportError:
     validation_engine = None
 
-# Isolated Photogrammetry & Drone Ingestion Module (mounted as sub-router)
+# Isolated Photogrammetry & Drone Ingestion Module (mounted as sub-routers)
 try:
     from photogrammetry.api.routes import router as photogrammetry_router
     app.include_router(photogrammetry_router)
-except ImportError:
-    pass
+except ImportError as exc:
+    logging.getLogger("tesseract").warning("demo drone routes unavailable: %s", exc)
+
+try:
+    from photogrammetry.api.jobs_routes import router as photogrammetry_jobs_router
+    from photogrammetry.api.jobs_routes import startup as _jobs_startup
+    app.include_router(photogrammetry_jobs_router)
+except ImportError as exc:
+    _jobs_startup = None
+    logging.getLogger("tesseract").warning(
+        "photogrammetry jobs API unavailable (pip install -r requirements.txt): %s", exc)
 
 
 @app.get("/", include_in_schema=False)
@@ -214,7 +229,8 @@ def health_check():
         "endpoints": [
             "/allocate", "/resolve/{rid}", "/verify", "/lineage/{rid}",
             "/cover", "/explain/{finding_id}", "/validate/{rid}", "/console",
-            "/api/drone/surveys", "/api/drone/process"
+            "/api/drone/surveys", "/api/drone/process",
+            "/api/drone/profiles", "/api/drone/hardware", "/api/drone/jobs"
         ]
     }
 

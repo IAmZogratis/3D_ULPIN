@@ -46,3 +46,6 @@ specialist_branch/
 .cache/
 .tmp/
 docs/perf-compare/
+
+# Photogrammetry job folders (photos, ODM products, results)
+runs/
