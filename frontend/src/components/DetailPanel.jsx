@@ -1130,6 +1130,14 @@ export default function DetailPanel({
                 </div>
               </div>
             </div>
+            {building.footprint_source && (
+              <div style={{ fontSize: '10px', color: '#71717a', marginTop: '6px' }}
+                   title={`Overture id ${building.footprint_source.overture_id}; match: ${building.footprint_source.match}`}>
+                Footprint: {building.footprint_source.dataset}
+                {building.footprint_source.upstream?.length ? ` (${building.footprint_source.upstream.join(', ')})` : ''}
+                {building.footprint_source.upstream?.includes('OpenStreetMap') ? ' · © OpenStreetMap contributors' : ''}
+              </div>
+            )}
 
             {/* Clean Tabs */}
             <div style={{ display: 'flex', borderBottom: '1px solid #27272a', gap: '6px', marginTop: '4px' }}>

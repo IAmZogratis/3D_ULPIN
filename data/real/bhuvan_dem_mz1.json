@@ -1,7 +1,7 @@
 {
   "zone_id": "MZ1",
   "source": "ISRO Bhuvan SRTM 30m Digital Elevation Model",
-  "data_provenance": "REAL",
+  "data_provenance": "METADATA_ONLY",
   "license": "Bhuvan Open Data Policy",
   "bbox": [
     72.775,
@@ -11,5 +11,6 @@
   ],
   "resolution_m": 30.0,
   "datum": "WGS84 / EGM96",
-  "format": "GeoTIFF"
+  "format": "GeoTIFF",
+  "note": "Describes the intended Bhuvan SRTM source; no elevation raster is included in the repository."
 }

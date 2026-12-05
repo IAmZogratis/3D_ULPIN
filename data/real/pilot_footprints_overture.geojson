@@ -1,0 +1,9080 @@
+{
+ "type": "FeatureCollection",
+ "name": "pilot_footprints_overture",
+ "generated": "2026-12-06",
+ "method": "Overture Maps buildings; polygon containing the pilot point, else nearest within 15.0 m",
+ "unmatched": [
+  {
+   "building_id": "BLR-BLD-00004",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "BLR-BLD-00006",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "BLR-BLD-00013",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "BLR-BLD-00015",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-BLD-00005",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-BLD-00016",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-BLD-00017",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-BLD-00018",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-INF-00001",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-INF-00002",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "MUM-INF-00003",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-BLD-00001",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-BLD-00004",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-BLD-00007",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-BLD-00008",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-BLD-00015",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-BLD-00017",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "NLD-INF-00001",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-BLD-00002",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-BLD-00003",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-BLD-00007",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-BLD-00019",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-INF-00001",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-INF-00003",
+   "reason": "no Overture building contains or is near the point"
+  },
+  {
+   "building_id": "SGP-INF-00005",
+   "reason": "no Overture building contains or is near the point"
+  }
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.5957256,
+       12.9842213
+      ],
+      [
+       77.5954464,
+       12.9835203
+      ],
+      [
+       77.5955038,
+       12.9834986
+      ],
+      [
+       77.5955337,
+       12.9835533
+      ],
+      [
+       77.5955653,
+       12.9835487
+      ],
+      [
+       77.5955648,
+       12.9835242
+      ],
+      [
+       77.5955798,
+       12.983491
+      ],
+      [
+       77.5955987,
+       12.9834748
+      ],
+      [
+       77.5956221,
+       12.9834658
+      ],
+      [
+       77.5956503,
+       12.9834658
+      ],
+      [
+       77.5956738,
+       12.9834746
+      ],
+      [
+       77.5956927,
+       12.9834907
+      ],
+      [
+       77.5957061,
+       12.9835158
+      ],
+      [
+       77.5957086,
+       12.9835402
+      ],
+      [
+       77.5957001,
+       12.9835686
+      ],
+      [
+       77.5956754,
+       12.9835944
+      ],
+      [
+       77.5956946,
+       12.9836213
+      ],
+      [
+       77.5957509,
+       12.9836011
+      ],
+      [
+       77.5957885,
+       12.9835873
+      ],
+      [
+       77.5958327,
+       12.9836983
+      ],
+      [
+       77.5958805,
+       12.9836803
+      ],
+      [
+       77.5959547,
+       12.9838666
+      ],
+      [
+       77.5959791,
+       12.9838575
+      ],
+      [
+       77.596046,
+       12.9840871
+      ],
+      [
+       77.5957256,
+       12.9842213
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00001",
+    "name": "Vishweshwariah Towers",
+    "match": "nearest",
+    "distance_m": 2.6,
+    "overture_id": "1c884bd2-0e15-4adf-a7b0-888288bb4692",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w325773317@3",
+      "update_time": "2024-11-18T15:08:52.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 5,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.594073,
+       12.983644
+      ],
+      [
+       77.5937677,
+       12.9837373
+      ],
+      [
+       77.5936162,
+       12.9832665
+      ],
+      [
+       77.5939215,
+       12.9831732
+      ],
+      [
+       77.594073,
+       12.983644
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00002",
+    "name": "Prestige Khoday Tower",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "29f72e1d-ee17-4f93-8357-cd120d344e55",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w325764793@5",
+      "update_time": "2025-03-21T16:16:22.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 3,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.5955055,
+       12.9822633
+      ],
+      [
+       77.5954478,
+       12.9821919
+      ],
+      [
+       77.5954968,
+       12.9821538
+      ],
+      [
+       77.5954488,
+       12.9821019
+      ],
+      [
+       77.5954321,
+       12.982081
+      ],
+      [
+       77.595405,
+       12.9820472
+      ],
+      [
+       77.5954009,
+       12.9820423
+      ],
+      [
+       77.5953812,
+       12.9820579
+      ],
+      [
+       77.5953285,
+       12.9819923
+      ],
+      [
+       77.5953742,
+       12.9819575
+      ],
+      [
+       77.5953811,
+       12.9819521
+      ],
+      [
+       77.5954347,
+       12.9819112
+      ],
+      [
+       77.5954395,
+       12.9819075
+      ],
+      [
+       77.5954924,
+       12.9818666
+      ],
+      [
+       77.5954986,
+       12.981862
+      ],
+      [
+       77.5955516,
+       12.9818216
+      ],
+      [
+       77.5955657,
+       12.9818393
+      ],
+      [
+       77.5955826,
+       12.98186
+      ],
+      [
+       77.5956491,
+       12.981943
+      ],
+      [
+       77.5956114,
+       12.9819717
+      ],
+      [
+       77.5956202,
+       12.9819817
+      ],
+      [
+       77.5956401,
+       12.9819679
+      ],
+      [
+       77.5957449,
+       12.981895
+      ],
+      [
+       77.5958015,
+       12.9820457
+      ],
+      [
+       77.5957809,
+       12.9820625
+      ],
+      [
+       77.5958074,
+       12.9820985
+      ],
+      [
+       77.5957965,
+       12.9821124
+      ],
+      [
+       77.5958088,
+       12.982133
+      ],
+      [
+       77.5958471,
+       12.9821904
+      ],
+      [
+       77.5958979,
+       12.9823275
+      ],
+      [
+       77.5959103,
+       12.9823943
+      ],
+      [
+       77.5958856,
+       12.9824301
+      ],
+      [
+       77.5959582,
+       12.9826514
+      ],
+      [
+       77.5959233,
+       12.9826837
+      ],
+      [
+       77.5959532,
+       12.9827192
+      ],
+      [
+       77.5960675,
+       12.9828449
+      ],
+      [
+       77.5959788,
+       12.9829061
+      ],
+      [
+       77.596019,
+       12.9829569
+      ],
+      [
+       77.5959708,
+       12.9829931
+      ],
+      [
+       77.5959494,
+       12.982966
+      ],
+      [
+       77.5959127,
+       12.9829935
+      ],
+      [
+       77.5957904,
+       12.9828388
+      ],
+      [
+       77.5953881,
+       12.9823569
+      ],
+      [
+       77.5955055,
+       12.9822633
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00003",
+    "name": "Bengaluru GPO Complex",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "e8605d04-9d54-4b06-a9ff-22f7b0d70758",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w52058542@11",
+      "update_time": "2025-03-30T08:04:18.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6329045,
+       12.9363298
+      ],
+      [
+       77.6328622,
+       12.9363391
+      ],
+      [
+       77.6328245,
+       12.9361756
+      ],
+      [
+       77.6328668,
+       12.9361664
+      ],
+      [
+       77.6329045,
+       12.9363298
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00005",
+    "name": "RMZ Eco World Tower A",
+    "match": "nearest",
+    "distance_m": 3.2,
+    "overture_id": "53c4c3f1-3c0e-4e70-8faf-a6779473fb17",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w345955149@1",
+      "update_time": "2015-05-18T11:44:17.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.5499803,
+       12.9718126
+      ],
+      [
+       77.5500288,
+       12.9717895
+      ],
+      [
+       77.5500819,
+       12.9718967
+      ],
+      [
+       77.5500334,
+       12.9719198
+      ],
+      [
+       77.5499803,
+       12.9718126
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00007",
+    "name": "Sobha City Tower 1",
+    "match": "nearest",
+    "distance_m": 0.3,
+    "overture_id": "3376a6fc-cdbc-44d4-840c-cbacc5dea545",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Google Open Buildings",
+      "license": "ODbL-1.0",
+      "record_id": "7J4VXHC2+P2R5",
+      "update_time": null,
+      "confidence": 0.7418,
+      "between": null,
+      "provider": "google",
+      "resource": "open_buildings",
+      "version": "2024-04-16"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6191012,
+       13.0452505
+      ],
+      [
+       77.6182651,
+       13.0454059
+      ],
+      [
+       77.6181418,
+       13.0447355
+      ],
+      [
+       77.6184728,
+       13.0446725
+      ],
+      [
+       77.6185176,
+       13.0449015
+      ],
+      [
+       77.6190147,
+       13.0448091
+      ],
+      [
+       77.6191012,
+       13.0452505
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00008",
+    "name": "Embassy Manyata Tech Park Block E",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "7df6984b-dabb-423b-8049-f7df0b4f70b2",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w491335675@4",
+      "update_time": "2023-01-30T17:12:51.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 10,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.641134,
+       12.9565281
+      ],
+      [
+       77.641132,
+       12.9565541
+      ],
+      [
+       77.6412654,
+       12.9565639
+      ],
+      [
+       77.6412587,
+       12.9566497
+      ],
+      [
+       77.6412267,
+       12.9566473
+      ],
+      [
+       77.6412163,
+       12.9567825
+      ],
+      [
+       77.6411496,
+       12.9567776
+      ],
+      [
+       77.6411508,
+       12.956762
+      ],
+      [
+       77.6409881,
+       12.95675
+      ],
+      [
+       77.6409972,
+       12.956633
+      ],
+      [
+       77.6409385,
+       12.9566287
+      ],
+      [
+       77.6409455,
+       12.9565378
+      ],
+      [
+       77.6410629,
+       12.9565464
+      ],
+      [
+       77.6410647,
+       12.956523
+      ],
+      [
+       77.641134,
+       12.9565281
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00009",
+    "name": "RGA Tech Park Tower 1",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "5c137d58-5ce4-4c13-92a0-278243b3d02c",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": null,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.7498006,
+       12.9699396
+      ],
+      [
+       77.7496741,
+       12.9699574
+      ],
+      [
+       77.7496519,
+       12.9698079
+      ],
+      [
+       77.7497785,
+       12.9697901
+      ],
+      [
+       77.7498006,
+       12.9699396
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00010",
+    "name": "Prestige Tech Titan \u2014 Tower 1",
+    "match": "nearest",
+    "distance_m": 12.9,
+    "overture_id": "12a953d4-6cc9-4eb0-83ea-f86fbdc6bbcf",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w283807094@1",
+      "update_time": "2026-04-06T14:55:03.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.7290111,
+       12.9815125
+      ],
+      [
+       77.7289805,
+       12.9814349
+      ],
+      [
+       77.7289493,
+       12.9814432
+      ],
+      [
+       77.7289407,
+       12.9814196
+      ],
+      [
+       77.7289118,
+       12.981333
+      ],
+      [
+       77.7289058,
+       12.9813095
+      ],
+      [
+       77.7289356,
+       12.9813042
+      ],
+      [
+       77.7289142,
+       12.9812493
+      ],
+      [
+       77.7289812,
+       12.9812231
+      ],
+      [
+       77.728941,
+       12.9811108
+      ],
+      [
+       77.7289786,
+       12.981035
+      ],
+      [
+       77.7283992,
+       12.9807684
+      ],
+      [
+       77.7284797,
+       12.9805723
+      ],
+      [
+       77.7291261,
+       12.9808625
+      ],
+      [
+       77.729177,
+       12.9808572
+      ],
+      [
+       77.7292173,
+       12.9809644
+      ],
+      [
+       77.729338,
+       12.9809226
+      ],
+      [
+       77.7292575,
+       12.9806978
+      ],
+      [
+       77.7293111,
+       12.9806795
+      ],
+      [
+       77.729177,
+       12.9803345
+      ],
+      [
+       77.7293755,
+       12.9802509
+      ],
+      [
+       77.7300032,
+       12.9819733
+      ],
+      [
+       77.7297886,
+       12.9820569
+      ],
+      [
+       77.7296759,
+       12.9817067
+      ],
+      [
+       77.729633,
+       12.9817276
+      ],
+      [
+       77.7295472,
+       12.9814897
+      ],
+      [
+       77.729397,
+       12.9815289
+      ],
+      [
+       77.7294372,
+       12.9816544
+      ],
+      [
+       77.7290966,
+       12.9823
+      ],
+      [
+       77.7289035,
+       12.9822033
+      ],
+      [
+       77.7291878,
+       12.9816413
+      ],
+      [
+       77.7291234,
+       12.9816152
+      ],
+      [
+       77.7290807,
+       12.9814935
+      ],
+      [
+       77.7290111,
+       12.9815125
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00011",
+    "name": "ITPB - Block N",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "18ad61db-27de-4b74-a7da-b5b1b46c1e3a",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w136997476@6",
+      "update_time": "2025-07-05T06:47:03.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 3,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.7150222,
+       12.9633107
+      ],
+      [
+       77.7149554,
+       12.9633004
+      ],
+      [
+       77.7149769,
+       12.963185
+      ],
+      [
+       77.7150412,
+       12.9631951
+      ],
+      [
+       77.7150222,
+       12.9633107
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00012",
+    "name": "Cessna Business Park Tower 2",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "05b7387a-bbe9-4ffe-984b-ede7c7539ba9",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w614100056@2",
+      "update_time": "2023-08-31T04:45:22.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.677795,
+       12.8403573
+      ],
+      [
+       77.677384,
+       12.8400528
+      ],
+      [
+       77.6779262,
+       12.8393572
+      ],
+      [
+       77.6783371,
+       12.8396617
+      ],
+      [
+       77.677795,
+       12.8403573
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00014",
+    "name": "Wipro EC Phase 1 Block A",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "0211f1bf-739f-4bb9-8016-e1eb5829cc17",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w347537133@1",
+      "update_time": "2024-09-25T03:56:31.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.5808714,
+       13.03219
+      ],
+      [
+       77.5806579,
+       13.0321938
+      ],
+      [
+       77.5806529,
+       13.0319227
+      ],
+      [
+       77.5808664,
+       13.031919
+      ],
+      [
+       77.5808714,
+       13.03219
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00016",
+    "name": "Karle Town Centre Tower 1",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "9eea31af-986d-408d-8796-ab6c3643f575",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w148925992@2",
+      "update_time": "2025-01-27T07:48:21.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 3,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.5746814,
+       12.8811753
+      ],
+      [
+       77.5745883,
+       12.8811811
+      ],
+      [
+       77.5745776,
+       12.8810176
+      ],
+      [
+       77.5746708,
+       12.8810118
+      ],
+      [
+       77.5746814,
+       12.8811753
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00017",
+    "name": "Prestige Falcon City Tower A",
+    "match": "nearest",
+    "distance_m": 2.2,
+    "overture_id": "ac38f642-43c3-46db-b0d9-bbd4337da201",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w1302724168@1",
+      "update_time": "2024-07-20T15:57:03.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.585582,
+       12.9258958
+      ],
+      [
+       77.5855177,
+       12.9258964
+      ],
+      [
+       77.5855167,
+       12.9258022
+      ],
+      [
+       77.5856365,
+       12.925801
+      ],
+      [
+       77.5856366,
+       12.9258128
+      ],
+      [
+       77.5856749,
+       12.9258125
+      ],
+      [
+       77.5856754,
+       12.9258652
+      ],
+      [
+       77.5855817,
+       12.9258661
+      ],
+      [
+       77.585582,
+       12.9258958
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00018",
+    "name": "Meenakshi Towers Jayanagar",
+    "match": "nearest",
+    "distance_m": 1.8,
+    "overture_id": "a407e753-715a-4241-942b-1fea19bb71c9",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w347123867@1",
+      "update_time": "2015-05-22T09:05:12.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.647203,
+       12.9622657
+      ],
+      [
+       77.6471223,
+       12.9620068
+      ],
+      [
+       77.6471958,
+       12.961985
+      ],
+      [
+       77.6472766,
+       12.9622439
+      ],
+      [
+       77.647203,
+       12.9622657
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00019",
+    "name": "The Leela Palace Hotel",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "51a3afe9-c54c-44b8-b471-e666eb57a43f",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w349701416@1",
+      "update_time": "2024-08-05T07:22:47.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.5860525,
+       12.9607498
+      ],
+      [
+       77.586055,
+       12.9607801
+      ],
+      [
+       77.5860194,
+       12.9607829
+      ],
+      [
+       77.5860169,
+       12.9607526
+      ],
+      [
+       77.5860525,
+       12.9607498
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00020",
+    "name": "ITC Windsor Hotel",
+    "match": "nearest",
+    "distance_m": 2.8,
+    "overture_id": "f1fd1faf-ea21-40fb-87b7-7c74ea45f5f0",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Google Open Buildings",
+      "license": "ODbL-1.0",
+      "record_id": "7J4VXH6P+8C3J",
+      "update_time": null,
+      "confidence": 0.6953,
+      "between": null,
+      "provider": "google",
+      "resource": "open_buildings",
+      "version": "2024-04-16"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6428597,
+       12.9906084
+      ],
+      [
+       77.6427799,
+       12.9906156
+      ],
+      [
+       77.642774,
+       12.9905534
+      ],
+      [
+       77.6428538,
+       12.9905462
+      ],
+      [
+       77.6428597,
+       12.9906084
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-BLD-00021",
+    "name": "Bagmane Tech Park Tower 3",
+    "match": "nearest",
+    "distance_m": 9.5,
+    "overture_id": "eec1c4f8-0c32-4847-8e76-7b3c56e3bbc7",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": null,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6070148,
+       12.9751891
+      ],
+      [
+       77.606942,
+       12.9752061
+      ],
+      [
+       77.6068988,
+       12.9750308
+      ],
+      [
+       77.6069717,
+       12.9750138
+      ],
+      [
+       77.6070148,
+       12.9751891
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-INF-00001",
+    "name": "Namma Metro \u2014 MG Road Underground",
+    "match": "nearest",
+    "distance_m": 0.8,
+    "overture_id": "f0473ba8-c911-447d-bd83-9c3a1ce93233",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w1284657940@2",
+      "update_time": "2024-12-17T17:16:48.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6407243,
+       12.978612
+      ],
+      [
+       77.6406464,
+       12.9786124
+      ],
+      [
+       77.6406459,
+       12.978501
+      ],
+      [
+       77.6407237,
+       12.9785006
+      ],
+      [
+       77.6407243,
+       12.978612
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "BLR-INF-00002",
+    "name": "Namma Metro \u2014 Indiranagar Underground Station",
+    "match": "nearest",
+    "distance_m": 13.9,
+    "overture_id": "d2f3c775-0e93-4df1-8cc7-86668863525a",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w331670039@5",
+      "update_time": "2025-12-06T18:28:33.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 3,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8307621,
+       18.9987286
+      ],
+      [
+       72.8306336,
+       18.9987323
+      ],
+      [
+       72.8306197,
+       18.9982998
+      ],
+      [
+       72.8307482,
+       18.9982961
+      ],
+      [
+       72.8307621,
+       18.9987286
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00001",
+    "name": "Lodha World One",
+    "match": "nearest",
+    "distance_m": 3.1,
+    "overture_id": "3e677fe0-ca2f-4a71-b431-0021ed9a901e",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w354041987@3",
+      "update_time": "2019-11-22T13:14:07.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8315535,
+       18.9994901
+      ],
+      [
+       72.8313955,
+       18.9994815
+      ],
+      [
+       72.8314194,
+       18.9990908
+      ],
+      [
+       72.8317001,
+       18.9991057
+      ],
+      [
+       72.8317666,
+       18.9992629
+      ],
+      [
+       72.8315679,
+       18.9992539
+      ],
+      [
+       72.8315535,
+       18.9994901
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00002",
+    "name": "Lodha World View",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "0daf0198-2404-46a0-8e5b-9a91b2a4368c",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w354448348@3",
+      "update_time": "2019-11-22T14:32:24.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8299176,
+       18.9978104
+      ],
+      [
+       72.8299227,
+       18.9979301
+      ],
+      [
+       72.8297988,
+       18.9979349
+      ],
+      [
+       72.8297937,
+       18.9978152
+      ],
+      [
+       72.8299176,
+       18.9978104
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00003",
+    "name": "Lodha World Crest",
+    "match": "nearest",
+    "distance_m": 7.2,
+    "overture_id": "f7fab1c0-b1c5-4494-b19a-0ff0f05c9b8a",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Google Open Buildings",
+      "license": "ODbL-1.0",
+      "record_id": "7JCJXRXH+4WXV",
+      "update_time": null,
+      "confidence": 0.9004,
+      "between": null,
+      "provider": "google",
+      "resource": "open_buildings",
+      "version": "2024-04-16"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.826692,
+       18.9940049
+      ],
+      [
+       72.8268365,
+       18.9941728
+      ],
+      [
+       72.8267232,
+       18.994261
+      ],
+      [
+       72.8265787,
+       18.9940931
+      ],
+      [
+       72.826692,
+       18.9940049
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00004",
+    "name": "Palais Royale (Worli Naka)",
+    "match": "nearest",
+    "distance_m": 13.9,
+    "overture_id": "c97ef27c-fe02-4178-86fb-2b8871c007d8",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Google Open Buildings",
+      "license": "ODbL-1.0",
+      "record_id": "7JCJXRVG+MM48",
+      "update_time": null,
+      "confidence": 0.8355,
+      "between": null,
+      "provider": "google",
+      "resource": "open_buildings",
+      "version": "2024-04-16"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8227354,
+       19.0068903
+      ],
+      [
+       72.8222502,
+       19.0068903
+      ],
+      [
+       72.8222502,
+       19.0067978
+      ],
+      [
+       72.8227354,
+       19.0067978
+      ],
+      [
+       72.8227354,
+       19.0068903
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00006",
+    "name": "The Park \u2014 Lodha Kiara",
+    "match": "nearest",
+    "distance_m": 6.8,
+    "overture_id": "de3bf105-ead7-400e-a9c8-34426a214837",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w353983229@3",
+      "update_time": "2019-11-22T14:26:16.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8289767,
+       18.9964644
+      ],
+      [
+       72.8290745,
+       18.9957094
+      ],
+      [
+       72.829212,
+       18.9957253
+      ],
+      [
+       72.8291141,
+       18.9964803
+      ],
+      [
+       72.8289767,
+       18.9964644
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00007",
+    "name": "Indiabulls Sky Forest",
+    "match": "nearest",
+    "distance_m": 3.6,
+    "overture_id": "fe5902ef-4cc8-4c4c-bd27-bdd14bf62077",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w353790692@3",
+      "update_time": "2019-11-22T14:24:05.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8398837,
+       19.0015385
+      ],
+      [
+       72.8397568,
+       19.0015748
+      ],
+      [
+       72.8397673,
+       19.0016075
+      ],
+      [
+       72.8398941,
+       19.0015713
+      ],
+      [
+       72.8399223,
+       19.0016592
+      ],
+      [
+       72.8394071,
+       19.0018064
+      ],
+      [
+       72.8393838,
+       19.0017334
+      ],
+      [
+       72.8395392,
+       19.0016889
+      ],
+      [
+       72.8395271,
+       19.0016513
+      ],
+      [
+       72.8393718,
+       19.0016958
+      ],
+      [
+       72.8393485,
+       19.0016231
+      ],
+      [
+       72.8398636,
+       19.0014758
+      ],
+      [
+       72.8398837,
+       19.0015385
+      ]
+     ],
+     [
+      [
+       72.8397099,
+       19.0016023
+      ],
+      [
+       72.8395855,
+       19.0016379
+      ],
+      [
+       72.8395997,
+       19.0016824
+      ],
+      [
+       72.8397241,
+       19.0016469
+      ],
+      [
+       72.8397099,
+       19.0016023
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00008",
+    "name": "One Avighna Park",
+    "match": "nearest",
+    "distance_m": 2.1,
+    "overture_id": "4dcd1552-35c2-4a06-a3f9-beab99485de4",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r5321009@1",
+      "update_time": "2015-07-06T12:15:32.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8192388,
+       19.0059351
+      ],
+      [
+       72.8191071,
+       19.0059964
+      ],
+      [
+       72.8189903,
+       19.0057721
+      ],
+      [
+       72.8193567,
+       19.0056017
+      ],
+      [
+       72.8194734,
+       19.005826
+      ],
+      [
+       72.8194235,
+       19.0058492
+      ],
+      [
+       72.8194787,
+       19.0059551
+      ],
+      [
+       72.8192939,
+       19.0060411
+      ],
+      [
+       72.8192388,
+       19.0059351
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00009",
+    "name": "Three Sixty West \u2014 Tower B (Residences)",
+    "match": "nearest",
+    "distance_m": 0.5,
+    "overture_id": "97aeb61b-4608-42b0-8f91-77f0a63ade14",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w353772369@3",
+      "update_time": "2019-11-22T15:19:52.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8182759,
+       19.0050712
+      ],
+      [
+       72.8180362,
+       19.0051982
+      ],
+      [
+       72.817928,
+       19.0050156
+      ],
+      [
+       72.8181677,
+       19.0048886
+      ],
+      [
+       72.8182759,
+       19.0050712
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00010",
+    "name": "Three Sixty West \u2014 Tower A (The Ritz-Carlton)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "69390949-f003-421a-9408-5ff6b36844e3",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w353792694@3",
+      "update_time": "2019-11-22T15:04:23.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8079462,
+       18.9649789
+      ],
+      [
+       72.8078537,
+       18.9649092
+      ],
+      [
+       72.8080529,
+       18.9646732
+      ],
+      [
+       72.8081453,
+       18.964743
+      ],
+      [
+       72.8079462,
+       18.9649789
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00011",
+    "name": "Antilia (Altamount Road)",
+    "match": "nearest",
+    "distance_m": 0.2,
+    "overture_id": "b2379b4f-cc44-4314-a64a-e06ef9104d46",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w353422568@5",
+      "update_time": "2022-12-28T06:31:21.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 12,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8138008,
+       18.9685508
+      ],
+      [
+       72.8136465,
+       18.9686522
+      ],
+      [
+       72.8135259,
+       18.968488
+      ],
+      [
+       72.8135764,
+       18.9684548
+      ],
+      [
+       72.8134902,
+       18.9683374
+      ],
+      [
+       72.8136109,
+       18.9682582
+      ],
+      [
+       72.8137394,
+       18.9684331
+      ],
+      [
+       72.8137225,
+       18.9684442
+      ],
+      [
+       72.8138008,
+       18.9685508
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00012",
+    "name": "The Imperial \u2014 Tower 1",
+    "match": "nearest",
+    "distance_m": 0.7,
+    "overture_id": "dbc35ce9-b50d-413f-b539-1bf3d9a5ce93",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w353364896@5",
+      "update_time": "2019-11-22T15:05:12.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 9,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.814329,
+       18.9690526
+      ],
+      [
+       72.8143482,
+       18.9691712
+      ],
+      [
+       72.8142542,
+       18.9691849
+      ],
+      [
+       72.814235,
+       18.9690664
+      ],
+      [
+       72.814329,
+       18.9690526
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00013",
+    "name": "The Imperial \u2014 Tower 2",
+    "match": "nearest",
+    "distance_m": 5.9,
+    "overture_id": "f149ccc1-d37a-42a0-bae7-0f195444bd0b",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Google Open Buildings",
+      "license": "ODbL-1.0",
+      "record_id": "7JCJXR97+JPVM",
+      "update_time": null,
+      "confidence": 0.8281,
+      "between": null,
+      "provider": "google",
+      "resource": "open_buildings",
+      "version": "2024-04-16"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8204885,
+       18.9714545
+      ],
+      [
+       72.8205316,
+       18.9715953
+      ],
+      [
+       72.8203102,
+       18.9716558
+      ],
+      [
+       72.8202672,
+       18.9715149
+      ],
+      [
+       72.8204885,
+       18.9714545
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00014",
+    "name": "Nathani Heights (Mumbai Central)",
+    "match": "nearest",
+    "distance_m": 7.3,
+    "overture_id": "9fb6c296-a5f1-495c-ab92-569d2c0b3ca5",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w1344570729@1",
+      "update_time": "2024-12-21T17:05:43.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8677329,
+       19.0655426
+      ],
+      [
+       72.867731,
+       19.0654831
+      ],
+      [
+       72.8677792,
+       19.0654818
+      ],
+      [
+       72.8677811,
+       19.0655412
+      ],
+      [
+       72.8677329,
+       19.0655426
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00015",
+    "name": "MMRDA Headquarters",
+    "match": "nearest",
+    "distance_m": 3.3,
+    "overture_id": "9f030e5d-ec40-40ad-8d3d-7bdeb0b0d866",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": null,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8237663,
+       18.9288364
+      ],
+      [
+       72.8236521,
+       18.9289224
+      ],
+      [
+       72.8236266,
+       18.9288917
+      ],
+      [
+       72.8237408,
+       18.9288057
+      ],
+      [
+       72.8237663,
+       18.9288364
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00019",
+    "name": "Air India Building (Nariman Point)",
+    "match": "nearest",
+    "distance_m": 9.7,
+    "overture_id": "4c1f5240-3b67-40f1-ae12-9445561b8fd0",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Google Open Buildings",
+      "license": "ODbL-1.0",
+      "record_id": "7JCJWRHF+GFWF",
+      "update_time": null,
+      "confidence": 0.7754,
+      "between": null,
+      "provider": "google",
+      "resource": "open_buildings",
+      "version": "2024-04-16"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.822671,
+       18.9277727
+      ],
+      [
+       72.8224308,
+       18.9276501
+      ],
+      [
+       72.8227046,
+       18.9272361
+      ],
+      [
+       72.8229185,
+       18.9273587
+      ],
+      [
+       72.822671,
+       18.9277727
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-BLD-00020",
+    "name": "Express Towers (Nariman Point)",
+    "match": "nearest",
+    "distance_m": 8.6,
+    "overture_id": "b731f025-5b4e-47ee-b8f0-b3f281bc9b93",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w229154099@3",
+      "update_time": "2026-04-02T11:21:40.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 12,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.8351033,
+       18.9393643
+      ],
+      [
+       72.8358,
+       18.9394297
+      ],
+      [
+       72.8357283,
+       18.9401131
+      ],
+      [
+       72.8357882,
+       18.9401187
+      ],
+      [
+       72.835955,
+       18.9401344
+      ],
+      [
+       72.8359264,
+       18.940407
+      ],
+      [
+       72.8366921,
+       18.9404788
+      ],
+      [
+       72.8366743,
+       18.9406486
+      ],
+      [
+       72.8365218,
+       18.9406343
+      ],
+      [
+       72.8360645,
+       18.9405915
+      ],
+      [
+       72.8360535,
+       18.9406959
+      ],
+      [
+       72.8358328,
+       18.9427972
+      ],
+      [
+       72.8358097,
+       18.942795
+      ],
+      [
+       72.8357926,
+       18.9427934
+      ],
+      [
+       72.8357142,
+       18.9435414
+      ],
+      [
+       72.8356385,
+       18.9435347
+      ],
+      [
+       72.8357171,
+       18.9427863
+      ],
+      [
+       72.8356994,
+       18.9427846
+      ],
+      [
+       72.8356769,
+       18.9427825
+      ],
+      [
+       72.8356611,
+       18.9429333
+      ],
+      [
+       72.8356185,
+       18.9429293
+      ],
+      [
+       72.8355526,
+       18.9429231
+      ],
+      [
+       72.8355066,
+       18.9433599
+      ],
+      [
+       72.8355884,
+       18.9433676
+      ],
+      [
+       72.8355833,
+       18.9434161
+      ],
+      [
+       72.8355015,
+       18.9434084
+      ],
+      [
+       72.8354922,
+       18.9435234
+      ],
+      [
+       72.8354887,
+       18.9436476
+      ],
+      [
+       72.8354897,
+       18.9437253
+      ],
+      [
+       72.8354993,
+       18.9437251
+      ],
+      [
+       72.8355008,
+       18.9438006
+      ],
+      [
+       72.8354532,
+       18.9438025
+      ],
+      [
+       72.8354497,
+       18.9437257
+      ],
+      [
+       72.8354489,
+       18.943647
+      ],
+      [
+       72.8354524,
+       18.9435225
+      ],
+      [
+       72.835462,
+       18.9433978
+      ],
+      [
+       72.8355545,
+       18.942516
+      ],
+      [
+       72.8355383,
+       18.9425145
+      ],
+      [
+       72.8355221,
+       18.9425129
+      ],
+      [
+       72.8354288,
+       18.9433946
+      ],
+      [
+       72.8354179,
+       18.9435209
+      ],
+      [
+       72.8354135,
+       18.9436464
+      ],
+      [
+       72.8354176,
+       18.9438038
+      ],
+      [
+       72.8353979,
+       18.9438046
+      ],
+      [
+       72.8353618,
+       18.9438063
+      ],
+      [
+       72.8353547,
+       18.9437027
+      ],
+      [
+       72.8353496,
+       18.9434902
+      ],
+      [
+       72.8353475,
+       18.9433239
+      ],
+      [
+       72.8353516,
+       18.9431634
+      ],
+      [
+       72.8353632,
+       18.9429587
+      ],
+      [
+       72.835378,
+       18.9427558
+      ],
+      [
+       72.8353978,
+       18.9425484
+      ],
+      [
+       72.8353816,
+       18.9425469
+      ],
+      [
+       72.8353654,
+       18.9425455
+      ],
+      [
+       72.835318,
+       18.9425412
+      ],
+      [
+       72.8353015,
+       18.9425398
+      ],
+      [
+       72.835285,
+       18.9425383
+      ],
+      [
+       72.835255,
+       18.9428383
+      ],
+      [
+       72.8352148,
+       18.9428347
+      ],
+      [
+       72.8352448,
+       18.9425347
+      ],
+      [
+       72.8352046,
+       18.9425311
+      ],
+      [
+       72.8351879,
+       18.9425296
+      ],
+      [
+       72.8351711,
+       18.9425281
+      ],
+      [
+       72.8351583,
+       18.9426507
+      ],
+      [
+       72.8350991,
+       18.9426457
+      ],
+      [
+       72.8351485,
+       18.9421751
+      ],
+      [
+       72.8351226,
+       18.9421725
+      ],
+      [
+       72.8351069,
+       18.9421709
+      ],
+      [
+       72.8350898,
+       18.9421692
+      ],
+      [
+       72.8350773,
+       18.9423082
+      ],
+      [
+       72.8350693,
+       18.9424531
+      ],
+      [
+       72.8350629,
+       18.9429895
+      ],
+      [
+       72.8349427,
+       18.9429788
+      ],
+      [
+       72.8350284,
+       18.942163
+      ],
+      [
+       72.8350123,
+       18.9421614
+      ],
+      [
+       72.8349955,
+       18.9421597
+      ],
+      [
+       72.8349099,
+       18.9429759
+      ],
+      [
+       72.8348481,
+       18.9429704
+      ],
+      [
+       72.8349339,
+       18.9421535
+      ],
+      [
+       72.8349175,
+       18.9421519
+      ],
+      [
+       72.8349011,
+       18.9421502
+      ],
+      [
+       72.8348441,
+       18.9421445
+      ],
+      [
+       72.8348122,
+       18.9421413
+      ],
+      [
+       72.8349852,
+       18.9404903
+      ],
+      [
+       72.8349877,
+       18.9404661
+      ],
+      [
+       72.8349369,
+       18.9404609
+      ],
+      [
+       72.8349,
+       18.9404579
+      ],
+      [
+       72.8349076,
+       18.9403852
+      ],
+      [
+       72.8349152,
+       18.9403126
+      ],
+      [
+       72.8349521,
+       18.9403156
+      ],
+      [
+       72.835003,
+       18.9403208
+      ],
+      [
+       72.8350055,
+       18.9402966
+      ],
+      [
+       72.83503,
+       18.9400635
+      ],
+      [
+       72.8353456,
+       18.9400931
+      ],
+      [
+       72.8353639,
+       18.9399183
+      ],
+      [
+       72.8353357,
+       18.9399157
+      ],
+      [
+       72.8352772,
+       18.9399102
+      ],
+      [
+       72.8352894,
+       18.9397937
+      ],
+      [
+       72.835348,
+       18.9397991
+      ],
+      [
+       72.8353761,
+       18.9398018
+      ],
+      [
+       72.8353945,
+       18.939627
+      ],
+      [
+       72.8350789,
+       18.9395974
+      ],
+      [
+       72.8351033,
+       18.9393643
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "MUM-INF-00004",
+    "name": "Mumbai Metro Line 3 \u2014 CSMT Underground Terminal",
+    "match": "nearest",
+    "distance_m": 7.7,
+    "overture_id": "d9ef787d-d2bd-4849-98e2-c83c830602fb",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r18045768@4",
+      "update_time": "2026-07-09T11:19:36.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4936877,
+       51.9071525
+      ],
+      [
+       4.493081,
+       51.9074117
+      ],
+      [
+       4.4929199,
+       51.9074804
+      ],
+      [
+       4.4929044,
+       51.9074666
+      ],
+      [
+       4.4928429,
+       51.9074113
+      ],
+      [
+       4.4925142,
+       51.9071156
+      ],
+      [
+       4.4924314,
+       51.9070407
+      ],
+      [
+       4.4925938,
+       51.9069719
+      ],
+      [
+       4.4926153,
+       51.9069912
+      ],
+      [
+       4.4930354,
+       51.9068129
+      ],
+      [
+       4.4930142,
+       51.9067934
+      ],
+      [
+       4.4932074,
+       51.9067129
+      ],
+      [
+       4.4933098,
+       51.9066703
+      ],
+      [
+       4.4934479,
+       51.9067952
+      ],
+      [
+       4.4937959,
+       51.9071099
+      ],
+      [
+       4.4936877,
+       51.9071525
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00002",
+    "name": "Maastoren",
+    "match": "nearest",
+    "distance_m": 9.7,
+    "overture_id": "e8d11c60-773a-48f6-86c5-d9e322093598",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w274359199@5",
+      "update_time": "2025-12-25T01:07:57.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4855512,
+       51.90195
+      ],
+      [
+       4.4855868,
+       51.902117
+      ],
+      [
+       4.4855954,
+       51.9021171
+      ],
+      [
+       4.4856113,
+       51.9022046
+      ],
+      [
+       4.4853123,
+       51.9022287
+      ],
+      [
+       4.4843433,
+       51.9023066
+      ],
+      [
+       4.4832305,
+       51.9023941
+      ],
+      [
+       4.4832264,
+       51.9023632
+      ],
+      [
+       4.4831085,
+       51.9023722
+      ],
+      [
+       4.4830982,
+       51.9023239
+      ],
+      [
+       4.4830425,
+       51.9020636
+      ],
+      [
+       4.4830225,
+       51.9019699
+      ],
+      [
+       4.4830782,
+       51.9019655
+      ],
+      [
+       4.4831489,
+       51.90196
+      ],
+      [
+       4.4855136,
+       51.901774
+      ],
+      [
+       4.4855512,
+       51.90195
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00003",
+    "name": "Montevideo Tower",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "a22b7d30-0b3a-418f-925a-3e045d1326ef",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w274362142@16",
+      "update_time": "2026-08-09T07:28:00.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     },
+     {
+      "property": "/properties/height",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": 0.949400007724762,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": 15.062933921813965,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4826234,
+       51.901766
+      ],
+      [
+       4.4825952,
+       51.9018194
+      ],
+      [
+       4.4824698,
+       51.9017937
+      ],
+      [
+       4.482499,
+       51.9017408
+      ],
+      [
+       4.4826234,
+       51.901766
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00005",
+    "name": "World Port Center",
+    "match": "nearest",
+    "distance_m": 9.0,
+    "overture_id": "d881e378-830b-4c5c-9188-973ae251b8da",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w274360995@2",
+      "update_time": "2025-12-24T09:10:48.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4829009,
+       51.9007368
+      ],
+      [
+       4.4829868,
+       51.9007542
+      ],
+      [
+       4.4830029,
+       51.9007719
+      ],
+      [
+       4.4829815,
+       51.900812
+      ],
+      [
+       4.4829103,
+       51.9007971
+      ],
+      [
+       4.4826928,
+       51.90075
+      ],
+      [
+       4.4827222,
+       51.9006981
+      ],
+      [
+       4.4829009,
+       51.9007368
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00006",
+    "name": "Hotel New York (HAL Monument)",
+    "match": "nearest",
+    "distance_m": 9.8,
+    "overture_id": "470c385d-6ce2-44f6-959e-d7bbaae26a6b",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w274361956@2",
+      "update_time": "2025-12-24T09:10:48.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4732281,
+       51.9216894
+      ],
+      [
+       4.4737599,
+       51.9217953
+      ],
+      [
+       4.4734701,
+       51.9223401
+      ],
+      [
+       4.473353,
+       51.9225602
+      ],
+      [
+       4.473061,
+       51.9225008
+      ],
+      [
+       4.4730646,
+       51.922494
+      ],
+      [
+       4.4730801,
+       51.9224645
+      ],
+      [
+       4.4730293,
+       51.9224542
+      ],
+      [
+       4.4730273,
+       51.9224578
+      ],
+      [
+       4.4730355,
+       51.9224596
+      ],
+      [
+       4.4730281,
+       51.9224737
+      ],
+      [
+       4.4730268,
+       51.9224751
+      ],
+      [
+       4.4730234,
+       51.9224774
+      ],
+      [
+       4.4730191,
+       51.9224791
+      ],
+      [
+       4.4730143,
+       51.92248
+      ],
+      [
+       4.4730092,
+       51.9224801
+      ],
+      [
+       4.4730067,
+       51.9224798
+      ],
+      [
+       4.473002,
+       51.9224786
+      ],
+      [
+       4.472998,
+       51.9224767
+      ],
+      [
+       4.4729964,
+       51.9224755
+      ],
+      [
+       4.472995,
+       51.9224741
+      ],
+      [
+       4.4729935,
+       51.9224719
+      ],
+      [
+       4.4729927,
+       51.9224693
+      ],
+      [
+       4.4729928,
+       51.9224675
+      ],
+      [
+       4.4729933,
+       51.9224657
+      ],
+      [
+       4.4730004,
+       51.9224523
+      ],
+      [
+       4.4730088,
+       51.922454
+      ],
+      [
+       4.4730106,
+       51.9224504
+      ],
+      [
+       4.4730024,
+       51.9224487
+      ],
+      [
+       4.4727003,
+       51.9223875
+      ],
+      [
+       4.4720794,
+       51.9222618
+      ],
+      [
+       4.4720752,
+       51.9222612
+      ],
+      [
+       4.4720609,
+       51.9222877
+      ],
+      [
+       4.4720653,
+       51.9222887
+      ],
+      [
+       4.4720609,
+       51.922297
+      ],
+      [
+       4.4718696,
+       51.922258
+      ],
+      [
+       4.4718291,
+       51.9222498
+      ],
+      [
+       4.4717597,
+       51.9222357
+      ],
+      [
+       4.471747,
+       51.9222594
+      ],
+      [
+       4.4717248,
+       51.9222591
+      ],
+      [
+       4.4717043,
+       51.922256
+      ],
+      [
+       4.4716851,
+       51.9222509
+      ],
+      [
+       4.4716666,
+       51.9222432
+      ],
+      [
+       4.4716776,
+       51.9222233
+      ],
+      [
+       4.4715921,
+       51.9222057
+      ],
+      [
+       4.4715133,
+       51.9221895
+      ],
+      [
+       4.4717015,
+       51.9218358
+      ],
+      [
+       4.4716955,
+       51.9218339
+      ],
+      [
+       4.47169,
+       51.9218315
+      ],
+      [
+       4.471685,
+       51.9218286
+      ],
+      [
+       4.4716807,
+       51.9218253
+      ],
+      [
+       4.4716772,
+       51.9218218
+      ],
+      [
+       4.4716744,
+       51.9218179
+      ],
+      [
+       4.4716725,
+       51.9218139
+      ],
+      [
+       4.4716715,
+       51.9218098
+      ],
+      [
+       4.4716716,
+       51.9218037
+      ],
+      [
+       4.4716726,
+       51.9218
+      ],
+      [
+       4.4716767,
+       51.921793
+      ],
+      [
+       4.4716798,
+       51.9217898
+      ],
+      [
+       4.4716834,
+       51.9217868
+      ],
+      [
+       4.4716876,
+       51.9217841
+      ],
+      [
+       4.4716922,
+       51.9217818
+      ],
+      [
+       4.4716973,
+       51.9217798
+      ],
+      [
+       4.4717028,
+       51.9217781
+      ],
+      [
+       4.4717085,
+       51.9217769
+      ],
+      [
+       4.4717144,
+       51.9217761
+      ],
+      [
+       4.4717204,
+       51.9217758
+      ],
+      [
+       4.4717265,
+       51.9217759
+      ],
+      [
+       4.4718115,
+       51.9216164
+      ],
+      [
+       4.471881,
+       51.9214859
+      ],
+      [
+       4.4721384,
+       51.9215259
+      ],
+      [
+       4.4721676,
+       51.9214712
+      ],
+      [
+       4.4732281,
+       51.9216894
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00009",
+    "name": "Millennium Tower (Rotterdam Marriott)",
+    "match": "nearest",
+    "distance_m": 4.4,
+    "overture_id": "daaed525-5ecd-48d2-ac24-c07078811672",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w54076131@16",
+      "update_time": "2026-05-25T13:49:49.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     },
+     {
+      "property": "/properties/height",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": 0.951200008392334,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": 18.892135620117188,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4859566,
+       51.9196398
+      ],
+      [
+       4.4856923,
+       51.9201969
+      ],
+      [
+       4.4855194,
+       51.9201651
+      ],
+      [
+       4.485571,
+       51.9200571
+      ],
+      [
+       4.4856202,
+       51.9199541
+      ],
+      [
+       4.4856547,
+       51.9198819
+      ],
+      [
+       4.4852505,
+       51.9198072
+      ],
+      [
+       4.4853807,
+       51.9195339
+      ],
+      [
+       4.4859566,
+       51.9196398
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00010",
+    "name": "Markthal Rotterdam",
+    "match": "nearest",
+    "distance_m": 1.0,
+    "overture_id": "0f08beb3-9b11-4c07-b3d0-6a24789c8b18",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w255342603@3",
+      "update_time": "2025-12-24T09:09:48.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     },
+     {
+      "property": "/properties/height",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": 0.9761999845504761,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": 17.82247543334961,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4793947,
+       51.9159758
+      ],
+      [
+       4.4794233,
+       51.9159297
+      ],
+      [
+       4.4796421,
+       51.9159524
+      ],
+      [
+       4.4796437,
+       51.9159694
+      ],
+      [
+       4.479639,
+       51.91597
+      ],
+      [
+       4.4796403,
+       51.9159936
+      ],
+      [
+       4.4796466,
+       51.9159935
+      ],
+      [
+       4.4796521,
+       51.9160505
+      ],
+      [
+       4.4796476,
+       51.9160512
+      ],
+      [
+       4.4796479,
+       51.9160545
+      ],
+      [
+       4.4796455,
+       51.9160548
+      ],
+      [
+       4.4796465,
+       51.9160623
+      ],
+      [
+       4.4796381,
+       51.916062
+      ],
+      [
+       4.4796239,
+       51.9160884
+      ],
+      [
+       4.4795868,
+       51.916105
+      ],
+      [
+       4.4795084,
+       51.9161048
+      ],
+      [
+       4.4794024,
+       51.9160797
+      ],
+      [
+       4.4792403,
+       51.9160414
+      ],
+      [
+       4.4792922,
+       51.9159574
+      ],
+      [
+       4.4792955,
+       51.9159515
+      ],
+      [
+       4.4793947,
+       51.9159758
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00011",
+    "name": "Cooltoren",
+    "match": "nearest",
+    "distance_m": 7.0,
+    "overture_id": "56cb324b-dfba-429b-8c82-6fbf687db6cc",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w255338266@3",
+      "update_time": "2025-12-24T09:09:42.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4816623,
+       51.9204462
+      ],
+      [
+       4.4816529,
+       51.9204631
+      ],
+      [
+       4.4818111,
+       51.9204956
+      ],
+      [
+       4.4817144,
+       51.9206767
+      ],
+      [
+       4.4817199,
+       51.9206777
+      ],
+      [
+       4.4815681,
+       51.9209555
+      ],
+      [
+       4.4813089,
+       51.9214299
+      ],
+      [
+       4.4812818,
+       51.9214246
+      ],
+      [
+       4.4812217,
+       51.9215368
+      ],
+      [
+       4.4812152,
+       51.921549
+      ],
+      [
+       4.4800837,
+       51.921329
+      ],
+      [
+       4.4801071,
+       51.9212861
+      ],
+      [
+       4.4800851,
+       51.9212816
+      ],
+      [
+       4.4800819,
+       51.9212877
+      ],
+      [
+       4.4799736,
+       51.9212658
+      ],
+      [
+       4.4799771,
+       51.9212594
+      ],
+      [
+       4.4799555,
+       51.921255
+      ],
+      [
+       4.4799392,
+       51.9212853
+      ],
+      [
+       4.4797789,
+       51.9212526
+      ],
+      [
+       4.480201,
+       51.9204622
+      ],
+      [
+       4.4802306,
+       51.9204684
+      ],
+      [
+       4.480248,
+       51.9204353
+      ],
+      [
+       4.4802,
+       51.9204254
+      ],
+      [
+       4.4802053,
+       51.9204156
+      ],
+      [
+       4.480162,
+       51.9204068
+      ],
+      [
+       4.4801624,
+       51.9204019
+      ],
+      [
+       4.4801651,
+       51.9203892
+      ],
+      [
+       4.4801691,
+       51.9203758
+      ],
+      [
+       4.4801739,
+       51.9203639
+      ],
+      [
+       4.4801786,
+       51.9203547
+      ],
+      [
+       4.4801815,
+       51.9203497
+      ],
+      [
+       4.4801855,
+       51.9203428
+      ],
+      [
+       4.4801911,
+       51.920335
+      ],
+      [
+       4.4801979,
+       51.9203257
+      ],
+      [
+       4.4802149,
+       51.9203067
+      ],
+      [
+       4.4802585,
+       51.9203158
+      ],
+      [
+       4.4802642,
+       51.9203058
+      ],
+      [
+       4.4804714,
+       51.9203483
+      ],
+      [
+       4.4806881,
+       51.9203928
+      ],
+      [
+       4.4806875,
+       51.9203948
+      ],
+      [
+       4.4806946,
+       51.9203961
+      ],
+      [
+       4.4806959,
+       51.9203934
+      ],
+      [
+       4.4806958,
+       51.9203905
+      ],
+      [
+       4.4806965,
+       51.9203861
+      ],
+      [
+       4.4806978,
+       51.920383
+      ],
+      [
+       4.4806989,
+       51.9203799
+      ],
+      [
+       4.4807065,
+       51.9203662
+      ],
+      [
+       4.4807169,
+       51.9203538
+      ],
+      [
+       4.4807294,
+       51.9203298
+      ],
+      [
+       4.4807474,
+       51.9203336
+      ],
+      [
+       4.4807674,
+       51.9203374
+      ],
+      [
+       4.4807804,
+       51.9203171
+      ],
+      [
+       4.4807924,
+       51.9203187
+      ],
+      [
+       4.4808038,
+       51.9202974
+      ],
+      [
+       4.4808173,
+       51.9203001
+      ],
+      [
+       4.4808285,
+       51.9202786
+      ],
+      [
+       4.4808927,
+       51.9202917
+      ],
+      [
+       4.4808943,
+       51.9202894
+      ],
+      [
+       4.4810972,
+       51.9203293
+      ],
+      [
+       4.4812096,
+       51.9203475
+      ],
+      [
+       4.4812341,
+       51.9203517
+      ],
+      [
+       4.4812587,
+       51.920356
+      ],
+      [
+       4.4813079,
+       51.9203655
+      ],
+      [
+       4.4813565,
+       51.9203759
+      ],
+      [
+       4.4814033,
+       51.9203864
+      ],
+      [
+       4.4814474,
+       51.9203975
+      ],
+      [
+       4.4814866,
+       51.9204079
+      ],
+      [
+       4.4815158,
+       51.9204161
+      ],
+      [
+       4.4816623,
+       51.9204462
+      ]
+     ],
+     [
+      [
+       4.4803147,
+       51.9209343
+      ],
+      [
+       4.48034,
+       51.9208875
+      ],
+      [
+       4.4801843,
+       51.9208555
+      ],
+      [
+       4.4801591,
+       51.9209023
+      ],
+      [
+       4.4803147,
+       51.9209343
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00012",
+    "name": "World Trade Center Rotterdam",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "0ea6e187-9398-4bdf-a393-1364be9259f4",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r3419081@16",
+      "update_time": "2026-05-08T23:34:32.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     },
+     {
+      "property": "/properties/height",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": 0.9150999784469604,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": 15.320398330688477,
+    "num_floors": 7,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.482119,
+       51.9220938
+      ],
+      [
+       4.4820807,
+       51.9221409
+      ],
+      [
+       4.4820316,
+       51.9222012
+      ],
+      [
+       4.4816594,
+       51.9226644
+      ],
+      [
+       4.4814406,
+       51.9229263
+      ],
+      [
+       4.4813223,
+       51.9228899
+      ],
+      [
+       4.4813301,
+       51.9228802
+      ],
+      [
+       4.481289,
+       51.9228618
+      ],
+      [
+       4.4813681,
+       51.922765
+      ],
+      [
+       4.4814159,
+       51.9227794
+      ],
+      [
+       4.481523,
+       51.92264
+      ],
+      [
+       4.4819133,
+       51.9221678
+      ],
+      [
+       4.4812679,
+       51.9219665
+      ],
+      [
+       4.4813101,
+       51.9218798
+      ],
+      [
+       4.4813206,
+       51.9218583
+      ],
+      [
+       4.4813356,
+       51.921862
+      ],
+      [
+       4.481359,
+       51.9218692
+      ],
+      [
+       4.4813844,
+       51.9218771
+      ],
+      [
+       4.4819921,
+       51.9220664
+      ],
+      [
+       4.4819942,
+       51.9220638
+      ],
+      [
+       4.4819958,
+       51.9220643
+      ],
+      [
+       4.4820013,
+       51.9220574
+      ],
+      [
+       4.482119,
+       51.9220938
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00013",
+    "name": "Timmerhuis (OMA)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "680b80c9-b564-4369-a0e2-b45aabb3dd90",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w255338472@7",
+      "update_time": "2025-12-24T09:09:44.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.480677,
+       51.9225995
+      ],
+      [
+       4.4807768,
+       51.9226177
+      ],
+      [
+       4.4807396,
+       51.9226986
+      ],
+      [
+       4.4807312,
+       51.922697
+      ],
+      [
+       4.4806163,
+       51.9229394
+      ],
+      [
+       4.480468,
+       51.9232521
+      ],
+      [
+       4.4804556,
+       51.9232782
+      ],
+      [
+       4.4804634,
+       51.9232796
+      ],
+      [
+       4.4804627,
+       51.9232811
+      ],
+      [
+       4.480425,
+       51.9233603
+      ],
+      [
+       4.4803219,
+       51.9233418
+      ],
+      [
+       4.4803305,
+       51.9233241
+      ],
+      [
+       4.4803208,
+       51.9233229
+      ],
+      [
+       4.4802841,
+       51.923316
+      ],
+      [
+       4.4802474,
+       51.923309
+      ],
+      [
+       4.4796877,
+       51.923207
+      ],
+      [
+       4.479682,
+       51.9232172
+      ],
+      [
+       4.4796407,
+       51.9232094
+      ],
+      [
+       4.4795993,
+       51.9232015
+      ],
+      [
+       4.4795952,
+       51.9232095
+      ],
+      [
+       4.4794936,
+       51.9231935
+      ],
+      [
+       4.4794987,
+       51.9231828
+      ],
+      [
+       4.4790834,
+       51.923106
+      ],
+      [
+       4.4790753,
+       51.9231222
+      ],
+      [
+       4.4790378,
+       51.9231153
+      ],
+      [
+       4.4790353,
+       51.9231198
+      ],
+      [
+       4.4789721,
+       51.9231088
+      ],
+      [
+       4.4789748,
+       51.9231036
+      ],
+      [
+       4.478964,
+       51.9231016
+      ],
+      [
+       4.4789373,
+       51.9230967
+      ],
+      [
+       4.4789482,
+       51.9230738
+      ],
+      [
+       4.4789333,
+       51.9230711
+      ],
+      [
+       4.4789512,
+       51.923033
+      ],
+      [
+       4.4789662,
+       51.9230359
+      ],
+      [
+       4.4789772,
+       51.9230129
+      ],
+      [
+       4.4790573,
+       51.9230281
+      ],
+      [
+       4.4791371,
+       51.9228573
+      ],
+      [
+       4.479105,
+       51.9228504
+      ],
+      [
+       4.479137,
+       51.9227832
+      ],
+      [
+       4.4791138,
+       51.9227789
+      ],
+      [
+       4.4791406,
+       51.9227226
+      ],
+      [
+       4.4791674,
+       51.9226662
+      ],
+      [
+       4.4791909,
+       51.9226704
+      ],
+      [
+       4.4791991,
+       51.9226533
+      ],
+      [
+       4.4792235,
+       51.9226023
+      ],
+      [
+       4.4792484,
+       51.9226069
+      ],
+      [
+       4.4792554,
+       51.9226082
+      ],
+      [
+       4.4793356,
+       51.9224377
+      ],
+      [
+       4.4792585,
+       51.9224238
+      ],
+      [
+       4.4792695,
+       51.9224006
+      ],
+      [
+       4.4792574,
+       51.9223985
+      ],
+      [
+       4.4792752,
+       51.922361
+      ],
+      [
+       4.4792874,
+       51.9223632
+      ],
+      [
+       4.4792984,
+       51.9223402
+      ],
+      [
+       4.4793357,
+       51.9223469
+      ],
+      [
+       4.4793382,
+       51.9223415
+      ],
+      [
+       4.4793992,
+       51.9223527
+      ],
+      [
+       4.4793968,
+       51.922358
+      ],
+      [
+       4.4794354,
+       51.9223651
+      ],
+      [
+       4.4794283,
+       51.9223807
+      ],
+      [
+       4.4794878,
+       51.9223915
+      ],
+      [
+       4.4798419,
+       51.9224555
+      ],
+      [
+       4.4798473,
+       51.9224474
+      ],
+      [
+       4.4799468,
+       51.9224658
+      ],
+      [
+       4.4799445,
+       51.9224727
+      ],
+      [
+       4.4799867,
+       51.9224805
+      ],
+      [
+       4.4800288,
+       51.9224882
+      ],
+      [
+       4.480024,
+       51.9224986
+      ],
+      [
+       4.4802256,
+       51.9225356
+      ],
+      [
+       4.4802268,
+       51.9225329
+      ],
+      [
+       4.4803821,
+       51.9225613
+      ],
+      [
+       4.4803815,
+       51.9225628
+      ],
+      [
+       4.4806383,
+       51.9226091
+      ],
+      [
+       4.4806693,
+       51.9226147
+      ],
+      [
+       4.480677,
+       51.9225995
+      ]
+     ],
+     [
+      [
+       4.4798545,
+       51.9227588
+      ],
+      [
+       4.4799401,
+       51.9227738
+      ],
+      [
+       4.4798597,
+       51.9229465
+      ],
+      [
+       4.4797725,
+       51.9229315
+      ],
+      [
+       4.4797292,
+       51.9229241
+      ],
+      [
+       4.4797286,
+       51.9229258
+      ],
+      [
+       4.4797306,
+       51.9229265
+      ],
+      [
+       4.4797121,
+       51.9229642
+      ],
+      [
+       4.4797095,
+       51.922964
+      ],
+      [
+       4.4796467,
+       51.923097
+      ],
+      [
+       4.4796902,
+       51.923105
+      ],
+      [
+       4.4800061,
+       51.9231634
+      ],
+      [
+       4.4800206,
+       51.9231348
+      ],
+      [
+       4.4800185,
+       51.923134
+      ],
+      [
+       4.4800618,
+       51.9230453
+      ],
+      [
+       4.4800565,
+       51.9230441
+      ],
+      [
+       4.4800515,
+       51.9230374
+      ],
+      [
+       4.4800655,
+       51.9230089
+      ],
+      [
+       4.4800766,
+       51.9230052
+      ],
+      [
+       4.4800808,
+       51.9230058
+      ],
+      [
+       4.4801802,
+       51.9227981
+      ],
+      [
+       4.4801757,
+       51.9227971
+      ],
+      [
+       4.48017,
+       51.9227906
+      ],
+      [
+       4.4801836,
+       51.9227618
+      ],
+      [
+       4.4801938,
+       51.9227581
+      ],
+      [
+       4.4801976,
+       51.9227588
+      ],
+      [
+       4.4802402,
+       51.9226697
+      ],
+      [
+       4.4802431,
+       51.92267
+      ],
+      [
+       4.4802562,
+       51.9226409
+      ],
+      [
+       4.4799378,
+       51.9225835
+      ],
+      [
+       4.4798945,
+       51.9225754
+      ],
+      [
+       4.4798302,
+       51.92271
+      ],
+      [
+       4.4798336,
+       51.922711
+      ],
+      [
+       4.4798155,
+       51.9227471
+      ],
+      [
+       4.4798136,
+       51.922747
+      ],
+      [
+       4.4798115,
+       51.9227513
+      ],
+      [
+       4.4798545,
+       51.9227588
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00014",
+    "name": "Stadhuis Rotterdam (City Hall)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "af0fb544-a1f2-47ad-9389-ded9e47e0bb0",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r3419080@7",
+      "update_time": "2026-05-08T18:31:10.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     },
+     {
+      "property": "/properties/height",
+      "dataset": "Microsoft ML Buildings",
+      "license": "ODbL-1.0",
+      "record_id": null,
+      "update_time": null,
+      "confidence": 0.6794999837875366,
+      "between": null,
+      "provider": "microsoft",
+      "resource": "ml_buildings",
+      "version": "2026-08-11"
+     }
+    ],
+    "height_m": 18.680370330810547,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4690987,
+       51.9116863
+      ],
+      [
+       4.4691947,
+       51.9117144
+      ],
+      [
+       4.4692665,
+       51.9116142
+      ],
+      [
+       4.4691047,
+       51.9115676
+      ],
+      [
+       4.4691292,
+       51.9115351
+      ],
+      [
+       4.469291,
+       51.9115816
+      ],
+      [
+       4.4693391,
+       51.9115189
+      ],
+      [
+       4.4693481,
+       51.9115072
+      ],
+      [
+       4.4691584,
+       51.9114524
+      ],
+      [
+       4.4690269,
+       51.9114143
+      ],
+      [
+       4.4690172,
+       51.9114115
+      ],
+      [
+       4.4689976,
+       51.9114058
+      ],
+      [
+       4.4689888,
+       51.9114033
+      ],
+      [
+       4.4689047,
+       51.911379
+      ],
+      [
+       4.4689617,
+       51.9113035
+      ],
+      [
+       4.4689662,
+       51.9112976
+      ],
+      [
+       4.4689864,
+       51.9112709
+      ],
+      [
+       4.4689907,
+       51.9112652
+      ],
+      [
+       4.4689923,
+       51.9112628
+      ],
+      [
+       4.4679773,
+       51.9109703
+      ],
+      [
+       4.4677828,
+       51.9109142
+      ],
+      [
+       4.4673432,
+       51.9114971
+      ],
+      [
+       4.4670312,
+       51.9119109
+      ],
+      [
+       4.4659647,
+       51.9116043
+      ],
+      [
+       4.4659803,
+       51.9115836
+      ],
+      [
+       4.4661915,
+       51.9113026
+      ],
+      [
+       4.4667009,
+       51.9106279
+      ],
+      [
+       4.4667105,
+       51.9106317
+      ],
+      [
+       4.4670252,
+       51.9101983
+      ],
+      [
+       4.4680892,
+       51.9105047
+      ],
+      [
+       4.4681294,
+       51.910452
+      ],
+      [
+       4.4682148,
+       51.9103399
+      ],
+      [
+       4.4681477,
+       51.9103208
+      ],
+      [
+       4.4684064,
+       51.9099779
+      ],
+      [
+       4.4683744,
+       51.9099686
+      ],
+      [
+       4.4684467,
+       51.9098721
+      ],
+      [
+       4.4679555,
+       51.9097309
+      ],
+      [
+       4.4678474,
+       51.9098748
+      ],
+      [
+       4.4678145,
+       51.9098653
+      ],
+      [
+       4.4679176,
+       51.909728
+      ],
+      [
+       4.4677707,
+       51.9096855
+      ],
+      [
+       4.4677809,
+       51.9096721
+      ],
+      [
+       4.4688952,
+       51.9099937
+      ],
+      [
+       4.4689175,
+       51.9100001
+      ],
+      [
+       4.4689725,
+       51.9099268
+      ],
+      [
+       4.4690902,
+       51.9099607
+      ],
+      [
+       4.4689891,
+       51.9100945
+      ],
+      [
+       4.4691313,
+       51.9101355
+      ],
+      [
+       4.4691087,
+       51.9101654
+      ],
+      [
+       4.4701105,
+       51.9104541
+      ],
+      [
+       4.4701201,
+       51.9104413
+      ],
+      [
+       4.470133,
+       51.9104241
+      ],
+      [
+       4.4702013,
+       51.9104438
+      ],
+      [
+       4.4702753,
+       51.9104651
+      ],
+      [
+       4.470306,
+       51.9104244
+      ],
+      [
+       4.4703763,
+       51.9103316
+      ],
+      [
+       4.4705166,
+       51.910372
+      ],
+      [
+       4.4704612,
+       51.9104455
+      ],
+      [
+       4.4714098,
+       51.9107187
+      ],
+      [
+       4.4714002,
+       51.9107313
+      ],
+      [
+       4.4714657,
+       51.9107502
+      ],
+      [
+       4.4714679,
+       51.9107474
+      ],
+      [
+       4.4714757,
+       51.9107497
+      ],
+      [
+       4.4714736,
+       51.9107525
+      ],
+      [
+       4.4715605,
+       51.9107776
+      ],
+      [
+       4.4715627,
+       51.9107748
+      ],
+      [
+       4.4715706,
+       51.9107771
+      ],
+      [
+       4.4715629,
+       51.9107872
+      ],
+      [
+       4.4715551,
+       51.9107849
+      ],
+      [
+       4.4714745,
+       51.910892
+      ],
+      [
+       4.4714826,
+       51.9108946
+      ],
+      [
+       4.4714788,
+       51.9108993
+      ],
+      [
+       4.4715657,
+       51.9109242
+      ],
+      [
+       4.4715698,
+       51.9109194
+      ],
+      [
+       4.4715771,
+       51.9109215
+      ],
+      [
+       4.4715701,
+       51.9109316
+      ],
+      [
+       4.4715655,
+       51.9109303
+      ],
+      [
+       4.471485,
+       51.9110373
+      ],
+      [
+       4.471493,
+       51.91104
+      ],
+      [
+       4.4714856,
+       51.9110499
+      ],
+      [
+       4.471477,
+       51.911048
+      ],
+      [
+       4.4713967,
+       51.9111548
+      ],
+      [
+       4.4714045,
+       51.9111572
+      ],
+      [
+       4.471397,
+       51.9111674
+      ],
+      [
+       4.4713889,
+       51.9111651
+      ],
+      [
+       4.471371,
+       51.9111886
+      ],
+      [
+       4.4714348,
+       51.9112973
+      ],
+      [
+       4.4714238,
+       51.9113117
+      ],
+      [
+       4.4714861,
+       51.9113298
+      ],
+      [
+       4.47149,
+       51.9113246
+      ],
+      [
+       4.471506,
+       51.9113293
+      ],
+      [
+       4.4715023,
+       51.9113344
+      ],
+      [
+       4.4715849,
+       51.9113587
+      ],
+      [
+       4.4715884,
+       51.9113532
+      ],
+      [
+       4.4715962,
+       51.9113558
+      ],
+      [
+       4.4715892,
+       51.9113655
+      ],
+      [
+       4.4715842,
+       51.9113646
+      ],
+      [
+       4.4715664,
+       51.9113881
+      ],
+      [
+       4.4715956,
+       51.9113966
+      ],
+      [
+       4.4715164,
+       51.9115031
+      ],
+      [
+       4.4714865,
+       51.9114945
+      ],
+      [
+       4.4714103,
+       51.9115934
+      ],
+      [
+       4.4711937,
+       51.9115313
+      ],
+      [
+       4.47093,
+       51.9114557
+      ],
+      [
+       4.469981,
+       51.9111837
+      ],
+      [
+       4.4699612,
+       51.9112099
+      ],
+      [
+       4.4699361,
+       51.9112433
+      ],
+      [
+       4.4696587,
+       51.9116115
+      ],
+      [
+       4.4696115,
+       51.9116741
+      ],
+      [
+       4.4695023,
+       51.9118191
+      ],
+      [
+       4.4692364,
+       51.9117411
+      ],
+      [
+       4.4690897,
+       51.9116981
+      ],
+      [
+       4.4690987,
+       51.9116863
+      ]
+     ],
+     [
+      [
+       4.4684367,
+       51.9102197
+      ],
+      [
+       4.4686262,
+       51.910274
+      ],
+      [
+       4.4686481,
+       51.9102451
+      ],
+      [
+       4.4684587,
+       51.9101905
+      ],
+      [
+       4.4684367,
+       51.9102197
+      ]
+     ],
+     [
+      [
+       4.4683927,
+       51.9102784
+      ],
+      [
+       4.4685818,
+       51.9103324
+      ],
+      [
+       4.4686043,
+       51.9103037
+      ],
+      [
+       4.4684151,
+       51.910249
+      ],
+      [
+       4.4683927,
+       51.9102784
+      ]
+     ],
+     [
+      [
+       4.4686163,
+       51.9106387
+      ],
+      [
+       4.4685855,
+       51.9106299
+      ],
+      [
+       4.4685767,
+       51.9106417
+      ],
+      [
+       4.4686074,
+       51.9106504
+      ],
+      [
+       4.4686163,
+       51.9106387
+      ]
+     ],
+     [
+      [
+       4.4690734,
+       51.9107848
+      ],
+      [
+       4.4691046,
+       51.9107941
+      ],
+      [
+       4.4691137,
+       51.9107821
+      ],
+      [
+       4.4690828,
+       51.9107729
+      ],
+      [
+       4.4690734,
+       51.9107848
+      ]
+     ],
+     [
+      [
+       4.4705755,
+       51.9104896
+      ],
+      [
+       4.4705439,
+       51.9104804
+      ],
+      [
+       4.4705349,
+       51.9104923
+      ],
+      [
+       4.4705664,
+       51.9105016
+      ],
+      [
+       4.4705755,
+       51.9104896
+      ]
+     ],
+     [
+      [
+       4.4692718,
+       51.9106446
+      ],
+      [
+       4.4693185,
+       51.9106581
+      ],
+      [
+       4.4692669,
+       51.9107261
+      ],
+      [
+       4.4693144,
+       51.9107398
+      ],
+      [
+       4.4693667,
+       51.910672
+      ],
+      [
+       4.4694133,
+       51.9106854
+      ],
+      [
+       4.4693622,
+       51.9107536
+      ],
+      [
+       4.4693725,
+       51.9107566
+      ],
+      [
+       4.4693629,
+       51.9107695
+      ],
+      [
+       4.4694485,
+       51.9107941
+      ],
+      [
+       4.4694581,
+       51.9107813
+      ],
+      [
+       4.4698558,
+       51.9108961
+      ],
+      [
+       4.4699026,
+       51.9109096
+      ],
+      [
+       4.4702123,
+       51.9105001
+      ],
+      [
+       4.4696702,
+       51.9103438
+      ],
+      [
+       4.4696204,
+       51.9104099
+      ],
+      [
+       4.4695735,
+       51.9103965
+      ],
+      [
+       4.4696233,
+       51.9103303
+      ],
+      [
+       4.4695757,
+       51.9103166
+      ],
+      [
+       4.4695258,
+       51.9103827
+      ],
+      [
+       4.4694785,
+       51.910369
+      ],
+      [
+       4.4695283,
+       51.9103029
+      ],
+      [
+       4.4688894,
+       51.9101188
+      ],
+      [
+       4.468581,
+       51.9105281
+      ],
+      [
+       4.4691292,
+       51.9106863
+      ],
+      [
+       4.4691198,
+       51.9106988
+      ],
+      [
+       4.4692055,
+       51.9107234
+      ],
+      [
+       4.4692148,
+       51.9107111
+      ],
+      [
+       4.4692205,
+       51.9107127
+      ],
+      [
+       4.4692718,
+       51.9106446
+      ]
+     ],
+     [
+      [
+       4.4709402,
+       51.9107268
+      ],
+      [
+       4.4709624,
+       51.9106974
+      ],
+      [
+       4.4709386,
+       51.9106905
+      ],
+      [
+       4.4709165,
+       51.9107199
+      ],
+      [
+       4.4709402,
+       51.9107268
+      ]
+     ],
+     [
+      [
+       4.469464,
+       51.9108841
+      ],
+      [
+       4.4694552,
+       51.9108957
+      ],
+      [
+       4.4694855,
+       51.9109045
+      ],
+      [
+       4.4694943,
+       51.9108929
+      ],
+      [
+       4.469464,
+       51.9108841
+      ]
+     ],
+     [
+      [
+       4.4693419,
+       51.9108489
+      ],
+      [
+       4.4693328,
+       51.9108609
+      ],
+      [
+       4.4693644,
+       51.9108701
+      ],
+      [
+       4.4693735,
+       51.910858
+      ],
+      [
+       4.4693419,
+       51.9108489
+      ]
+     ],
+     [
+      [
+       4.4701017,
+       51.9110667
+      ],
+      [
+       4.4700926,
+       51.9110785
+      ],
+      [
+       4.4701017,
+       51.9110812
+      ],
+      [
+       4.4701241,
+       51.9110878
+      ],
+      [
+       4.4701332,
+       51.9110759
+      ],
+      [
+       4.4701017,
+       51.9110667
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00016",
+    "name": "Erasmus MC Tower",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "4218f534-4dc5-4ca1-9109-c45385fc6940",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r13401831@2",
+      "update_time": "2024-09-13T16:43:12.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4702809,
+       51.9138487
+      ],
+      [
+       4.4703592,
+       51.9137233
+      ],
+      [
+       4.4703176,
+       51.9136527
+      ],
+      [
+       4.4704412,
+       51.9134546
+      ],
+      [
+       4.4704389,
+       51.9134507
+      ],
+      [
+       4.4705094,
+       51.9133387
+      ],
+      [
+       4.4705045,
+       51.9133297
+      ],
+      [
+       4.4710441,
+       51.912458
+      ],
+      [
+       4.4710609,
+       51.9124621
+      ],
+      [
+       4.4716108,
+       51.9115881
+      ],
+      [
+       4.4716793,
+       51.9116078
+      ],
+      [
+       4.4716383,
+       51.911673
+      ],
+      [
+       4.4711312,
+       51.9124789
+      ],
+      [
+       4.4727247,
+       51.9128613
+      ],
+      [
+       4.4727023,
+       51.9128974
+      ],
+      [
+       4.4727202,
+       51.9129017
+      ],
+      [
+       4.4726284,
+       51.9130485
+      ],
+      [
+       4.4723907,
+       51.9134287
+      ],
+      [
+       4.4723,
+       51.9135735
+      ],
+      [
+       4.4722955,
+       51.9135725
+      ],
+      [
+       4.4722379,
+       51.9136648
+      ],
+      [
+       4.4721785,
+       51.9137599
+      ],
+      [
+       4.4720979,
+       51.9137408
+      ],
+      [
+       4.4709468,
+       51.9134683
+      ],
+      [
+       4.4706542,
+       51.9139371
+      ],
+      [
+       4.4704302,
+       51.9138858
+      ],
+      [
+       4.4703372,
+       51.9138621
+      ],
+      [
+       4.4702809,
+       51.9138487
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00018",
+    "name": "Het Nieuwe Instituut",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "7602e89f-4b6a-485a-8aa8-06a41c3bdc72",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w255338325@18",
+      "update_time": "2026-03-22T18:28:00.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4664461,
+       51.905446
+      ],
+      [
+       4.4664253,
+       51.9054171
+      ],
+      [
+       4.4664155,
+       51.9053869
+      ],
+      [
+       4.4664134,
+       51.9053491
+      ],
+      [
+       4.4664235,
+       51.9053344
+      ],
+      [
+       4.4664394,
+       51.905322
+      ],
+      [
+       4.4664742,
+       51.9053092
+      ],
+      [
+       4.4665282,
+       51.9052907
+      ],
+      [
+       4.4665789,
+       51.9052812
+      ],
+      [
+       4.4666497,
+       51.905277
+      ],
+      [
+       4.4666567,
+       51.9052771
+      ],
+      [
+       4.4666851,
+       51.9052777
+      ],
+      [
+       4.4667118,
+       51.9052828
+      ],
+      [
+       4.4667354,
+       51.9052954
+      ],
+      [
+       4.4667668,
+       51.9053278
+      ],
+      [
+       4.4667847,
+       51.9053561
+      ],
+      [
+       4.4667898,
+       51.9053922
+      ],
+      [
+       4.4667832,
+       51.9054297
+      ],
+      [
+       4.4667625,
+       51.9054749
+      ],
+      [
+       4.4667405,
+       51.9055015
+      ],
+      [
+       4.4667259,
+       51.9055103
+      ],
+      [
+       4.4667083,
+       51.9055169
+      ],
+      [
+       4.4666691,
+       51.905525
+      ],
+      [
+       4.4666278,
+       51.9055304
+      ],
+      [
+       4.4666075,
+       51.9055307
+      ],
+      [
+       4.4665855,
+       51.9055273
+      ],
+      [
+       4.4665379,
+       51.9055084
+      ],
+      [
+       4.4664805,
+       51.905476
+      ],
+      [
+       4.4664461,
+       51.905446
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00019",
+    "name": "Euromast Spire",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "27031da7-1ce3-4e17-ba3b-6d4076724254",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w238220164@20",
+      "update_time": "2024-08-11T17:38:14.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 97.0,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.4821976,
+       51.9099181
+      ],
+      [
+       4.4820466,
+       51.9100913
+      ],
+      [
+       4.4820094,
+       51.910134
+      ],
+      [
+       4.481925,
+       51.910233
+      ],
+      [
+       4.4818408,
+       51.9102053
+      ],
+      [
+       4.4818427,
+       51.9102031
+      ],
+      [
+       4.4815651,
+       51.9101122
+      ],
+      [
+       4.4815633,
+       51.9101143
+      ],
+      [
+       4.481352,
+       51.9100449
+      ],
+      [
+       4.4816198,
+       51.9097331
+      ],
+      [
+       4.4816295,
+       51.9097222
+      ],
+      [
+       4.4817116,
+       51.9097505
+      ],
+      [
+       4.4817098,
+       51.9097525
+      ],
+      [
+       4.4817558,
+       51.9097684
+      ],
+      [
+       4.4817576,
+       51.9097663
+      ],
+      [
+       4.4821976,
+       51.9099181
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-BLD-00020",
+    "name": "De Hoge Heren (Twin Towers)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "1fa3ae3a-25ca-4235-83d0-1e4d0a87e4f6",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w255338022@7",
+      "update_time": "2026-05-29T07:40:19.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 93.0,
+    "num_floors": 28,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       4.489476,
+       51.9070688
+      ],
+      [
+       4.4895826,
+       51.9071724
+      ],
+      [
+       4.4895479,
+       51.9071863
+      ],
+      [
+       4.4895971,
+       51.9072116
+      ],
+      [
+       4.4896004,
+       51.9072097
+      ],
+      [
+       4.4896042,
+       51.9072082
+      ],
+      [
+       4.4896084,
+       51.9072071
+      ],
+      [
+       4.4896128,
+       51.9072065
+      ],
+      [
+       4.4896173,
+       51.9072063
+      ],
+      [
+       4.4896218,
+       51.9072066
+      ],
+      [
+       4.4896262,
+       51.9072074
+      ],
+      [
+       4.4896302,
+       51.9072086
+      ],
+      [
+       4.4896339,
+       51.9072102
+      ],
+      [
+       4.4896372,
+       51.9072121
+      ],
+      [
+       4.4896398,
+       51.9072144
+      ],
+      [
+       4.4896417,
+       51.9072169
+      ],
+      [
+       4.489643,
+       51.9072196
+      ],
+      [
+       4.4896435,
+       51.9072224
+      ],
+      [
+       4.4896432,
+       51.9072252
+      ],
+      [
+       4.4896422,
+       51.9072279
+      ],
+      [
+       4.4896405,
+       51.9072305
+      ],
+      [
+       4.489638,
+       51.9072329
+      ],
+      [
+       4.4897281,
+       51.9072793
+      ],
+      [
+       4.4897224,
+       51.9072833
+      ],
+      [
+       4.4897164,
+       51.9072871
+      ],
+      [
+       4.48971,
+       51.9072906
+      ],
+      [
+       4.4897033,
+       51.9072939
+      ],
+      [
+       4.4896962,
+       51.907297
+      ],
+      [
+       4.4896889,
+       51.9072998
+      ],
+      [
+       4.4896814,
+       51.9073023
+      ],
+      [
+       4.4896736,
+       51.9073046
+      ],
+      [
+       4.4896656,
+       51.9073066
+      ],
+      [
+       4.4896505,
+       51.9073099
+      ],
+      [
+       4.4895048,
+       51.9073422
+      ],
+      [
+       4.4894388,
+       51.9073569
+      ],
+      [
+       4.4894363,
+       51.9073574
+      ],
+      [
+       4.4894338,
+       51.907358
+      ],
+      [
+       4.4894314,
+       51.9073587
+      ],
+      [
+       4.489429,
+       51.9073593
+      ],
+      [
+       4.4894266,
+       51.90736
+      ],
+      [
+       4.4894243,
+       51.9073607
+      ],
+      [
+       4.489422,
+       51.9073615
+      ],
+      [
+       4.4894197,
+       51.9073623
+      ],
+      [
+       4.4894174,
+       51.9073631
+      ],
+      [
+       4.4894137,
+       51.9073645
+      ],
+      [
+       4.4894101,
+       51.907366
+      ],
+      [
+       4.4894066,
+       51.9073676
+      ],
+      [
+       4.4894032,
+       51.9073693
+      ],
+      [
+       4.4893999,
+       51.9073711
+      ],
+      [
+       4.4893967,
+       51.9073729
+      ],
+      [
+       4.4893937,
+       51.9073748
+      ],
+      [
+       4.4893907,
+       51.9073768
+      ],
+      [
+       4.4893879,
+       51.9073788
+      ],
+      [
+       4.4892713,
+       51.9074653
+      ],
+      [
+       4.4886424,
+       51.9071413
+      ],
+      [
+       4.4887493,
+       51.9070621
+      ],
+      [
+       4.4889782,
+       51.9068924
+      ],
+      [
+       4.4890436,
+       51.9069263
+      ],
+      [
+       4.4890945,
+       51.9069528
+      ],
+      [
+       4.4890978,
+       51.9069509
+      ],
+      [
+       4.4891016,
+       51.9069494
+      ],
+      [
+       4.4891058,
+       51.9069483
+      ],
+      [
+       4.4891101,
+       51.9069477
+      ],
+      [
+       4.4891146,
+       51.9069475
+      ],
+      [
+       4.4891191,
+       51.9069478
+      ],
+      [
+       4.4891234,
+       51.9069486
+      ],
+      [
+       4.4891275,
+       51.9069497
+      ],
+      [
+       4.4891311,
+       51.9069513
+      ],
+      [
+       4.4891343,
+       51.9069533
+      ],
+      [
+       4.489137,
+       51.9069555
+      ],
+      [
+       4.489139,
+       51.906958
+      ],
+      [
+       4.4891403,
+       51.9069607
+      ],
+      [
+       4.4891408,
+       51.9069634
+      ],
+      [
+       4.4891406,
+       51.9069662
+      ],
+      [
+       4.4891397,
+       51.9069689
+      ],
+      [
+       4.489138,
+       51.9069715
+      ],
+      [
+       4.4891357,
+       51.9069739
+      ],
+      [
+       4.4892376,
+       51.9070264
+      ],
+      [
+       4.4893019,
+       51.9069786
+      ],
+      [
+       4.4894356,
+       51.9070465
+      ],
+      [
+       4.4894394,
+       51.9070435
+      ],
+      [
+       4.4894467,
+       51.9070473
+      ],
+      [
+       4.4894221,
+       51.9070655
+      ],
+      [
+       4.4894492,
+       51.9070794
+      ],
+      [
+       4.4894739,
+       51.9070612
+      ],
+      [
+       4.4894811,
+       51.9070649
+      ],
+      [
+       4.489476,
+       51.9070688
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "NLD-INF-00002",
+    "name": "Rotterdam Metro \u2014 Wilhelminaplein Station",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "49f57169-cf5e-4d01-9e8e-8c67a4c2240f",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w667754338@9",
+      "update_time": "2026-05-09T18:24:53.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 96.5,
+    "num_floors": 23,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.853395,
+       1.2793034
+      ],
+      [
+       103.8542055,
+       1.2787754
+      ],
+      [
+       103.8542207,
+       1.2788895
+      ],
+      [
+       103.8541522,
+       1.2788987
+      ],
+      [
+       103.8541991,
+       1.2792508
+      ],
+      [
+       103.854562,
+       1.2792025
+      ],
+      [
+       103.8547666,
+       1.2791752
+      ],
+      [
+       103.8547454,
+       1.2790159
+      ],
+      [
+       103.8547235,
+       1.2788518
+      ],
+      [
+       103.8548072,
+       1.2788448
+      ],
+      [
+       103.8552926,
+       1.2795796
+      ],
+      [
+       103.8551349,
+       1.2794932
+      ],
+      [
+       103.8550457,
+       1.2794444
+      ],
+      [
+       103.8549305,
+       1.2796453
+      ],
+      [
+       103.8551304,
+       1.2797445
+      ],
+      [
+       103.8552672,
+       1.2798745
+      ],
+      [
+       103.8545117,
+       1.2803282
+      ],
+      [
+       103.8543788,
+       1.279959
+      ],
+      [
+       103.8542314,
+       1.2799047
+      ],
+      [
+       103.853914,
+       1.2800141
+      ],
+      [
+       103.8540687,
+       1.2804434
+      ],
+      [
+       103.8538203,
+       1.2800143
+      ],
+      [
+       103.8538053,
+       1.2799886
+      ],
+      [
+       103.8537167,
+       1.2798357
+      ],
+      [
+       103.8541069,
+       1.2795908
+      ],
+      [
+       103.8539425,
+       1.279329
+      ],
+      [
+       103.8535523,
+       1.2795739
+      ],
+      [
+       103.853395,
+       1.2793034
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00001",
+    "name": "Marina Bay Financial Centre \u2014 Tower 3",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "11919861-0fd7-49f0-b13c-86047ed69a99",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w509003525@8",
+      "update_time": "2022-08-30T03:33:39.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 19.0,
+    "num_floors": 4,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8610173,
+       1.285036
+      ],
+      [
+       103.8609826,
+       1.2848989
+      ],
+      [
+       103.8609147,
+       1.2847022
+      ],
+      [
+       103.860846,
+       1.2844417
+      ],
+      [
+       103.860746,
+       1.2841248
+      ],
+      [
+       103.8606844,
+       1.2839598
+      ],
+      [
+       103.8606228,
+       1.2838056
+      ],
+      [
+       103.860497,
+       1.2835257
+      ],
+      [
+       103.8603308,
+       1.2832159
+      ],
+      [
+       103.8602257,
+       1.2830433
+      ],
+      [
+       103.8601815,
+       1.2829848
+      ],
+      [
+       103.8599698,
+       1.282688
+      ],
+      [
+       103.8598239,
+       1.2825055
+      ],
+      [
+       103.8598747,
+       1.2824039
+      ],
+      [
+       103.859959,
+       1.2823283
+      ],
+      [
+       103.8600916,
+       1.2822886
+      ],
+      [
+       103.8604051,
+       1.2826851
+      ],
+      [
+       103.8605401,
+       1.2829092
+      ],
+      [
+       103.8607372,
+       1.2832315
+      ],
+      [
+       103.8608748,
+       1.2835139
+      ],
+      [
+       103.8609999,
+       1.2838001
+      ],
+      [
+       103.8610867,
+       1.2840541
+      ],
+      [
+       103.8611461,
+       1.284261
+      ],
+      [
+       103.8611969,
+       1.2844555
+      ],
+      [
+       103.8612302,
+       1.2846658
+      ],
+      [
+       103.8612569,
+       1.2848545
+      ],
+      [
+       103.8612425,
+       1.2849657
+      ],
+      [
+       103.8612318,
+       1.2850442
+      ],
+      [
+       103.8612164,
+       1.2850935
+      ],
+      [
+       103.8611939,
+       1.2851262
+      ],
+      [
+       103.8611632,
+       1.2851505
+      ],
+      [
+       103.8611359,
+       1.2851574
+      ],
+      [
+       103.8611099,
+       1.2851541
+      ],
+      [
+       103.8610808,
+       1.2851351
+      ],
+      [
+       103.8610442,
+       1.2850909
+      ],
+      [
+       103.8610173,
+       1.285036
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00004",
+    "name": "Marina Bay Sands \u2014 Towers & SkyPark",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "16fbc88a-46cb-4d17-bc08-b2f59f156c62",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w116800998@37",
+      "update_time": "2025-11-26T17:13:51.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 207.0,
+    "num_floors": 57,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8521591,
+       1.2769688
+      ],
+      [
+       103.8521196,
+       1.2769053
+      ],
+      [
+       103.8525554,
+       1.2766377
+      ],
+      [
+       103.8526158,
+       1.2767308
+      ],
+      [
+       103.8526273,
+       1.276723
+      ],
+      [
+       103.8526039,
+       1.2766872
+      ],
+      [
+       103.8526022,
+       1.2766736
+      ],
+      [
+       103.8526096,
+       1.2766599
+      ],
+      [
+       103.8526233,
+       1.2766529
+      ],
+      [
+       103.8526373,
+       1.2766589
+      ],
+      [
+       103.8526767,
+       1.276721
+      ],
+      [
+       103.852672,
+       1.276736
+      ],
+      [
+       103.8526628,
+       1.2767455
+      ],
+      [
+       103.852647,
+       1.2767451
+      ],
+      [
+       103.8526352,
+       1.276737
+      ],
+      [
+       103.852623,
+       1.2767442
+      ],
+      [
+       103.852711,
+       1.2768884
+      ],
+      [
+       103.8527071,
+       1.2769346
+      ],
+      [
+       103.8527053,
+       1.2769392
+      ],
+      [
+       103.8526883,
+       1.276981
+      ],
+      [
+       103.8526841,
+       1.2769892
+      ],
+      [
+       103.8526361,
+       1.2770831
+      ],
+      [
+       103.8526214,
+       1.2771738
+      ],
+      [
+       103.8526227,
+       1.2772682
+      ],
+      [
+       103.8526407,
+       1.2773053
+      ],
+      [
+       103.8526497,
+       1.277324
+      ],
+      [
+       103.8527154,
+       1.2774139
+      ],
+      [
+       103.8527849,
+       1.2775477
+      ],
+      [
+       103.852805,
+       1.2775818
+      ],
+      [
+       103.8528143,
+       1.2775974
+      ],
+      [
+       103.8528529,
+       1.2776278
+      ],
+      [
+       103.852915,
+       1.2776414
+      ],
+      [
+       103.852995,
+       1.2776462
+      ],
+      [
+       103.8530399,
+       1.2776659
+      ],
+      [
+       103.8531022,
+       1.2776908
+      ],
+      [
+       103.8532127,
+       1.2777141
+      ],
+      [
+       103.8532301,
+       1.2777178
+      ],
+      [
+       103.853307,
+       1.277844
+      ],
+      [
+       103.8533174,
+       1.2778352
+      ],
+      [
+       103.8533134,
+       1.2778263
+      ],
+      [
+       103.853323,
+       1.277809
+      ],
+      [
+       103.8533372,
+       1.2778002
+      ],
+      [
+       103.8533514,
+       1.2778073
+      ],
+      [
+       103.8533889,
+       1.2778701
+      ],
+      [
+       103.8533887,
+       1.2778831
+      ],
+      [
+       103.8533766,
+       1.2778915
+      ],
+      [
+       103.8533636,
+       1.2778949
+      ],
+      [
+       103.8533519,
+       1.2778871
+      ],
+      [
+       103.8533262,
+       1.2778493
+      ],
+      [
+       103.8533141,
+       1.2778554
+      ],
+      [
+       103.8533777,
+       1.2779542
+      ],
+      [
+       103.8529385,
+       1.2782262
+      ],
+      [
+       103.8528991,
+       1.2781579
+      ],
+      [
+       103.8528894,
+       1.2781638
+      ],
+      [
+       103.8529095,
+       1.2781949
+      ],
+      [
+       103.8529095,
+       1.2782083
+      ],
+      [
+       103.8529027,
+       1.2782177
+      ],
+      [
+       103.8528917,
+       1.2782216
+      ],
+      [
+       103.8528791,
+       1.2782178
+      ],
+      [
+       103.8528565,
+       1.2781838
+      ],
+      [
+       103.8528429,
+       1.2781926
+      ],
+      [
+       103.8528642,
+       1.2782271
+      ],
+      [
+       103.8527687,
+       1.2782862
+      ],
+      [
+       103.8526936,
+       1.2781649
+      ],
+      [
+       103.8527258,
+       1.278145
+      ],
+      [
+       103.852715,
+       1.2781269
+      ],
+      [
+       103.8526535,
+       1.2781666
+      ],
+      [
+       103.8524331,
+       1.2778107
+      ],
+      [
+       103.8524617,
+       1.2777922
+      ],
+      [
+       103.8522949,
+       1.2775201
+      ],
+      [
+       103.852277,
+       1.2775325
+      ],
+      [
+       103.852265,
+       1.2775409
+      ],
+      [
+       103.8520428,
+       1.2771892
+      ],
+      [
+       103.8521088,
+       1.2771482
+      ],
+      [
+       103.8520987,
+       1.277132
+      ],
+      [
+       103.8520643,
+       1.2771532
+      ],
+      [
+       103.852012,
+       1.277066
+      ],
+      [
+       103.8519885,
+       1.2770293
+      ],
+      [
+       103.8520796,
+       1.2769735
+      ],
+      [
+       103.8521005,
+       1.2770059
+      ],
+      [
+       103.8521171,
+       1.2769958
+      ],
+      [
+       103.8521008,
+       1.2769701
+      ],
+      [
+       103.8520983,
+       1.2769616
+      ],
+      [
+       103.8520989,
+       1.276951
+      ],
+      [
+       103.8521034,
+       1.2769447
+      ],
+      [
+       103.8521109,
+       1.27694
+      ],
+      [
+       103.8521182,
+       1.2769392
+      ],
+      [
+       103.8521282,
+       1.2769422
+      ],
+      [
+       103.8521352,
+       1.2769502
+      ],
+      [
+       103.8521503,
+       1.2769747
+      ],
+      [
+       103.8521591,
+       1.2769688
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00005",
+    "name": "Marina One \u2014 West Tower (Commercial)",
+    "match": "nearest",
+    "distance_m": 12.3,
+    "overture_id": "a1fe2331-bcd4-4289-830b-2fcef9f30dd3",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w463857949@9",
+      "update_time": "2023-06-14T16:34:06.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8537606,
+       1.2777015
+      ],
+      [
+       103.8536239,
+       1.2777815
+      ],
+      [
+       103.8535987,
+       1.2777414
+      ],
+      [
+       103.8535641,
+       1.2777621
+      ],
+      [
+       103.8535319,
+       1.2777083
+      ],
+      [
+       103.8535516,
+       1.2776966
+      ],
+      [
+       103.8535342,
+       1.2776675
+      ],
+      [
+       103.8535171,
+       1.2776771
+      ],
+      [
+       103.8534792,
+       1.2776095
+      ],
+      [
+       103.8535366,
+       1.2775524
+      ],
+      [
+       103.8536333,
+       1.2775002
+      ],
+      [
+       103.8536724,
+       1.2775615
+      ],
+      [
+       103.8536504,
+       1.2775734
+      ],
+      [
+       103.8536591,
+       1.2775866
+      ],
+      [
+       103.8538127,
+       1.2774994
+      ],
+      [
+       103.8537337,
+       1.2773723
+      ],
+      [
+       103.8537056,
+       1.2773885
+      ],
+      [
+       103.8537168,
+       1.2774102
+      ],
+      [
+       103.8536534,
+       1.27745
+      ],
+      [
+       103.8535933,
+       1.2773567
+      ],
+      [
+       103.853589,
+       1.2773506
+      ],
+      [
+       103.8535284,
+       1.2772644
+      ],
+      [
+       103.8534931,
+       1.2771929
+      ],
+      [
+       103.8534613,
+       1.2770817
+      ],
+      [
+       103.8535179,
+       1.2770486
+      ],
+      [
+       103.8535248,
+       1.2770605
+      ],
+      [
+       103.8535171,
+       1.2770651
+      ],
+      [
+       103.8535307,
+       1.2770884
+      ],
+      [
+       103.8535432,
+       1.2770811
+      ],
+      [
+       103.8535488,
+       1.2770909
+      ],
+      [
+       103.853566,
+       1.2770808
+      ],
+      [
+       103.8535584,
+       1.2770678
+      ],
+      [
+       103.8535777,
+       1.2770566
+      ],
+      [
+       103.8535669,
+       1.2770379
+      ],
+      [
+       103.8535594,
+       1.2770424
+      ],
+      [
+       103.853551,
+       1.277028
+      ],
+      [
+       103.8535894,
+       1.2770055
+      ],
+      [
+       103.8535917,
+       1.2770042
+      ],
+      [
+       103.8535989,
+       1.2770163
+      ],
+      [
+       103.8536491,
+       1.276987
+      ],
+      [
+       103.8537475,
+       1.277155
+      ],
+      [
+       103.8536897,
+       1.2771888
+      ],
+      [
+       103.8536673,
+       1.2771504
+      ],
+      [
+       103.8536495,
+       1.2771608
+      ],
+      [
+       103.8536603,
+       1.2771791
+      ],
+      [
+       103.8536299,
+       1.2771969
+      ],
+      [
+       103.8536673,
+       1.2772607
+      ],
+      [
+       103.8536974,
+       1.2772431
+      ],
+      [
+       103.853706,
+       1.2772578
+      ],
+      [
+       103.8537233,
+       1.2772477
+      ],
+      [
+       103.8537013,
+       1.2772102
+      ],
+      [
+       103.8537631,
+       1.2771741
+      ],
+      [
+       103.8538635,
+       1.2773457
+      ],
+      [
+       103.8538172,
+       1.2773729
+      ],
+      [
+       103.8538284,
+       1.2773921
+      ],
+      [
+       103.8538748,
+       1.277365
+      ],
+      [
+       103.8539923,
+       1.2775658
+      ],
+      [
+       103.8538766,
+       1.2776336
+      ],
+      [
+       103.8538422,
+       1.2775748
+      ],
+      [
+       103.8538394,
+       1.2775764
+      ],
+      [
+       103.8538267,
+       1.277584
+      ],
+      [
+       103.8538599,
+       1.2776407
+      ],
+      [
+       103.8537772,
+       1.2776891
+      ],
+      [
+       103.853742,
+       1.2776291
+      ],
+      [
+       103.8537793,
+       1.2776073
+      ],
+      [
+       103.8537683,
+       1.2775887
+      ],
+      [
+       103.8537503,
+       1.2775992
+      ],
+      [
+       103.8537318,
+       1.2775675
+      ],
+      [
+       103.8537168,
+       1.2775763
+      ],
+      [
+       103.8536731,
+       1.2776018
+      ],
+      [
+       103.8536934,
+       1.2776365
+      ],
+      [
+       103.8536785,
+       1.2776452
+      ],
+      [
+       103.8536868,
+       1.2776593
+      ],
+      [
+       103.8537233,
+       1.2776379
+      ],
+      [
+       103.8537606,
+       1.2777015
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00006",
+    "name": "Marina One \u2014 East Tower (Residences)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "78d1bd26-002b-42d2-9c6d-187bc0760185",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w463858904@8",
+      "update_time": "2025-08-02T01:11:04.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 141.0,
+    "num_floors": 34,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8458233,
+       1.2763117
+      ],
+      [
+       103.845799,
+       1.2765029
+      ],
+      [
+       103.8457704,
+       1.2764993
+      ],
+      [
+       103.8457654,
+       1.2765389
+      ],
+      [
+       103.8457038,
+       1.2765311
+      ],
+      [
+       103.8457009,
+       1.2765538
+      ],
+      [
+       103.8456261,
+       1.2765443
+      ],
+      [
+       103.8456314,
+       1.2765023
+      ],
+      [
+       103.8456125,
+       1.2764999
+      ],
+      [
+       103.8456211,
+       1.2764325
+      ],
+      [
+       103.845785,
+       1.2764533
+      ],
+      [
+       103.8458034,
+       1.2763092
+      ],
+      [
+       103.8458233,
+       1.2763117
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00008",
+    "name": "Guoco Tower (Tanjong Pagar Centre)",
+    "match": "nearest",
+    "distance_m": 4.7,
+    "overture_id": "ee81120b-805e-4b7d-8d99-e151fa2f003a",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w117052184@4",
+      "update_time": "2012-07-27T09:42:50.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8511742,
+       1.284727
+      ],
+      [
+       103.8512964,
+       1.2848323
+      ],
+      [
+       103.8509246,
+       1.2848652
+      ],
+      [
+       103.8509299,
+       1.2849168
+      ],
+      [
+       103.8505187,
+       1.2849584
+      ],
+      [
+       103.850502,
+       1.2847932
+      ],
+      [
+       103.8504973,
+       1.2847464
+      ],
+      [
+       103.8504795,
+       1.2845709
+      ],
+      [
+       103.8508906,
+       1.2845293
+      ],
+      [
+       103.8508871,
+       1.2844984
+      ],
+      [
+       103.8508528,
+       1.2840981
+      ],
+      [
+       103.8509846,
+       1.2840868
+      ],
+      [
+       103.8509597,
+       1.2837956
+      ],
+      [
+       103.8512088,
+       1.2837742
+      ],
+      [
+       103.851273,
+       1.2845238
+      ],
+      [
+       103.8512342,
+       1.2845271
+      ],
+      [
+       103.8512374,
+       1.2845647
+      ],
+      [
+       103.8511973,
+       1.2845681
+      ],
+      [
+       103.8512007,
+       1.2846078
+      ],
+      [
+       103.8511694,
+       1.2846105
+      ],
+      [
+       103.8511742,
+       1.284727
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00009",
+    "name": "One Raffles Place \u2014 Tower 1",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "eee87b7b-7870-457e-9935-8d39dcca3d9e",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w171999293@11",
+      "update_time": "2023-09-22T07:20:14.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 26.0,
+    "num_floors": 6,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.851766,
+       1.2847431
+      ],
+      [
+       103.8517462,
+       1.2847448
+      ],
+      [
+       103.85172,
+       1.2844432
+      ],
+      [
+       103.8522497,
+       1.2843527
+      ],
+      [
+       103.8522738,
+       1.2845096
+      ],
+      [
+       103.8523395,
+       1.2845122
+      ],
+      [
+       103.852381,
+       1.284946
+      ],
+      [
+       103.8520499,
+       1.2849667
+      ],
+      [
+       103.851766,
+       1.2847431
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00010",
+    "name": "One Raffles Place \u2014 Tower 2",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "30a5c2d0-264f-41ca-873f-e00ca5983082",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w939684168@3",
+      "update_time": "2023-09-22T07:20:17.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": null,
+    "num_floors": 4,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8506444,
+       1.2828765
+      ],
+      [
+       103.85066,
+       1.2832838
+      ],
+      [
+       103.8504164,
+       1.2832988
+      ],
+      [
+       103.8504164,
+       1.2832895
+      ],
+      [
+       103.8503922,
+       1.2832895
+      ],
+      [
+       103.8503855,
+       1.2832774
+      ],
+      [
+       103.8503574,
+       1.2832801
+      ],
+      [
+       103.8503574,
+       1.2832653
+      ],
+      [
+       103.8503265,
+       1.2832653
+      ],
+      [
+       103.8503252,
+       1.2832023
+      ],
+      [
+       103.8502648,
+       1.283209
+      ],
+      [
+       103.8502606,
+       1.2831299
+      ],
+      [
+       103.8502747,
+       1.2830472
+      ],
+      [
+       103.8503152,
+       1.2829639
+      ],
+      [
+       103.8503627,
+       1.2829087
+      ],
+      [
+       103.8504459,
+       1.2828591
+      ],
+      [
+       103.8505176,
+       1.2828318
+      ],
+      [
+       103.8505953,
+       1.2828191
+      ],
+      [
+       103.8505974,
+       1.2828551
+      ],
+      [
+       103.8506229,
+       1.2828537
+      ],
+      [
+       103.8506243,
+       1.2828765
+      ],
+      [
+       103.8506444,
+       1.2828765
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00011",
+    "name": "Republic Plaza",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "f1a6290b-1619-45e7-8a4b-a15ac0b3db33",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w171999278@9",
+      "update_time": "2021-05-06T07:12:00.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 95.0,
+    "num_floors": 28,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8504022,
+       1.2854431
+      ],
+      [
+       103.8503969,
+       1.2853801
+      ],
+      [
+       103.8504217,
+       1.2853776
+      ],
+      [
+       103.8504011,
+       1.2851864
+      ],
+      [
+       103.8509863,
+       1.2851264
+      ],
+      [
+       103.8509904,
+       1.2851639
+      ],
+      [
+       103.8510306,
+       1.2851599
+      ],
+      [
+       103.8510373,
+       1.2851974
+      ],
+      [
+       103.8510722,
+       1.2851934
+      ],
+      [
+       103.8510762,
+       1.2852323
+      ],
+      [
+       103.8511111,
+       1.2852256
+      ],
+      [
+       103.851116,
+       1.2852667
+      ],
+      [
+       103.8510985,
+       1.2852686
+      ],
+      [
+       103.8510139,
+       1.2853742
+      ],
+      [
+       103.85102,
+       1.2854257
+      ],
+      [
+       103.8510066,
+       1.2854416
+      ],
+      [
+       103.8510233,
+       1.285452
+      ],
+      [
+       103.8510298,
+       1.2855079
+      ],
+      [
+       103.8510739,
+       1.2855382
+      ],
+      [
+       103.8510319,
+       1.2855474
+      ],
+      [
+       103.8510333,
+       1.2855903
+      ],
+      [
+       103.8504499,
+       1.2856385
+      ],
+      [
+       103.8504375,
+       1.2855313
+      ],
+      [
+       103.8504109,
+       1.2855345
+      ],
+      [
+       103.8504047,
+       1.2854684
+      ],
+      [
+       103.8504022,
+       1.2854431
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00012",
+    "name": "UOB Plaza One",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "a6cab6d6-6302-4c77-9aff-7f840918aad1",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w106193385@18",
+      "update_time": "2026-10-09T08:10:45.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 33.0,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8498165,
+       1.2844267
+      ],
+      [
+       103.8497754,
+       1.2842657
+      ],
+      [
+       103.8498384,
+       1.2842496
+      ],
+      [
+       103.8498453,
+       1.2842767
+      ],
+      [
+       103.8499111,
+       1.2842598
+      ],
+      [
+       103.8499161,
+       1.2842793
+      ],
+      [
+       103.8499336,
+       1.2842748
+      ],
+      [
+       103.8499629,
+       1.2843893
+      ],
+      [
+       103.8498165,
+       1.2844267
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00013",
+    "name": "CapitaSpring (88 Market St)",
+    "match": "nearest",
+    "distance_m": 6.5,
+    "overture_id": "abbc8cc5-8abd-4275-887e-9cfa8347a0c7",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w172002561@7",
+      "update_time": "2026-10-22T08:15:41.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 32.0,
+    "num_floors": 9,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.850915,
+       1.2821587
+      ],
+      [
+       103.8506803,
+       1.2822901
+      ],
+      [
+       103.8506515,
+       1.2822441
+      ],
+      [
+       103.8507245,
+       1.2822002
+      ],
+      [
+       103.8506683,
+       1.2821131
+      ],
+      [
+       103.8506997,
+       1.2820946
+      ],
+      [
+       103.8506844,
+       1.2820823
+      ],
+      [
+       103.8506659,
+       1.2820725
+      ],
+      [
+       103.8506664,
+       1.2820611
+      ],
+      [
+       103.8507775,
+       1.2819939
+      ],
+      [
+       103.8507968,
+       1.2819822
+      ],
+      [
+       103.850915,
+       1.2821587
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00014",
+    "name": "CapitaGreen",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "8f2025f9-737d-4074-9bd5-bfcd6e7421f6",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w172000308@8",
+      "update_time": "2026-10-09T07:42:46.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 51.0,
+    "num_floors": 15,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8518743,
+       1.2789752
+      ],
+      [
+       103.8518582,
+       1.2790528
+      ],
+      [
+       103.8518504,
+       1.2790578
+      ],
+      [
+       103.8511607,
+       1.2795013
+      ],
+      [
+       103.8510883,
+       1.2795478
+      ],
+      [
+       103.851014,
+       1.2795296
+      ],
+      [
+       103.8505857,
+       1.2788238
+      ],
+      [
+       103.8502372,
+       1.2782493
+      ],
+      [
+       103.8501975,
+       1.2781839
+      ],
+      [
+       103.8502155,
+       1.2781081
+      ],
+      [
+       103.8509478,
+       1.2776345
+      ],
+      [
+       103.8510242,
+       1.2776486
+      ],
+      [
+       103.8511522,
+       1.2778483
+      ],
+      [
+       103.8513036,
+       1.2780845
+      ],
+      [
+       103.8517317,
+       1.2787527
+      ],
+      [
+       103.8518743,
+       1.2789752
+      ]
+     ],
+     [
+      [
+       103.8511881,
+       1.2781812
+      ],
+      [
+       103.8510984,
+       1.2780391
+      ],
+      [
+       103.8510062,
+       1.277893
+      ],
+      [
+       103.8509157,
+       1.2777496
+      ],
+      [
+       103.8507473,
+       1.2778559
+      ],
+      [
+       103.8505888,
+       1.2779559
+      ],
+      [
+       103.8504234,
+       1.2780602
+      ],
+      [
+       103.8505139,
+       1.2782036
+      ],
+      [
+       103.8506062,
+       1.2783497
+      ],
+      [
+       103.8506958,
+       1.2784918
+      ],
+      [
+       103.8508612,
+       1.2783875
+      ],
+      [
+       103.8510197,
+       1.2782875
+      ],
+      [
+       103.8511881,
+       1.2781812
+      ]
+     ],
+     [
+      [
+       103.8515646,
+       1.2791731
+      ],
+      [
+       103.8517331,
+       1.279067
+      ],
+      [
+       103.851644,
+       1.2789257
+      ],
+      [
+       103.8515508,
+       1.2787778
+      ],
+      [
+       103.851461,
+       1.2786354
+      ],
+      [
+       103.8512925,
+       1.2787416
+      ],
+      [
+       103.8511341,
+       1.2788415
+      ],
+      [
+       103.8509686,
+       1.2789458
+      ],
+      [
+       103.8510584,
+       1.2790882
+      ],
+      [
+       103.8511516,
+       1.2792361
+      ],
+      [
+       103.8512407,
+       1.2793773
+      ],
+      [
+       103.8514062,
+       1.279273
+      ],
+      [
+       103.8515646,
+       1.2791731
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00015",
+    "name": "Asia Square \u2014 Tower 1",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "978cd6c2-1405-4e7f-8fa2-1e1e74501bfe",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r21584413@1",
+      "update_time": "2026-10-08T17:31:52.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 20.0,
+    "num_floors": 1,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8518743,
+       1.2789752
+      ],
+      [
+       103.8518582,
+       1.2790528
+      ],
+      [
+       103.8518504,
+       1.2790578
+      ],
+      [
+       103.8511607,
+       1.2795013
+      ],
+      [
+       103.8510883,
+       1.2795478
+      ],
+      [
+       103.851014,
+       1.2795296
+      ],
+      [
+       103.8505857,
+       1.2788238
+      ],
+      [
+       103.8502372,
+       1.2782493
+      ],
+      [
+       103.8501975,
+       1.2781839
+      ],
+      [
+       103.8502155,
+       1.2781081
+      ],
+      [
+       103.8509478,
+       1.2776345
+      ],
+      [
+       103.8510242,
+       1.2776486
+      ],
+      [
+       103.8511522,
+       1.2778483
+      ],
+      [
+       103.8513036,
+       1.2780845
+      ],
+      [
+       103.8517317,
+       1.2787527
+      ],
+      [
+       103.8518743,
+       1.2789752
+      ]
+     ],
+     [
+      [
+       103.8511881,
+       1.2781812
+      ],
+      [
+       103.8510984,
+       1.2780391
+      ],
+      [
+       103.8510062,
+       1.277893
+      ],
+      [
+       103.8509157,
+       1.2777496
+      ],
+      [
+       103.8507473,
+       1.2778559
+      ],
+      [
+       103.8505888,
+       1.2779559
+      ],
+      [
+       103.8504234,
+       1.2780602
+      ],
+      [
+       103.8505139,
+       1.2782036
+      ],
+      [
+       103.8506062,
+       1.2783497
+      ],
+      [
+       103.8506958,
+       1.2784918
+      ],
+      [
+       103.8508612,
+       1.2783875
+      ],
+      [
+       103.8510197,
+       1.2782875
+      ],
+      [
+       103.8511881,
+       1.2781812
+      ]
+     ],
+     [
+      [
+       103.8515646,
+       1.2791731
+      ],
+      [
+       103.8517331,
+       1.279067
+      ],
+      [
+       103.851644,
+       1.2789257
+      ],
+      [
+       103.8515508,
+       1.2787778
+      ],
+      [
+       103.851461,
+       1.2786354
+      ],
+      [
+       103.8512925,
+       1.2787416
+      ],
+      [
+       103.8511341,
+       1.2788415
+      ],
+      [
+       103.8509686,
+       1.2789458
+      ],
+      [
+       103.8510584,
+       1.2790882
+      ],
+      [
+       103.8511516,
+       1.2792361
+      ],
+      [
+       103.8512407,
+       1.2793773
+      ],
+      [
+       103.8514062,
+       1.279273
+      ],
+      [
+       103.8515646,
+       1.2791731
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00016",
+    "name": "Asia Square \u2014 Tower 2 (The Westin)",
+    "match": "nearest",
+    "distance_m": 14.3,
+    "overture_id": "978cd6c2-1405-4e7f-8fa2-1e1e74501bfe",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "r21584413@1",
+      "update_time": "2026-10-08T17:31:52.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 20.0,
+    "num_floors": 1,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8413023,
+       1.2782526
+      ],
+      [
+       103.8412692,
+       1.2782511
+      ],
+      [
+       103.8412673,
+       1.2781675
+      ],
+      [
+       103.8412393,
+       1.278124
+      ],
+      [
+       103.841201,
+       1.2781024
+      ],
+      [
+       103.8410443,
+       1.2780161
+      ],
+      [
+       103.8411599,
+       1.2778274
+      ],
+      [
+       103.8408613,
+       1.2776446
+      ],
+      [
+       103.8407457,
+       1.2778332
+      ],
+      [
+       103.8407237,
+       1.2778198
+      ],
+      [
+       103.8408375,
+       1.2771706
+      ],
+      [
+       103.8408384,
+       1.2771653
+      ],
+      [
+       103.8409414,
+       1.2765729
+      ],
+      [
+       103.8409892,
+       1.2764965
+      ],
+      [
+       103.8411558,
+       1.2768146
+      ],
+      [
+       103.8413299,
+       1.2767235
+      ],
+      [
+       103.8413761,
+       1.2767516
+      ],
+      [
+       103.8412904,
+       1.2769271
+      ],
+      [
+       103.8416158,
+       1.2770858
+      ],
+      [
+       103.8417015,
+       1.2769103
+      ],
+      [
+       103.8418467,
+       1.2773179
+      ],
+      [
+       103.8416544,
+       1.277223
+      ],
+      [
+       103.8414877,
+       1.2775606
+      ],
+      [
+       103.84168,
+       1.2776555
+      ],
+      [
+       103.84161,
+       1.2777562
+      ],
+      [
+       103.8414645,
+       1.2775914
+      ],
+      [
+       103.8411972,
+       1.2778271
+      ],
+      [
+       103.8413427,
+       1.277992
+      ],
+      [
+       103.8413182,
+       1.278022
+      ],
+      [
+       103.8413023,
+       1.2782526
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00017",
+    "name": "The Pinnacle@Duxton (Towers 1A-1G)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "1262e4fa-1c75-45f8-9581-44c566e72a07",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w325836609@14",
+      "update_time": "2024-07-17T13:38:19.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 6.0,
+    "num_floors": 3,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8444617,
+       1.3182448
+      ],
+      [
+       103.8444849,
+       1.3181695
+      ],
+      [
+       103.8447177,
+       1.318242
+      ],
+      [
+       103.8446946,
+       1.3183173
+      ],
+      [
+       103.8445454,
+       1.3182708
+      ],
+      [
+       103.8445404,
+       1.3182823
+      ],
+      [
+       103.8445336,
+       1.3182926
+      ],
+      [
+       103.844525,
+       1.3183017
+      ],
+      [
+       103.8445151,
+       1.3183091
+      ],
+      [
+       103.844504,
+       1.3183146
+      ],
+      [
+       103.8444921,
+       1.3183181
+      ],
+      [
+       103.8444798,
+       1.3183195
+      ],
+      [
+       103.84447,
+       1.3183191
+      ],
+      [
+       103.8444651,
+       1.3183181
+      ],
+      [
+       103.8444604,
+       1.3183162
+      ],
+      [
+       103.8444561,
+       1.3183136
+      ],
+      [
+       103.8444523,
+       1.3183102
+      ],
+      [
+       103.8444491,
+       1.3183063
+      ],
+      [
+       103.8444467,
+       1.3183018
+      ],
+      [
+       103.8444451,
+       1.318297
+      ],
+      [
+       103.8444443,
+       1.3182919
+      ],
+      [
+       103.8444445,
+       1.3182869
+      ],
+      [
+       103.8444455,
+       1.3182819
+      ],
+      [
+       103.8444473,
+       1.3182771
+      ],
+      [
+       103.8444499,
+       1.3182728
+      ],
+      [
+       103.8444533,
+       1.318269
+      ],
+      [
+       103.8444561,
+       1.3182666
+      ],
+      [
+       103.8444659,
+       1.3182564
+      ],
+      [
+       103.8444757,
+       1.3182491
+      ],
+      [
+       103.8444617,
+       1.3182448
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-BLD-00018",
+    "name": "Singapore Land Authority (SLA) \u2014 Revenue House",
+    "match": "nearest",
+    "distance_m": 0.6,
+    "overture_id": "85eec572-9728-4565-b3c1-605933dd291d",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "Esri Community Maps",
+      "license": "CC-BY-4.0",
+      "record_id": "7FB94FAF-1B90-449A-9264-895E5B0961C6",
+      "update_time": "2026-09-29T00:00:00.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "esri",
+      "resource": "community_maps_buildings",
+      "version": "2026-09-29"
+     }
+    ],
+    "height_m": null,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8515107,
+       1.2840524
+      ],
+      [
+       103.8514088,
+       1.2840604
+      ],
+      [
+       103.8513954,
+       1.2838593
+      ],
+      [
+       103.8514459,
+       1.2838535
+      ],
+      [
+       103.8514976,
+       1.2838476
+      ],
+      [
+       103.8515107,
+       1.2840524
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-INF-00002",
+    "name": "Raffles Place MRT Subterranean 4-Tier Complex",
+    "match": "nearest",
+    "distance_m": 5.3,
+    "overture_id": "c7a1ed97-2a2a-4b39-9570-b85564d343f8",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w106193391@8",
+      "update_time": "2020-10-06T00:14:06.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 7.0,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8545117,
+       1.2803282
+      ],
+      [
+       103.8541497,
+       1.2804587
+      ],
+      [
+       103.8541369,
+       1.2804216
+      ],
+      [
+       103.8540687,
+       1.2804434
+      ],
+      [
+       103.853395,
+       1.2793034
+      ],
+      [
+       103.8539908,
+       1.278985
+      ],
+      [
+       103.8541522,
+       1.2788987
+      ],
+      [
+       103.8542207,
+       1.2788895
+      ],
+      [
+       103.8542055,
+       1.2787754
+      ],
+      [
+       103.8543581,
+       1.278755
+      ],
+      [
+       103.8543511,
+       1.2787027
+      ],
+      [
+       103.8546974,
+       1.2786565
+      ],
+      [
+       103.8547454,
+       1.2790159
+      ],
+      [
+       103.8547666,
+       1.2791752
+      ],
+      [
+       103.8549302,
+       1.2793343
+      ],
+      [
+       103.8550457,
+       1.2794444
+      ],
+      [
+       103.8551349,
+       1.2794932
+      ],
+      [
+       103.8552926,
+       1.2795796
+      ],
+      [
+       103.8554375,
+       1.2797619
+      ],
+      [
+       103.8552672,
+       1.2798745
+      ],
+      [
+       103.8545117,
+       1.2803282
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "building_id": "SGP-INF-00004",
+    "name": "Marina Bay Common Services Tunnel (CST)",
+    "match": "contains",
+    "distance_m": 0.0,
+    "overture_id": "ac1ba6d8-d99a-4670-8885-5db24fae8390",
+    "sources": [
+     {
+      "property": "",
+      "dataset": "OpenStreetMap",
+      "license": "ODbL-1.0",
+      "record_id": "w728243729@6",
+      "update_time": "2023-01-05T04:56:10.000Z",
+      "confidence": null,
+      "between": null,
+      "provider": "osm",
+      "resource": "planet",
+      "version": "2026-11-01T00:00:00.000Z"
+     }
+    ],
+    "height_m": 35.0,
+    "num_floors": null,
+    "data_provenance": "REAL",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation and the listed sources"
+   }
+  }
+ ]
+}
