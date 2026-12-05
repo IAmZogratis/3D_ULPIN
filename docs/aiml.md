@@ -17,6 +17,22 @@ graph TD
 
 ---
 
+### Implementation status (2026-12-05)
+
+The sections below are the target design. What the code does today:
+
+| Subsystem | Design | Implemented | Evidence |
+|---|---|---|---|
+| H1 Building extraction | ResNet-34 U-Net on RGB + nDSM, KPConv on points | **Classical, no trained model**: `photogrammetry/geometry/building_extraction.py`. nDSM = DSM − DTM, excess-green vegetation mask, orthophoto texture and point-cloud height spread to reject tree crowns, seed-and-grow of smooth roof cores | Real ODM survey (Toledo, 87 photos): 6 detections, all buildings (28 with 22 trees before the canopy/texture tests); synthetic regression tests |
+| H1 point-cloud branch | KPConv / RandLA-Net classes | Not implemented. ODM's own classifier (openpointclass) was tried on Toledo and labelled most of the forest as building, so the extractor does not rely on classification | — |
+| H2.1 Plan vectoriser | U-Net + OCR on raster plans | **Not implemented.** Vector plans only: DXF and IFC parsers in `backend/ingestion/plan_parser.py` | Unit tests on generated DXF |
+| H2.2 Level inference | Viterbi DP peak alignment | Implemented: `ml/h2_level_inferencer.py` (scipy peak finding + DP) | Unit tests on simulated sensor profiles |
+| H3 Delineation | Room adjacency GNN + ILP | **Rule-based merge scores** (fixed 0.95 / 0.70 + wall factor, no learned model) + a real ILP (`scipy.optimize.milp`): `ml/h3_delineation.py` | Unit tests |
+| H4 Topology triage | Isolation Forest + graph scoring + active learning | Implemented: `ml/h4_topology_validator.py`; the forest is seeded on **synthetic** baseline distributions, not on reviewed findings | Unit tests |
+
+No subsystem has been trained or evaluated on labelled real Indian data; claims of accuracy should
+cite only the measurements above.
+
 ### 6.1 H1 — Automated Building Extraction (R20)
 
 **Objective:** Segment building footprints and roof surfaces from airborne imagery and point clouds.

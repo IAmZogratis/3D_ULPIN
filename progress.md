@@ -3433,3 +3433,19 @@ code; it re-attached to the same ODM task (no re-upload) and continued from 25 %
 
 ### Status
 Complete.
+
+---
+
+## Entry 0098 — 2026-12-06 00:00 IST
+
+### Type
+DOCS — IMPLEMENTATION STATUS OF H1–H4
+
+### Change
+`docs/aiml.md` described H1 as a ResNet-34 U-Net + KPConv and H3 as a GNN; neither exists. Added an
+implementation-status table (what each subsystem does in code, what is not implemented, and the
+only evidence available) and corrected the summary in `docs/pipeline.md`. The target designs are
+kept as designs.
+
+### Status
+Complete.
