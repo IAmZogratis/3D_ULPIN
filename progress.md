@@ -3377,3 +3377,32 @@ backend tests pass.
 
 ### Status
 Complete.
+
+---
+
+## Entry 0096 — 2026-12-05 23:45 IST
+
+### Type
+FEATURE — FAILURE DIAGNOSIS AND RETRY WITH A LIGHTER PROFILE
+
+### Context
+Two real runs on this machine died with "Not enough memory". A user whose hardware cannot finish a
+profile should be told so and be able to switch to one it can handle without uploading again.
+
+### Changes
+1. `diagnose_failure`: out of memory (ODM "Not enough memory", exit 137, "Killed") -> message and the
+   next lighter profile; worker offline; photos that could not be matched; preflight failure; other.
+   Stored as `job.failure`.
+2. `JobManager.retry` / `POST /api/drone/jobs/{id}/retry {profile?}`: new job on the same photos,
+   default one profile lighter after an out-of-memory failure; uploads are hard-linked (no extra
+   disk; survives deleting the original), samples re-linked; `retry_of` recorded.
+3. Studio: failed jobs show the diagnosis, "Retry with <lighter>" and a profile picker; error details
+   collapsed. Stage message says "ODM n%" so it is not confused with the overall progress bar.
+
+### Tests
+Out-of-memory job suggests the lighter profile, retry completes, hard link verified (same inode),
+retry survives deleting the original; retry rules; HTTP retry. Screenshot of a real running job
+(Toledo, standard profile) with its photo check.
+
+### Status
+Complete.

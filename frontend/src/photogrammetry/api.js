@@ -53,6 +53,8 @@ export const getSamplePreflight = (name) =>
 export const listJobs = () => request('/jobs');
 export const getJob = (id) => request(`/jobs/${encodeURIComponent(id)}`);
 export const getJobResult = (id) => request(`/jobs/${encodeURIComponent(id)}/result`, { timeoutMs: 30000 });
+export const retryJob = (id, profile) =>
+  request(`/jobs/${encodeURIComponent(id)}/retry`, { method: 'POST', json: profile ? { profile } : {} });
 export const cancelJob = (id) => request(`/jobs/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
 export const deleteJob = (id) => request(`/jobs/${encodeURIComponent(id)}`, { method: 'DELETE' });
 export const reextractJob = (id, overrides) =>

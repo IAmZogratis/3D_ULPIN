@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ResultsView from './ResultsView.jsx';
 import PreflightCard from './PreflightCard.jsx';
-import { cancelJob, deleteJob, getJob, listJobs } from './api.js';
+import { cancelJob, deleteJob, getJob, listJobs, retryJob } from './api.js';
 import { ACTIVE, STATUS_LABEL, fmtDuration, fmtTime, statusTone } from './format.js';
 
 function ProgressBar({ value, tone }) {
@@ -10,6 +10,39 @@ function ProgressBar({ value, tone }) {
          aria-valuemin={0} aria-valuemax={100}>
       <div style={{ width: `${Math.max(2, Math.min(100, value))}%` }} />
     </div>
+  );
+}
+
+const PROFILES = ['lite', 'standard', 'high', 'ultra'];
+
+function RetryControls({ job, onRetried, onError }) {
+  const suggested = job.failure?.suggested_profile;
+  const [profile, setProfile] = useState(suggested || job.profile);
+  const [busy, setBusy] = useState(false);
+  const go = async (p) => {
+    setBusy(true);
+    onError('');
+    try {
+      onRetried(await retryJob(job.id, p));
+    } catch (e) {
+      onError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      {suggested && (
+        <button type="button" className="ps-btn ps-btn-primary" disabled={busy} onClick={() => go(suggested)}>
+          Retry with {suggested}
+        </button>
+      )}
+      <select className="ps-input ps-input-inline" value={profile} aria-label="Profile for retry"
+              onChange={e => setProfile(e.target.value)}>
+        {PROFILES.map(p => <option key={p} value={p}>{p}</option>)}
+      </select>
+      <button type="button" className="ps-btn" disabled={busy} onClick={() => go(profile)}>Retry</button>
+    </>
   );
 }
 
@@ -54,11 +87,21 @@ function JobDetail({ job, onChanged, onFlyToBuilding }) {
             {job.odm_engine_version && ` · OpenDroneMap ${job.odm_engine_version}`}</p>
         )}
         {job.status === 'FAILED' && (
-          <div className="ps-error"><strong>Failed:</strong> {job.error}</div>
+          <>
+            {job.failure?.message && <p className="ps-warn">{job.failure.message}</p>}
+            <details className="ps-small">
+              <summary className="ps-dim">Error details</summary>
+              <div className="ps-error">{job.error}</div>
+            </details>
+          </>
         )}
+        {job.retry_of && <p className="ps-dim ps-small">Retry of job {job.retry_of}</p>}
 
         <div className="ps-row">
           {active && <button type="button" className="ps-btn" onClick={() => act(cancelJob, 'Cancel this job?')}>Cancel</button>}
+          {(job.status === 'FAILED' || job.status === 'CANCELED') && (
+            <RetryControls job={job} onRetried={(newJob) => onChanged(newJob.id, true)} onError={setError} />
+          )}
           {!active && (
             <button type="button" className="ps-btn ps-btn-danger"
                     onClick={() => act(deleteJob, 'Delete this job and all its files?')}>Delete</button>
@@ -115,11 +158,12 @@ export default function JobsView({ selectedId, onSelect, onFlyToBuilding, onOffl
     return () => { live = false; clearTimeout(timer.current); };
   }, [refresh, selectedId]);
 
-  const changed = async (id) => {
+  const changed = async (id, select = false) => {
     if (id === null) {
       onSelect(null);
       setDetail(null);
     } else {
+      if (select) onSelect(id);
       setDetail(await getJob(id));
     }
     refresh();

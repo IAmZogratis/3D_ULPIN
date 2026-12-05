@@ -203,6 +203,21 @@ def get_job(job_id: str) -> Dict[str, Any]:
         raise _bad(exc)
 
 
+class RetryRequest(BaseModel):
+    profile: Optional[str] = None
+
+
+@router.post("/jobs/{job_id}/retry", status_code=201)
+def retry_job(job_id: str, req: RetryRequest) -> Dict[str, Any]:
+    """Run the same photos again; defaults to one profile lighter after running out of memory."""
+    try:
+        return get_manager().retry(job_id, req.profile).to_dict()
+    except KeyError as exc:
+        raise HTTPException(400, str(exc).strip("'\""))
+    except JobError as exc:
+        raise _bad(exc)
+
+
 @router.post("/jobs/{job_id}/cancel")
 def cancel_job(job_id: str) -> Dict[str, Any]:
     try:

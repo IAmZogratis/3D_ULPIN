@@ -35,7 +35,7 @@ from photogrammetry.ingestion.odm_client import (IMAGE_EXTENSIONS, AUX_FILENAMES
                                                  TaskStatus, find_images)
 from photogrammetry.pipeline import process_products, products_from_dir, survey_fingerprint
 from photogrammetry.preflight import analyse as analyse_survey
-from photogrammetry.profiles import get_profile
+from photogrammetry.profiles import PROFILE_ORDER, get_profile
 
 log = logging.getLogger("photogrammetry.jobs")
 
@@ -85,6 +85,8 @@ class Job:
     error: Optional[str] = None
     log_tail: List[str] = field(default_factory=list)
     preflight: Dict[str, Any] = field(default_factory=dict)
+    failure: Dict[str, Any] = field(default_factory=dict)      # diagnosis of a FAILED job
+    retry_of: Optional[str] = None
     published: bool = False
     started_at: Optional[float] = None
     finished_at: Optional[float] = None
@@ -336,6 +338,38 @@ class JobManager:
             tmp.replace(jdir / "buildings.json")
         return result["overlays"]
 
+    def retry(self, job_id: str, profile: Optional[str] = None) -> Job:
+        """New job on the same photos, by default one profile lighter after running out of memory.
+
+        Uploaded photos are hard-linked (no extra disk, and the retry survives deleting the
+        original job); sample photos are linked to the dataset again.
+        """
+        old = self.get(job_id)
+        if old.status not in FINAL:
+            raise JobError(f"Job {job_id} is {old.status}; only finished jobs can be retried")
+        target = profile or old.failure.get("suggested_profile") or old.profile
+        get_profile(target)                                   # KeyError for unknown ids
+        job = self._new_job(f"{old.name} (retry, {target})", old.city, old.country_code, target, old.extraction)
+        src_dir, dst_dir = self._dir(old.id) / "images", self._dir(job.id) / "images"
+        try:
+            for p in src_dir.iterdir():
+                real = p.resolve()
+                if p.is_symlink():
+                    (dst_dir / p.name).symlink_to(real)
+                else:
+                    try:
+                        os.link(real, dst_dir / p.name)
+                    except OSError:                           # different filesystem
+                        shutil.copy2(real, dst_dir / p.name)
+            job.source = old.source
+            job.retry_of = old.id
+            self._finish_creation(job)
+        except Exception:
+            self.delete(job.id, force=True)
+            raise
+        self.start(job.id)
+        return job
+
     def mark_published(self, job_id: str) -> Job:
         job = self.get(job_id)
         self._update(job, published=True)
@@ -426,6 +460,7 @@ class JobManager:
             else:
                 log.exception("job %s failed", job.id)
                 self._update(job, status="FAILED", error=str(exc)[:4000], message="Failed",
+                             failure=diagnose_failure(str(exc), job.profile),
                              finished_at=time.time())
 
     def _wait_odm(self, job: Job, client: ODMClient, cancel: threading.Event) -> None:
@@ -454,6 +489,38 @@ class JobManager:
             cancel.wait(self.poll_s)
 
 
+def _lighter(profile: str) -> Optional[str]:
+    order = PROFILE_ORDER
+    i = order.index(profile) if profile in order else 1
+    return order[i - 1] if i > 0 else None
+
+
+def diagnose_failure(error: str, profile: str) -> Dict[str, Any]:
+    """Turn a failure into something a user can act on."""
+    text = error.lower()
+    if any(k in text for k in ("not enough memory", "out of memory", "child returned 137", "killed")):
+        lighter = _lighter(profile)
+        if lighter:
+            msg = (f"The worker ran out of memory on the {profile} profile. Retry with {lighter}, close other "
+                   "programs, or use a worker with more RAM.")
+        else:
+            msg = ("The worker ran out of memory even on the lite profile. Use fewer photos per job, close other "
+                   "programs, or a worker with more RAM.")
+        return {"kind": "out_of_memory", "message": msg, "suggested_profile": lighter}
+    if "offline" in text or "connection refused" in text or "not reachable" in text:
+        return {"kind": "worker_offline", "suggested_profile": None,
+                "message": "The NodeODM worker was not reachable. Start it (docker compose up -d nodeodm) and retry."}
+    if "preflight" in text:
+        return {"kind": "preflight", "suggested_profile": None,
+                "message": "The photos failed the photo check; see the report below. Fix the photos and upload again."}
+    if any(k in text for k in ("not enough features", "no reconstruction", "reconstruction failed",
+                               "could not find", "not enough images")):
+        return {"kind": "reconstruction", "suggested_profile": None,
+                "message": "OpenDroneMap could not match the photos. Check overlap (70–80 %), blur and that the "
+                           "photos show the same area."}
+    return {"kind": "other", "suggested_profile": None, "message": "Processing failed; see the error and the log."}
+
+
 _STAGES = [
     ("opensfm", "Matching photos (structure from motion)"),
     ("DensifyPointCloud", "Building dense point cloud"),
@@ -471,5 +538,5 @@ def _stage_message(tail: List[str], progress: float) -> str:
     for line in reversed(tail):
         for key, label in _STAGES:
             if key in line:
-                return f"{label} ({progress:.0f}%)"
-    return f"Reconstructing ({progress:.0f}%)"
+                return f"{label} (ODM {progress:.0f}%)"
+    return f"Reconstructing (ODM {progress:.0f}%)"

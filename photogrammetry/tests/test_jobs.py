@@ -267,3 +267,53 @@ def test_crs_convert_bengaluru(api):
     r = client.get("/api/drone/crs/convert", params={"lat": 12.9716, "lon": 77.5946, "epsg": 7755}).json()
     assert r["epsg"] == 7755
     assert client.get("/api/drone/crs/convert", params={"lat": 1, "lon": 1, "epsg": 4326}).status_code == 400
+
+
+# ---------------------------------------------------------------- failures and retry
+
+def test_out_of_memory_suggests_lighter_profile_and_retry_runs(make_manager, monkeypatch):
+    from photogrammetry.jobs import diagnose_failure
+    mgr, fake = make_manager(fail=True)
+    monkeypatch.setattr(fake, "task_info", lambda uuid: TaskInfo(uuid, TaskStatus.FAILED, 60.0, 6, 1, "Not enough memory", {}))
+    job = mgr.create_from_uploads(_photos(), "big", "c", profile="high")
+    mgr.start(job.id)
+    job = _wait(mgr, job.id)
+    assert job.status == "FAILED"
+    assert job.failure["kind"] == "out_of_memory" and job.failure["suggested_profile"] == "standard"
+
+    fake.fail = False
+    monkeypatch.undo()
+    retry = mgr.retry(job.id)
+    assert retry.profile == "standard" and retry.retry_of == job.id and retry.image_count == 6
+    old_img = next((mgr.job_dir(job.id) / "images").iterdir())
+    new_img = mgr.job_dir(retry.id) / "images" / old_img.name
+    assert new_img.stat().st_ino == old_img.stat().st_ino            # hard link, no copy
+    mgr.delete(job.id)
+    assert new_img.exists()                                          # survives the original's deletion
+    assert _wait(mgr, retry.id).status == "COMPLETED"
+
+    assert diagnose_failure("Child returned 137", "lite")["suggested_profile"] is None
+    assert diagnose_failure("NodeODM worker is offline", "standard")["kind"] == "worker_offline"
+    assert diagnose_failure("Not enough features to reconstruct", "standard")["kind"] == "reconstruction"
+
+
+def test_retry_rules(make_manager):
+    mgr, fake = make_manager(steps=10_000)
+    job = mgr.create_from_uploads(_photos(), "s", "c")
+    mgr.start(job.id)
+    with pytest.raises(JobError, match="only finished"):
+        mgr.retry(job.id)
+    mgr.cancel(job.id)
+    _wait(mgr, job.id)
+    with pytest.raises(KeyError):
+        mgr.retry(job.id, "insane")
+    assert mgr.retry(job.id, "lite").profile == "lite"
+
+
+def test_http_retry(api):
+    client, mgr = api
+    files = [("photos", (n, d.getvalue(), "image/jpeg")) for n, d in _photos()]
+    job_id = client.post("/api/drone/jobs", files=files, data={"profile": "standard"}).json()["id"]
+    _wait(mgr, job_id)
+    r = client.post(f"/api/drone/jobs/{job_id}/retry", json={"profile": "lite"})
+    assert r.status_code == 201 and r.json()["profile"] == "lite" and r.json()["retry_of"] == job_id
