@@ -3149,3 +3149,37 @@ Live check: `/api/drone/hardware?images=87` against the local NodeODM 3.6.2 work
 
 ### Status
 Complete.
+
+---
+
+## Entry 0089 — 2026-12-05 19:00 IST
+
+### Type
+CHANGE — PHOTOGRAMMETRY STUDIO UI ON THE REAL JOBS API
+
+### Context
+The studio page animated six fake pipeline steps on 120 ms timers, listed three invented surveys,
+showed a hard-coded "13/13 Tests Passing" badge, and its CRS converter computed
+`easting = lon * 10000 + 1234.5`. The API client returned a fabricated successful reconstruction
+whenever the backend was unreachable.
+
+### Changes
+1. New studio (`frontend/src/photogrammetry/`): New survey (upload photos or a folder, or a server
+   sample; name, city incl. non-pilot cities, country), profile cards with the hardware
+   recommendation for this survey's photo count and megapixels; Jobs (live list and progress, ODM
+   stage and log, cancel, delete); Results (footprint map with scale and north arrow, building table,
+   per-building checks and IDs, re-run detection with sliders, GeoJSON download, publish and fly to
+   the building on the globe with the rest of its survey); Tools (real CRS conversion, method notes).
+2. Live worker status chip (cores, RAM, queue) instead of the static badge.
+3. API client without fabricated fallbacks; errors are shown.
+4. `GET /api/drone/crs/convert` (pyproj) backs the converter.
+5. The studio is reachable from the globe view (drone surveys are not limited to pilot cities).
+6. Removed `PhotogrammetryPanel.jsx` (simulated steps).
+
+### Verification
+`oxlint`: 0 warnings. `vite build` passes. Screenshots of New survey (sample selected: Standard
+recommended, High/Ultra flagged too heavy for a 15 GB worker) and Tools (EPSG:32643 781 481.020 E,
+1 435 426.407 N) taken with Playwright against the live backend and NodeODM.
+
+### Status
+Complete.

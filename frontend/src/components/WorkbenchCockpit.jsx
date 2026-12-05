@@ -113,12 +113,25 @@ export default function WorkbenchCockpit({
         {/* Right Header: When on Earth Orbit, show global search. When inside city, show clean tool actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           {!city ? (
-            <BuildingSearchQuery
-              buildings={allBuildings}
-              currentCity={city}
-              onSelectBuilding={onSelectBuilding}
-              placeholder="Search structure or 3D ULPIN… [/]"
-            />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <BuildingSearchQuery
+                buildings={allBuildings}
+                currentCity={city}
+                onSelectBuilding={onSelectBuilding}
+                placeholder="Search structure or 3D ULPIN… [/]"
+              />
+              {/* Drone surveys can be anywhere, so the studio is reachable before picking a city */}
+              <button
+                onClick={onOpenPhotogrammetry}
+                title="Open UAV Survey & Photogrammetry Engine"
+                style={{
+                  background: '#0284c7', border: 'none', color: '#ffffff', padding: '5px 10px',
+                  borderRadius: 6, fontSize: 11.5, fontWeight: 600, cursor: 'pointer',
+                }}
+              >
+                UAV Drone
+              </button>
+            </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <button

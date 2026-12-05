@@ -118,6 +118,27 @@ def hardware(images: int = Query(100, ge=1, le=100000),
     }
 
 
+@router.get("/crs/convert")
+def convert_crs(lat: float = Query(..., ge=-80, le=84), lon: float = Query(..., ge=-180, le=180),
+                epsg: Optional[int] = Query(None, description="Target EPSG code; default: the point's UTM zone")
+                ) -> Dict[str, Any]:
+    """WGS84 lat/lon -> projected coordinates (pyproj, exact)."""
+    from pyproj import CRS, Transformer
+    from pyproj.exceptions import CRSError
+    if epsg is None:
+        zone = int((lon + 180) // 6) + 1
+        epsg = (32600 if lat >= 0 else 32700) + zone
+    try:
+        target = CRS.from_epsg(epsg)
+    except CRSError:
+        raise HTTPException(400, f"Unknown EPSG code {epsg}")
+    if not target.is_projected:
+        raise HTTPException(400, f"EPSG:{epsg} is not a projected CRS")
+    x, y = Transformer.from_crs("EPSG:4326", target, always_xy=True).transform(lon, lat)
+    return {"lat": lat, "lon": lon, "epsg": epsg, "name": target.name,
+            "easting": round(x, 3), "northing": round(y, 3), "units": target.axis_info[0].unit_name}
+
+
 @router.get("/samples")
 def samples() -> List[Dict[str, Any]]:
     return get_manager().list_samples()

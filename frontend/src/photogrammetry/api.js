@@ -1,131 +1,100 @@
 /**
- * Photogrammetry API Client
- * Connects to the backend /api/drone/* endpoints with graceful client fallbacks.
+ * Photogrammetry API client: /api/drone/* on the backend.
+ *
+ * No fallbacks: when the backend or the NodeODM worker is unreachable the
+ * caller gets an error and the UI says so. Fabricated results would look like
+ * a successful reconstruction.
  */
 
 const BACKEND_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000';
+const BASE = `${BACKEND_BASE_URL}/api/drone`;
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+export class ApiError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
+  }
+}
 
-async function fetchWithTimeout(resource, options = {}, timeoutMs = 3000) {
+async function request(path, { method = 'GET', body, json, timeoutMs = 15000, signal } = {}) {
   const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
+  let res;
   try {
-    const response = await fetch(resource, {
-      ...options,
+    res = await fetch(`${BASE}${path}`, {
+      method,
+      body: json !== undefined ? JSON.stringify(json) : body,
+      headers: json !== undefined ? { 'Content-Type': 'application/json' } : undefined,
       signal: controller.signal,
     });
-    clearTimeout(id);
-    return response;
   } catch (err) {
-    clearTimeout(id);
-    throw err;
+    if (err.name === 'AbortError') throw new ApiError('The backend did not answer in time', 0);
+    throw new ApiError(`Backend unreachable at ${BACKEND_BASE_URL}`, 0);
+  } finally {
+    clearTimeout(timer);
   }
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const detail = data?.detail;
+    const msg = Array.isArray(detail) ? detail.map(d => d.msg).join('; ') : detail || res.statusText;
+    throw new ApiError(msg, res.status);
+  }
+  return data;
 }
 
-/**
- * GET /api/drone/surveys
- * Retrieve available UAV/Drone surveys configured for photogrammetry.
- */
-export async function getDroneSurveys() {
-  try {
-    const res = await fetchWithTimeout(`${BACKEND_BASE_URL}/api/drone/surveys`, {}, 2500);
-    if (res.ok) return await res.json();
-  } catch (err) {
-    console.warn("Backend /api/drone/surveys unreachable, returning client fallback surveys", err);
-  }
-  return [
-    {
-      survey_id: "SURV-IN-BLR-UAV-01",
-      name: "Bengaluru Tech Corridor UAV Photogrammetry",
-      city: "bengaluru",
-      total_images: 84,
-      mean_gsd_cm: 2.4,
-      flight_altitude_m: 120.0,
-      crs: "EPSG:4326 / UTM 43N",
-      status: "READY_FOR_PROCESSING",
-      rtk_fix: "FIXED (Survey of India CORS Network)"
-    },
-    {
-      survey_id: "SURV-IN-BOM-UAV-02",
-      name: "Mumbai Lower Parel Vertical Density Survey",
-      city: "mumbai",
-      total_images: 126,
-      mean_gsd_cm: 2.1,
-      flight_altitude_m: 150.0,
-      crs: "EPSG:4326 / UTM 43N",
-      status: "READY_FOR_PROCESSING",
-      rtk_fix: "FIXED (Survey of India CORS Network)"
-    },
-    {
-      survey_id: "SURV-IN-RUR-UAV-03",
-      name: "SVAMITVA Rural Abadi Drone Cadastral Mapping",
-      city: "bengaluru",
-      total_images: 65,
-      mean_gsd_cm: 3.0,
-      flight_altitude_m: 100.0,
-      crs: "EPSG:4326 / India Zone EPSG:7755",
-      status: "READY_FOR_PROCESSING",
-      rtk_fix: "FIXED (SoI Reference Station)"
-    }
-  ];
-}
+export const getProfiles = () => request('/profiles');
+export const getHardware = (images = 100, megapixels = 12) =>
+  request(`/hardware?images=${encodeURIComponent(images)}&megapixels=${encodeURIComponent(megapixels)}`);
+export const getSamples = () => request('/samples');
+export const listJobs = () => request('/jobs');
+export const getJob = (id) => request(`/jobs/${encodeURIComponent(id)}`);
+export const getJobResult = (id) => request(`/jobs/${encodeURIComponent(id)}/result`, { timeoutMs: 30000 });
+export const cancelJob = (id) => request(`/jobs/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
+export const deleteJob = (id) => request(`/jobs/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export const reextractJob = (id, overrides) =>
+  request(`/jobs/${encodeURIComponent(id)}/extract`, { method: 'POST', json: overrides, timeoutMs: 120000 });
+export const publishJob = (id) => request(`/jobs/${encodeURIComponent(id)}/publish`, { method: 'POST' });
+export const geojsonUrl = (id) => `${BASE}/jobs/${encodeURIComponent(id)}/buildings.geojson`;
+export const convertCrs = (lat, lon, epsg) =>
+  request(`/crs/convert?lat=${lat}&lon=${lon}${epsg ? `&epsg=${epsg}` : ''}`);
+
+export const startSampleJob = (payload) =>
+  request('/jobs/from-sample', { method: 'POST', json: payload, timeoutMs: 60000 });
 
 /**
- * POST /api/drone/process
- * Dispatches Structure-from-Motion triangulation and vertical property slicing.
+ * Upload photos as a new job. Uses XHR for upload progress (fetch has none).
+ * onProgress(fraction 0..1). Returns the created job.
  */
-export async function processDroneSurvey(surveyParams) {
-  try {
-    const res = await fetchWithTimeout(`${BACKEND_BASE_URL}/api/drone/process`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(surveyParams)
-    }, 8000);
-    if (res.ok) return await res.json();
-  } catch (err) {
-    console.warn("Backend /api/drone/process offline or timed out, returning fallback", err);
-  }
-  await delay(600);
-  const city = surveyParams.city || 'bengaluru';
-  const prefix = city.slice(0, 3).toUpperCase();
-  const bldId = `${prefix}-DRONE-${Math.floor(1000 + Math.random() * 9000)}`;
-  return {
-    success: true,
-    survey_id: surveyParams.survey_id || "SURV-IN-BLR-UAV-01",
-    prototype_3d_id: `3D-IN-${prefix}-F08-A9F3C1`,
-    message: "Reconstructed 3D building and vertical volumes from drone photogrammetry",
-    processing_time_s: 0.35,
-    reconstructed_building: {
-      building_id: bldId,
-      name: `UAV Reconstructed: ${city.toUpperCase()} Cadastre Hub`,
-      city: city,
-      lat: 12.9736,
-      lon: 77.5950,
-      ground_elevation: 920.0,
-      roof_elevation: 956.0,
-      height: 36.0,
-      floor_count: 12,
-      source: "Drone Photogrammetry (GSD 2.4cm)",
-      confidence: "SYNTHETIC",
-      validation_status: "VALID",
-      prototype_3d_id: `3D-IN-${prefix}-F08-A9F3C1`,
-      units: Array.from({ length: 12 }).map((_, idx) => ({
-        unit_id: `U${idx + 1 < 10 ? '0' + (idx + 1) : idx + 1}`,
-        floor: idx + 1,
-        z_min: 920 + idx * 3,
-        z_max: 920 + (idx + 1) * 3
-      }))
-    },
-    validation_report: {
-      overall_status: "VALID",
-      checks: [
-        { id: "CHK_2D_RING", name: "2D Ring Topology", status: "PASS", detail: "Valid closed polygon" },
-        { id: "CHK_2D_AREA", name: "2D Footprint Area", status: "PASS", detail: "Horizontal area verified" },
-        { id: "CHK_VERT_BOUNDS", name: "Vertical Bounds Z_min < Z_max", status: "PASS", detail: "Valid height span" },
-        { id: "CHK_FLOOR_ORDER", name: "Floor Ordering & Thickness", status: "PASS", detail: "Monotonically ordered" },
-        { id: "CHK_3D_SOLID", name: "Watertight Solid & Volume", status: "PASS", detail: "Watertight 3D solid enclosing 18450 m³" }
-      ]
-    }
-  };
+export function uploadJob({ files, name, city, countryCode, profile, minHeight, minArea }, onProgress) {
+  return new Promise((resolve, reject) => {
+    const form = new FormData();
+    for (const f of files) form.append('photos', f, f.name);
+    form.append('name', name);
+    form.append('city', city);
+    form.append('country_code', countryCode);
+    form.append('profile', profile);
+    if (minHeight != null && minHeight !== '') form.append('min_height_m', String(minHeight));
+    if (minArea != null && minArea !== '') form.append('min_area_m2', String(minArea));
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${BASE}/jobs`);
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress?.(e.loaded / e.total); };
+    xhr.onload = () => {
+      let data = null;
+      try { data = JSON.parse(xhr.responseText); } catch { /* non-JSON error page */ }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+      else reject(new ApiError(data?.detail || `Upload failed (${xhr.status})`, xhr.status));
+    };
+    xhr.onerror = () => reject(new ApiError(`Backend unreachable at ${BACKEND_BASE_URL}`, 0));
+    xhr.send(form);
+  });
+}
+
+/** Buildings the main app serves for a city (includes published survey buildings). */
+export async function getAppBuildings(city) {
+  const res = await fetch(`${BACKEND_BASE_URL}/api/buildings?city=${encodeURIComponent(city)}`);
+  if (!res.ok) throw new ApiError(`Could not load buildings for ${city}`, res.status);
+  return res.json();
 }
