@@ -140,11 +140,15 @@ Step 4: Sufficiency check
 
 ## Associated AI/ML Subsystems
 
-The end-to-end pipeline integrates four dedicated AI/ML models:
-- **H1 (Automated Building Extraction):** ResNet-34 U-Net + KPConv point cloud segmentation.
-- **H2 (Floor & Plan Segmentation):** Vectoriser (U-Net + OCR) & sensor-side Viterbi level inferencing.
-- **H3 (Vertical Parcel Delineation):** Room adjacency GNN + Constrained Integer Linear Programming (ILP).
-- **H4 (Intelligent Topology Validation):** Isolation Forest + Graph Anomaly Scorer + Active Learning loop.
+The end-to-end pipeline has four AI/ML subsystems (target design in `docs/aiml.md`; what is
+implemented today is in its "Implementation status" table):
+- **H1 (Automated Building Extraction):** designed as ResNet-34 U-Net + KPConv; implemented as a
+  classical DSM/DTM, texture and point-cloud pipeline validated on a real ODM survey.
+- **H2 (Floor & Plan Segmentation):** vector plan parsing (DXF/IFC) and Viterbi level inference;
+  the raster plan vectoriser (U-Net + OCR) is not implemented.
+- **H3 (Vertical Parcel Delineation):** rule-based merge scores + constrained ILP (scipy milp).
+- **H4 (Intelligent Topology Validation):** Isolation Forest (seeded on synthetic baselines) + graph
+  anomaly scoring + active-learning loop.
 
 *For complete model architectures, training datasets, loss functions, and failure mode analysis, see [aiml.md](aiml.md).*
 

@@ -3433,3 +3433,39 @@ code; it re-attached to the same ODM task (no re-upload) and continued from 25 %
 
 ### Status
 Complete.
+
+---
+
+## Entry 0098 — 2026-12-06 00:00 IST
+
+### Type
+DOCS — IMPLEMENTATION STATUS OF H1–H4
+
+### Change
+`docs/aiml.md` described H1 as a ResNet-34 U-Net + KPConv and H3 as a GNN; neither exists. Added an
+implementation-status table (what each subsystem does in code, what is not implemented, and the
+only evidence available) and corrected the summary in `docs/pipeline.md`. The target designs are
+kept as designs.
+
+### Status
+Complete.
+
+---
+
+## Entry 0099 — 2026-12-06 00:10 IST
+
+### Type
+PERFORMANCE — LOAD HEAVY UI ON DEMAND
+
+### Change
+The main bundle was 1 066 kB (280 kB gzip): three.js (landing Earth, interior view) and seven
+on-demand panels were imported up front. Now lazy: InteriorWalkthrough, ValidationConsole,
+ConflictWorkflowModal, VerticalStrataExplorer, OpenAPISandboxModal, CadastreExportModal,
+PhotogrammetryPage, and the landing ModelEarth (with an empty placeholder while it loads).
+Main bundle 356 kB (105 kB gzip); three.js is its own chunk.
+
+### Verification
+Build; Playwright: landing renders the Earth, the app launches, the studio opens; no page errors.
+
+### Status
+Complete.
