@@ -3469,3 +3469,36 @@ Build; Playwright: landing renders the Earth, the app launches, the studio opens
 
 ### Status
 Complete.
+
+---
+
+## Entry 0100 — 2026-12-06 00:25 IST
+
+### Type
+FIX — VALIDATOR: UNDERGROUND ASSETS AND INVENTED FOOTPRINTS
+
+### Findings
+Running the topology validator over all 93 stored pilot records: 25 INVALID. Causes:
+1. Underground infrastructure (metro tunnels, subsea bores, utility corridors: ground = roof by
+   design) failed "roof must be above ground" and "zero volume" — the PS explicitly covers
+   underground infrastructure.
+2. Basement levels without an `is_underground` flag were treated as above-ground floors.
+3. Records without a footprint got an invented 30 m square, so ring, area and volume checks
+   "passed" on made-up geometry (e.g. Vishweshwariah Towers "1081.5 m²"). No stored record has a
+   footprint, so every T1 PASS for pilot buildings was of this kind.
+
+### Changes
+- Underground assets: vertical extent from their levels, which must be ordered and below ground;
+  volume over the actual levels; storey-height warnings do not apply; levels sharing exactly the
+  same depth band (twin bores) are REVIEW ("record separate footprints"), partial overlaps still fail.
+- Levels with a negative index are underground even without the flag; underground levels above
+  ground fail.
+- No footprint: ring, area and volume checks are SKIP (the console shows T1 UNVERIFIABLE).
+
+### Result on stored data
+25 INVALID -> 2 INVALID (genuine data errors, left unchanged for the data owners: BLR-BLD-00001
+basement 917–920.5 m above its 916 m ground; NLD-BLD-00001 floor 44 ends 0.5 m above the roof),
+12 REVIEW, 79 VALID. 246 tests pass.
+
+### Status
+Complete.

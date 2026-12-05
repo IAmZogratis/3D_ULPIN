@@ -30,29 +30,31 @@ class TopologyValidationEngine:
         warnings: List[str] = []
         errors: List[str] = []
 
-        footprint = building.get("footprint")
-        if not footprint and "lat" in building and "lon" in building:
-            # Infer nominal building footprint from centroid coordinates (~30m x 30m)
-            c_lat = building["lat"]
-            c_lon = building["lon"]
-            d = 0.00015
-            footprint = [
-                [round(c_lon - d, 6), round(c_lat - d, 6)],
-                [round(c_lon + d, 6), round(c_lat - d, 6)],
-                [round(c_lon + d, 6), round(c_lat + d, 6)],
-                [round(c_lon - d, 6), round(c_lat + d, 6)],
-            ]
-        elif not footprint:
-            footprint = []
+        # Only a recorded footprint can be validated. Records without one used to get
+        # an invented 30 m square that then "passed" the ring, area and volume checks.
+        footprint = building.get("footprint") or []
+        has_footprint = len(footprint) > 0
 
         ground_z = building.get("ground_elevation", 0.0)
         roof_z = building.get("roof_elevation", 0.0)
         floors = building.get("floors", [])
 
+        def is_subsurface(f: Dict[str, Any]) -> bool:
+            return bool(f.get("is_underground")) or f.get("level_index", 0) < 0
+
+        # A tunnel, utility corridor or stand-alone basement has no part above ground:
+        # its vertical extent comes from its levels, which must lie below ground.
+        underground_asset = bool(floors) and roof_z <= ground_z and (
+            building.get("is_underground") or all(is_subsurface(f) or f.get("z_max", 0) <= ground_z + 0.05
+                                                   for f in floors))
+
         # -------------------------------------------------------------
         # Check 1: 2D Footprint Topology & Non-Self-Intersection
         # -------------------------------------------------------------
-        if len(footprint) < 3:
+        if not has_footprint:
+            checks.append({"id": "CHK_2D_RING", "name": "2D Ring Topology", "status": "SKIP",
+                           "detail": "No footprint recorded: ring topology not checked"})
+        elif len(footprint) < 3:
             errors.append("Footprint has fewer than 3 vertices.")
             checks.append({"id": "CHK_2D_RING", "name": "2D Ring Topology", "status": "FAIL", "detail": "Degenerate polygon (<3 vertices)"})
         elif has_self_intersection(footprint):
@@ -64,8 +66,11 @@ class TopologyValidationEngine:
         # -------------------------------------------------------------
         # Check 2: Minimum Horizontal Area
         # -------------------------------------------------------------
-        area_m2 = polygon_area_2d_meters(footprint)
-        if area_m2 < 5.0:
+        area_m2 = polygon_area_2d_meters(footprint) if has_footprint else 0.0
+        if not has_footprint:
+            checks.append({"id": "CHK_2D_AREA", "name": "2D Footprint Area", "status": "SKIP",
+                           "detail": "No footprint recorded: area not checked"})
+        elif area_m2 < 5.0:
             errors.append(f"Building horizontal footprint area ({area_m2:.1f} m²) is below minimum threshold.")
             checks.append({"id": "CHK_2D_AREA", "name": "2D Footprint Area", "status": "FAIL", "detail": f"Area {area_m2:.1f} m² < 5.0 m²"})
         else:
@@ -74,7 +79,17 @@ class TopologyValidationEngine:
         # -------------------------------------------------------------
         # Check 3: Vertical Extent and Height Consistency
         # -------------------------------------------------------------
-        if roof_z <= ground_z:
+        if underground_asset:
+            z_lo = min(f.get("z_min", 0.0) for f in floors)
+            z_hi = max(f.get("z_max", 0.0) for f in floors)
+            if z_lo < z_hi and z_hi <= ground_z + 0.05:
+                checks.append({"id": "CHK_VERT_BOUNDS", "name": "Vertical Bounds Z_min < Z_max", "status": "PASS",
+                               "detail": f"Subsurface extent {z_hi - z_lo:.1f}m (Z: {z_lo}m to {z_hi}m, ground {ground_z}m)"})
+            else:
+                errors.append(f"Subsurface levels span {z_lo}m to {z_hi}m; they must be ordered and below ground ({ground_z}m).")
+                checks.append({"id": "CHK_VERT_BOUNDS", "name": "Vertical Bounds Z_min < Z_max", "status": "FAIL",
+                               "detail": "Subsurface levels inverted or above ground"})
+        elif roof_z <= ground_z:
             errors.append(f"Roof elevation ({roof_z}m) must be strictly greater than ground elevation ({ground_z}m).")
             checks.append({"id": "CHK_VERT_BOUNDS", "name": "Vertical Bounds Z_min < Z_max", "status": "FAIL", "detail": "Inverted or zero vertical extent"})
         else:
@@ -87,18 +102,36 @@ class TopologyValidationEngine:
         floor_seq_valid = True
         if floors:
             prev_zmax = None
+            prev_range = None
+            prev_id = None
             for f in sorted(floors, key=lambda x: x.get("level_index", 0)):
                 fzmin = f.get("z_min", 0.0)
                 fzmax = f.get("z_max", 0.0)
                 fthick = fzmax - fzmin
-                if fthick < 1.8 or fthick > 10.0:
+                # Storey heights only: tunnels and utility runs are legitimately deeper.
+                if not underground_asset and (fthick < 1.8 or fthick > 10.0):
                     warnings.append(f"Floor {f.get('floor_id')} has unusual thickness ({fthick:.1f}m).")
                 if prev_zmax is not None and abs(fzmin - prev_zmax) > 0.05 and fzmin < prev_zmax:
-                    floor_seq_valid = False
-                    errors.append(f"Floor {f.get('floor_id')} vertically overlaps with previous level.")
+                    same_band = prev_range is not None and abs(fzmin - prev_range[0]) <= 0.05 \
+                        and abs(fzmax - prev_range[1]) <= 0.05
+                    if underground_asset and same_band:
+                        # Twin bores / parallel utility runs: same depth, different plan
+                        # position. Without per-level footprints overlap cannot be judged.
+                        warnings.append(f"Levels {prev_id} and {f.get('floor_id')} share the depth range "
+                                        f"{fzmin}-{fzmax} m; record separate footprints if they run side by side.")
+                    else:
+                        floor_seq_valid = False
+                        errors.append(f"Floor {f.get('floor_id')} vertically overlaps with previous level.")
                 prev_zmax = fzmax
-                # Above-ground floors must sit inside the [ground, roof] envelope.
-                if not f.get("is_underground"):
+                prev_range = (fzmin, fzmax)
+                prev_id = f.get("floor_id")
+                # Above-ground floors sit inside [ground, roof]; subsurface ones below ground.
+                if is_subsurface(f) or underground_asset:
+                    if fzmax > ground_z + 0.05:
+                        floor_seq_valid = False
+                        errors.append(f"Underground level {f.get('floor_id')} ({fzmin:.2f}-{fzmax:.2f} m) rises "
+                                      f"above ground ({ground_z:.2f} m).")
+                else:
                     if fzmin < ground_z - 0.05 or fzmax > roof_z + 0.05:
                         floor_seq_valid = False
                         errors.append(f"Floor {f.get('floor_id')} ({fzmin:.2f}-{fzmax:.2f} m) lies outside "
@@ -126,8 +159,15 @@ class TopologyValidationEngine:
         # -------------------------------------------------------------
         # Check 6: 3D Watertight Solid Volume
         # -------------------------------------------------------------
-        volume_m3 = building.get("volume_m3") or (area_m2 * max(0.0, roof_z - ground_z))
-        if volume_m3 <= 0.0:
+        # Volume over the actual levels when they exist (covers basements and tunnels),
+        # otherwise the ground-to-roof prism.
+        level_depth = sum(max(0.0, f.get("z_max", 0.0) - f.get("z_min", 0.0)) for f in floors)
+        span = level_depth if floors else max(0.0, roof_z - ground_z)
+        volume_m3 = building.get("volume_m3") or (area_m2 * span)
+        if not has_footprint and not building.get("volume_m3"):
+            checks.append({"id": "CHK_3D_SOLID", "name": "Watertight Solid & Volume", "status": "SKIP",
+                           "detail": "No footprint recorded: volume not computed"})
+        elif volume_m3 <= 0.0:
             errors.append("Calculated 3D property volume is zero or negative.")
             checks.append({"id": "CHK_3D_SOLID", "name": "Watertight Solid & Volume", "status": "FAIL", "detail": "Zero or non-positive volume"})
         else:
