@@ -23,6 +23,7 @@ python-multipart>=0.0.9
 geopandas>=0.14.0
 ezdxf>=1.2.0
 laspy[lazrs]>=2.5.0
+rasterio>=1.4.0      # reads ODM orthophoto / DSM / DTM GeoTIFFs
 
 # Database & Utilities
 # SQLite3 is part of the Python Standard Library

@@ -55,8 +55,8 @@ AVAILABLE_DRONE_SURVEYS: List[Dict[str, Any]] = [
         "mean_gsd_cm": 2.4,
         "flight_altitude_m": 120.0,
         "crs": "EPSG:4326 / UTM 43N",
-        "status": "READY_FOR_PROCESSING",
-        "rtk_fix": "FIXED (Survey of India CORS Network)",
+        "status": "DEMO",
+        "rtk_fix": "SYNTHETIC",
         "coordinates": [
             [77.5925, 12.9715],
             [77.5955, 12.9715],
@@ -72,8 +72,8 @@ AVAILABLE_DRONE_SURVEYS: List[Dict[str, Any]] = [
         "mean_gsd_cm": 2.1,
         "flight_altitude_m": 150.0,
         "crs": "EPSG:4326 / UTM 43N",
-        "status": "READY_FOR_PROCESSING",
-        "rtk_fix": "FIXED (Survey of India CORS Network)",
+        "status": "DEMO",
+        "rtk_fix": "SYNTHETIC",
         "coordinates": [
             [72.8260, 18.9960],
             [72.8290, 18.9960],
@@ -89,8 +89,8 @@ AVAILABLE_DRONE_SURVEYS: List[Dict[str, Any]] = [
         "mean_gsd_cm": 3.0,
         "flight_altitude_m": 100.0,
         "crs": "EPSG:4326 / India Zone EPSG:7755",
-        "status": "READY_FOR_PROCESSING",
-        "rtk_fix": "FIXED (SoI Reference Station)",
+        "status": "DEMO",
+        "rtk_fix": "SYNTHETIC",
         "coordinates": [
             [77.5850, 12.9650],
             [77.5880, 12.9650],
@@ -123,13 +123,11 @@ def list_drone_surveys():
 @router.post("/process", response_model=DroneProcessResponse)
 def process_drone_survey(req: DroneSurveyRequest):
     """
-    End-to-End Drone Photogrammetry & 3D Building Reconstruction:
-    1. Simulates/Dispatches aerial photogrammetric triangulation on drone image grid
-    2. Delineates 3D building envelope & rooftop elevation
-    3. Executes 3D vertical slicing into floor property volumes
-    4. Runs rigorous 3D topology & cadastral boundary validation
-    5. Generates deterministic prototype 3D ULPIN
-    6. Commits newly reconstructed 3D building into live spatial database
+    Demo mode: simulate a survey from synthetic camera telemetry (no imagery is
+    processed) and push the placeholder building through the real slicer,
+    validator and identifier generator. Results are labelled SYNTHETIC.
+
+    For real reconstruction from photos use the /api/drone/jobs endpoints.
     """
     t_start = time.time()
     city_key = req.city.lower()
@@ -219,8 +217,8 @@ def process_drone_survey(req: DroneSurveyRequest):
             label=f["level_name"],
             z_min=f["z_min"],
             z_max=f["z_max"],
-            confidence="DERIVED_HIGH",
-            status="VALID"
+            confidence="SYNTHETIC",
+            status=val_report["overall_status"]
         )
         for f in sliced["floors"]
     ]
@@ -244,20 +242,20 @@ def process_drone_survey(req: DroneSurveyRequest):
         roof_elevation=struct["roof_elevation"],
         height=struct["height"],
         floor_count=sliced["total_floors"],
-        source=f"Drone Photogrammetry (GSD {sfm_result.mean_gsd_cm}cm)",
-        confidence="AUTHORITATIVE_SURVEY",
+        source="Simulated demo survey (no imagery processed)",
+        confidence="SYNTHETIC",
         validation_status=val_report["overall_status"],
         prototype_3d_id=master_ulpin,
-        data_label="Authoritative Drone Cadastre (SVAMITVA / SoI)",
+        data_label="SYNTHETIC - demo output, not derived from imagery",
         is_underground=req.has_underground,
         parent_parcel_id=parent_parcel_id,
         provenance=DroneProvenance(
             source_dataset=sfm_result.provenance["source_dataset"],
             crs=sfm_result.provenance["crs"],
             acquired_at=sfm_result.provenance["processed_at"],
-            processing_version="3D-ULPIN Drone Engine v1.0",
-            operator="Survey of India / Drone Cadastre Team",
-            transformations=["EXIF Triangulation", "Structure-from-Motion", "Volumetric Slicing", "Topology Validation"]
+            processing_version="3D-ULPIN demo estimator",
+            operator="Demo simulator",
+            transformations=["Synthetic telemetry", "Placeholder envelope", "Volumetric Slicing", "Topology Validation"]
         ),
         floors=floors_model,
         validation_checks=checks_model
@@ -273,7 +271,7 @@ def process_drone_survey(req: DroneSurveyRequest):
 
     return DroneProcessResponse(
         success=True,
-        message=f"Successfully reconstructed 3D building and vertical volumes from drone photogrammetry in {t_elapsed}s",
+        message=f"Simulated demo reconstruction finished in {t_elapsed}s (no imagery processed)",
         survey_id=matching["survey_id"],
         prototype_3d_id=master_ulpin,
         reconstructed_building=new_building,

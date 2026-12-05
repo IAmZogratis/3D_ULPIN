@@ -97,11 +97,17 @@ class TopologyValidationEngine:
                     floor_seq_valid = False
                     errors.append(f"Floor {f.get('floor_id')} vertically overlaps with previous level.")
                 prev_zmax = fzmax
+                # Above-ground floors must sit inside the [ground, roof] envelope.
+                if not f.get("is_underground"):
+                    if fzmin < ground_z - 0.05 or fzmax > roof_z + 0.05:
+                        floor_seq_valid = False
+                        errors.append(f"Floor {f.get('floor_id')} ({fzmin:.2f}-{fzmax:.2f} m) lies outside "
+                                      f"the building envelope ({ground_z:.2f}-{roof_z:.2f} m).")
 
         if floor_seq_valid:
             checks.append({"id": "CHK_FLOOR_ORDER", "name": "Floor Ordering & Thickness", "status": "PASS", "detail": f"{len(floors)} levels verified monotonically ordered without vertical collision"})
         else:
-            checks.append({"id": "CHK_FLOOR_ORDER", "name": "Floor Ordering & Thickness", "status": "FAIL", "detail": "Vertical overlap detected between adjacent floor slabs"})
+            checks.append({"id": "CHK_FLOOR_ORDER", "name": "Floor Ordering & Thickness", "status": "FAIL", "detail": "Floors overlap each other or extend outside the building envelope"})
 
         # -------------------------------------------------------------
         # Check 5: Parent Parcel Containment
@@ -115,7 +121,7 @@ class TopologyValidationEngine:
                 warnings.append(f"Structure centroid extends outside parent parcel {parent_parcel.get('parcel_id')}.")
                 checks.append({"id": "CHK_PARCEL_CONTAIN", "name": "Parent Parcel Containment", "status": "WARN", "detail": "Centroid outside parcel boundary — flagged for cadastral review"})
         else:
-            checks.append({"id": "CHK_PARCEL_CONTAIN", "name": "Parent Parcel Containment", "status": "PASS", "detail": "No parent parcel conflict detected"})
+            checks.append({"id": "CHK_PARCEL_CONTAIN", "name": "Parent Parcel Containment", "status": "SKIP", "detail": "No parent parcel supplied: containment not checked"})
 
         # -------------------------------------------------------------
         # Check 6: 3D Watertight Solid Volume
@@ -125,7 +131,7 @@ class TopologyValidationEngine:
             errors.append("Calculated 3D property volume is zero or negative.")
             checks.append({"id": "CHK_3D_SOLID", "name": "Watertight Solid & Volume", "status": "FAIL", "detail": "Zero or non-positive volume"})
         else:
-            checks.append({"id": "CHK_3D_SOLID", "name": "Watertight Solid & Volume", "status": "PASS", "detail": f"Watertight 3D solid enclosing {volume_m3:.1f} m³ verified"})
+            checks.append({"id": "CHK_3D_SOLID", "name": "Watertight Solid & Volume", "status": "PASS", "detail": f"Closed extruded solid enclosing {volume_m3:.1f} m³"})
 
         # Overall Status Determination
         if errors:
@@ -138,7 +144,7 @@ class TopologyValidationEngine:
         return {
             "validation_id": f"VAL-{uuid.uuid4().hex[:8].upper()}",
             "object_id": building.get("building_id", "UNKNOWN"),
-            "run_at": time.strftime("%Y-%m-%d %H:%M:%S IST"),
+            "run_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "engine_version": self.ENGINE_VERSION,
             "overall_status": overall_status,
             "checks": checks,

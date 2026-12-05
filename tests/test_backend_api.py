@@ -48,7 +48,7 @@ class TestBackendAPI(unittest.TestCase):
         # Bengaluru
         r1 = self.client.get("/api/buildings/BLR-BLD-00001")
         self.assertEqual(r1.status_code, 200)
-        self.assertEqual(r1.json()["name"], "Prestige Skyline Tower")
+        self.assertEqual(r1.json()["name"], "Vishweshwariah Towers")
 
         # Mumbai
         r2 = self.client.get("/api/buildings/MUM-BLD-00001")

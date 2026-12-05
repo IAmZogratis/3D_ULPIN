@@ -107,7 +107,7 @@ export async function processDroneSurvey(surveyParams) {
       height: 36.0,
       floor_count: 12,
       source: "Drone Photogrammetry (GSD 2.4cm)",
-      confidence: "AUTHORITATIVE_SURVEY",
+      confidence: "SYNTHETIC",
       validation_status: "VALID",
       prototype_3d_id: `3D-IN-${prefix}-F08-A9F3C1`,
       units: Array.from({ length: 12 }).map((_, idx) => ({
