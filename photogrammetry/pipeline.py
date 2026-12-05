@@ -18,8 +18,9 @@ from photogrammetry.ingestion.odm_client import PRODUCT_PATHS, REQUIRED_PRODUCTS
 from photogrammetry.overlays import build_overlays
 from photogrammetry.validation.engine import TopologyValidationEngine
 
-METHOD = ("nDSM = DSM - DTM; pixels >= min height, not vegetation (excess green), smooth roof "
-          "cores grown over elevated area; connected components; Douglas-Peucker simplification")
+METHOD = ("nDSM = DSM - DTM; pixels >= min height, not vegetation (excess green); point-cloud height "
+          "spread rejects tree canopy; smooth roof cores grown over elevated area; connected "
+          "components; Douglas-Peucker simplification")
 
 
 def products_from_dir(odm_dir: str | Path) -> Dict[str, Path]:
@@ -116,7 +117,8 @@ def process_products(products: Dict[str, Path], out_dir: str | Path, survey_id: 
     odm_meta = odm_meta or {}
     extraction = extract_buildings(products["dsm"], products["dtm"], products.get("orthophoto"),
                                    params or ExtractionParams(),
-                                   debug_dir=out_dir / "debug" if debug else None)
+                                   debug_dir=out_dir / "debug" if debug else None,
+                                   point_cloud_path=products.get("point_cloud"))
     records = build_records(extraction, survey_id, city, country_code, products, odm_meta)
     result = {
         "survey_id": survey_id,

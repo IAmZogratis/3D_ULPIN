@@ -3309,3 +3309,34 @@ survey warns, mixed cameras warn, a job without GPS fails before upload.
 
 ### Status
 Complete.
+
+---
+
+## Entry 0094 — 2026-12-05 23:20 IST
+
+### Type
+VALIDATION + FIX — BUILDING EXTRACTION ON REAL ODM OUTPUT (Toledo)
+
+### Context
+First real ODM products with DSM/DTM (Toledo, 87 photos). The extractor found 28 "buildings": 6 real,
+22 trees. Causes: ODM's DSM is smoothed (fastrasterfilter window 51), so DSM roughness misses crowns;
+autumn leaves fail the excess-green test; ODM's openpointclass labelled most of the forest as
+building (class 6), so its classification cannot be trusted here.
+
+### Changes
+1. Point-cloud canopy test: height spread of non-ground points per 1 m cell (chunked LAZ reading);
+   spread > 0.5 m cannot seed a building, > 1.0 m cannot be grown into, detections with > 20 %
+   canopy cells are dropped; canopy share recorded per building and used in the confidence score.
+2. Orthophoto texture test: grey-level std over ~0.5 m after removing the ~2 m mean; textured pixels
+   cannot seed (> 12) or be grown into (> 24); detections with median > 14 are dropped.
+3. Pipeline passes ODM's point cloud to the extractor; stats report rejections.
+4. README: measured results, why, remaining misses, memory measurement, how to recover a run
+   without DEMs (`rerun-from odm_georeferencing`; `odm_dem` left no ground points -> killed).
+
+### Results (same products)
+28 detections (6 buildings) -> 19 (+ point cloud) -> 6, all buildings. Misses: bottom house split in
+two under trees; north house east wing. Tests reproduce the failure (smooth autumn tree) and check
+both new tests reject it. 234 tests pass.
+
+### Status
+Complete.
