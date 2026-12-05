@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import Point, Polygon
 
+from backend.ingestion.provenance import LedgerStore, ProvenanceRecord
 from photogrammetry.validation.engine import TopologyValidationEngine
 from services.api import store
 
@@ -34,6 +35,19 @@ def test_matched_building_geometry_now_verifiable():
     r = TopologyValidationEngine().validate_building_volume(b, None)
     checks = {c["id"]: c["status"] for c in r["checks"]}
     assert checks["CHK_2D_RING"] == "PASS" and checks["CHK_2D_AREA"] == "PASS"
+
+
+def test_unverified_hero_records_ingest_as_unverified(tmp_path):
+    index = json.loads((DATA / "PROVENANCE_INDEX.json").read_text())
+    heroes = [e for e in index if e["file_path"].endswith("_hero_tower.json")]
+    assert len(heroes) == 4
+    ledger = LedgerStore(str(tmp_path / "ledger.db"))
+    for e in heroes:
+        assert e["data_provenance"] == "UNVERIFIED"
+        assert json.loads((DATA.parent / e["file_path"]).read_text())["data_provenance"] == "UNVERIFIED"
+        ledger.log(ProvenanceRecord(e["source_id"], e["file_path"], "UNVERIFIED", e["crs"], e["datum"],
+                                    None, None, e["license"], "2026-12-06T00:00:00Z"))
+        assert ledger.get(e["source_id"]).data_provenance == "UNVERIFIED"
 
 
 def test_placeholder_data_is_not_labelled_real():

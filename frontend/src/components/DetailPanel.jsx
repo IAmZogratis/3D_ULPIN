@@ -758,71 +758,6 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
   );
 }
 
-// DigitalTwinTelemetryCard — BIM Structure & Sensor Telemetry
-function DigitalTwinTelemetryCard({ building }) {
-  if (building.data_provenance !== '100%_LOD4_DIGITAL_TWIN' && !building.telemetry) return null;
-  const t = building.telemetry || {
-    occupancy_current: 1200,
-    occupancy_capacity: 1500,
-    power_demand_kw: 280.4,
-    hvac_status: 'OPTIMAL',
-    smart_contract_status: 'AUTOMATED_TAX_SETTLEMENT_ACTIVE',
-    structural_drift_mm: 1.2
-  };
-  const occPct = Math.round((t.occupancy_current / (t.occupancy_capacity || 1)) * 100);
-
-  return (
-    <div className="card" style={{ border: '1px solid #334155', background: 'rgba(15, 23, 42, 0.65)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span className="badge" style={{ background: '#1e293b', color: '#94a3b8', border: '1px solid #334155', fontSize: '9px', padding: '1px 6px' }}>
-            IFC 4.3 BIM DATA
-          </span>
-          <span className="badge badge-valid" style={{ fontSize: '9px', padding: '1px 5px' }}>AUTHORITATIVE</span>
-        </div>
-        <span style={{ fontSize: '10px', color: '#38bdf8', fontWeight: 600 }}>STRUCTURE TELEMETRY</span>
-      </div>
-
-      <div style={{ fontSize: '11px', color: '#94a3b8', lineHeight: 1.5, marginBottom: '10px' }}>
-        Native IFC 4.3 BIM with micro-spatial cadastre, boundary coordinates, and subsurface strata.
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '11px' }}>
-        <div style={{ padding: '6px 8px', background: '#0f172a', border: '1px solid #1e293b', borderRadius: '6px' }}>
-          <div style={{ color: '#64748b', fontSize: '10px' }}>Occupancy Load</div>
-          <div style={{ color: '#fff', fontWeight: 700, marginTop: '2px' }}>
-            {t.occupancy_current?.toLocaleString()} / {t.occupancy_capacity?.toLocaleString()}
-          </div>
-          <div style={{ fontSize: '10px', color: occPct > 85 ? '#f87171' : '#34d399', marginTop: '2px' }}>{occPct}% Capacity</div>
-        </div>
-
-        <div style={{ padding: '6px 8px', background: '#0f172a', border: '1px solid #1e293b', borderRadius: '6px' }}>
-          <div style={{ color: '#64748b', fontSize: '10px' }}>Power Demand</div>
-          <div style={{ color: '#fff', fontWeight: 700, marginTop: '2px' }}>
-            {t.power_demand_kw} kW
-          </div>
-          <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '2px' }}>HVAC: {t.hvac_status}</div>
-        </div>
-
-        <div style={{ padding: '6px 8px', background: 'rgba(0,0,0,0.35)', borderRadius: '6px' }}>
-          <div style={{ color: 'var(--text-dim)', fontSize: '10px' }}>Structural Drift</div>
-          <div style={{ color: '#fff', fontWeight: 700, marginTop: '2px' }}>
-            {t.structural_drift_mm} mm
-          </div>
-          <div style={{ fontSize: '10px', color: '#34d399', marginTop: '2px' }}>Nominal (IoT Strain)</div>
-        </div>
-
-        <div style={{ padding: '6px 8px', background: 'rgba(0,0,0,0.35)', borderRadius: '6px' }}>
-          <div style={{ color: 'var(--text-dim)', fontSize: '10px' }}>Smart Contract</div>
-          <div style={{ color: '#f472b6', fontWeight: 600, fontSize: '10px', marginTop: '4px', textTransform: 'capitalize' }}>
-            {t.smart_contract_status?.replace(/_/g, ' ').toLowerCase()}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // DetailPanel — right sidebar, main container
 export default function DetailPanel({
   city,
@@ -1202,7 +1137,6 @@ export default function DetailPanel({
             {activeTab === 'identity' && (
               <>
                 <ThreeLayerIdentityCard building={building} />
-                <DigitalTwinTelemetryCard building={building} />
               </>
             )}
 

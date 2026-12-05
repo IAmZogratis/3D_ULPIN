@@ -31,7 +31,7 @@ export default function CadastreExportModal({ building, onClose }) {
         "dimension": "3D",
         "volume": (building.height * 1200).toFixed(1) + " m³",
         "crs": "EPSG:4979",
-        "provenance": building.data_provenance || "REAL"
+        "provenance": building.data_provenance || "UNKNOWN"
       }
     ]
   };
@@ -84,7 +84,7 @@ export default function CadastreExportModal({ building, onClose }) {
           "parentULPIN": parentUlpin,
           "measuredHeight": building.height,
           "storeysAboveGround": building.floor_count,
-          "dataProvenance": building.data_provenance || "REAL",
+          "dataProvenance": building.data_provenance || "UNKNOWN",
           "checkSymbolValid": true
         },
         "geometry": [

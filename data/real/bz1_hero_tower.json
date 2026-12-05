@@ -16,6 +16,6 @@
   "metro_line": "BMRCL Purple Line (Elevated Corridor)",
   "has_elevated_metro": true,
   "carpet_area_total_sqm": 5850.0,
-  "data_provenance": "REAL",
-  "source_notes": "Disclosed K-RERA portal filings & e-Aasthi UPOR property index"
+  "data_provenance": "UNVERIFIED",
+  "source_notes": "Names, RERA ids and counts have not been verified against the RERA portal."
 }

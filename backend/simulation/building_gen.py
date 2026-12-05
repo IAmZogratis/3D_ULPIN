@@ -927,7 +927,7 @@ def generate_mz1_hero_tower() -> BuildingStructure:
         floor_variation=True,
         jurisdiction="IN_MH"
     )
-    # Real-world anchor: Worli / Pandurang Budhkar Marg, Mumbai (MahaRERA P51900008345)
+    # Real-world anchor: Worli / Pandurang Budhkar Marg, Mumbai (RERA id P51900008345, unverified)
     bld.apply_geo_anchor(lon=72.8250, lat=18.9925, elev_msl=8.5)
     return bld
 

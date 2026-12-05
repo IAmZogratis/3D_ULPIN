@@ -97,7 +97,7 @@ export default function LandingPage({ onEnter, isExiting = false }) {
               textTransform: 'uppercase', color: '#38bdf8',
               marginBottom: 12,
             }}>
-              <span>National Spatial Cadastre Platform</span>
+              <span>3D Cadastre Research Prototype</span>
             </div>
 
             <h1 style={{
@@ -125,7 +125,7 @@ export default function LandingPage({ onEnter, isExiting = false }) {
               marginBottom: 28, maxWidth: 480,
               fontWeight: 400,
             }}>
-              Tesseract delineates authoritative vertical 3D cadastral parcels
+              Tesseract models vertical 3D cadastral parcels
               for multi-storey structures, individual units, and subterranean infrastructure across Bengaluru, Mumbai, Singapore, and Rotterdam.
             </p>
 
@@ -157,10 +157,10 @@ export default function LandingPage({ onEnter, isExiting = false }) {
             }}>
               <div>
                 <div style={{ fontSize: 22, fontWeight: 700, color: '#f8fafc', letterSpacing: '-0.3px' }}>
-                  &lt; 0.05 m
+                  UAV
                 </div>
                 <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2, fontWeight: 500 }}>
-                  Spatial Precision
+                  Photogrammetry
                 </div>
               </div>
               <div style={{ width: 1, height: 36, background: '#1e293b' }} />
@@ -175,10 +175,10 @@ export default function LandingPage({ onEnter, isExiting = false }) {
               <div style={{ width: 1, height: 36, background: '#1e293b' }} />
               <div>
                 <div style={{ fontSize: 22, fontWeight: 700, color: '#f8fafc', letterSpacing: '-0.3px' }}>
-                  100%
+                  4
                 </div>
                 <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2, fontWeight: 500 }}>
-                  Watertight Solids
+                  Pilot Cities
                 </div>
               </div>
             </div>
