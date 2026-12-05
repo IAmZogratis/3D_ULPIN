@@ -12,7 +12,7 @@ from photogrammetry.api import jobs_routes
 from photogrammetry.jobs import JobManager
 from photogrammetry.overlays import build_overlays, orthophoto_overlay
 from photogrammetry.pipeline import process_products
-from photogrammetry.tests.test_jobs import FakeODM, _photos, _wait
+from photogrammetry.tests.test_jobs import OK_PREFLIGHT, FakeODM, _photos, _wait
 
 
 def test_orthophoto_is_warped_to_wgs84_png(survey, tmp_path):
@@ -38,7 +38,7 @@ def test_overlays_in_pipeline_result(survey, tmp_path):
 
 def test_tileset_overlay_and_route(survey, tmp_path, monkeypatch):
     fake = FakeODM(survey)
-    mgr = JobManager(tmp_path / "runs", client_factory=fake, poll_s=0.01)
+    mgr = JobManager(tmp_path / "runs", client_factory=fake, poll_s=0.01, preflight=OK_PREFLIGHT)
     job = mgr.create_from_uploads(_photos(), "s", "c")
     tiles = mgr.job_dir(job.id) / "odm" / "3d_tiles" / "model"
     tiles.mkdir(parents=True)
@@ -67,7 +67,7 @@ def test_tileset_overlay_and_route(survey, tmp_path, monkeypatch):
 
 def test_overlays_built_on_demand_for_old_jobs(survey, tmp_path):
     fake = FakeODM(survey)
-    mgr = JobManager(tmp_path / "runs", client_factory=fake, poll_s=0.01)
+    mgr = JobManager(tmp_path / "runs", client_factory=fake, poll_s=0.01, preflight=OK_PREFLIGHT)
     job = mgr.create_from_uploads(_photos(), "s", "c")
     mgr.start(job.id)
     _wait(mgr, job.id)

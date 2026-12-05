@@ -16,6 +16,10 @@ from photogrammetry.ingestion.odm_client import TaskInfo, TaskStatus
 from photogrammetry.jobs import JobError, JobManager
 
 
+def OK_PREFLIGHT(folder):
+    return {"ok": True, "errors": [], "warnings": [], "stats": {"photos": 6}}
+
+
 class FakeODM:
     """Completes a task after `steps` polls and serves the synthetic survey as products."""
 
@@ -88,7 +92,7 @@ def _wait(mgr, job_id, timeout=10):
 def make_manager(tmp_path, survey):
     def make(**kw):
         fake = FakeODM(survey, **kw)
-        return JobManager(tmp_path / "runs", client_factory=fake, poll_s=0.01), fake
+        return JobManager(tmp_path / "runs", client_factory=fake, poll_s=0.01, preflight=OK_PREFLIGHT), fake
     return make
 
 
@@ -163,7 +167,7 @@ def test_jobs_survive_restart_and_resume(make_manager, tmp_path, survey):
         time.sleep(0.01)
 
     fake2 = FakeODM(survey, steps=1)
-    mgr2 = JobManager(tmp_path / "runs", client_factory=fake2, poll_s=0.01)   # "restarted API"
+    mgr2 = JobManager(tmp_path / "runs", client_factory=fake2, poll_s=0.01, preflight=OK_PREFLIGHT)   # "restarted API"
     assert mgr2.get(job.id).odm_uuid == "odm-uuid-1"
     assert mgr2.resume_incomplete() == [job.id]
     assert fake2.uploaded == []                        # re-attached, did not re-upload
@@ -187,7 +191,8 @@ def test_sample_dataset_job(tmp_path, survey):
     for i in range(6):
         (samples / f"IMG_{i}.JPG").write_bytes(b"\xff\xd8x")
     fake = FakeODM(survey)
-    mgr = JobManager(tmp_path / "runs", client_factory=fake, samples_dir=tmp_path / "samples", poll_s=0.01)
+    mgr = JobManager(tmp_path / "runs", client_factory=fake, samples_dir=tmp_path / "samples", poll_s=0.01,
+                     preflight=OK_PREFLIGHT)
     assert mgr.list_samples() == [{"name": "demo", "image_count": 6, "size_mb": 0.0}]
     job = mgr.create_from_sample("demo", None, "toledo", "US", "standard")
     assert (mgr.job_dir(job.id) / "images" / "IMG_0.JPG").is_symlink()

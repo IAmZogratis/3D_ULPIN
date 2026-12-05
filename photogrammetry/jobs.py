@@ -34,11 +34,12 @@ from photogrammetry.geometry.building_extraction import ExtractionParams
 from photogrammetry.ingestion.odm_client import (IMAGE_EXTENSIONS, AUX_FILENAMES, ODMClient, ODMError,
                                                  TaskStatus, find_images)
 from photogrammetry.pipeline import process_products, products_from_dir, survey_fingerprint
+from photogrammetry.preflight import analyse as analyse_survey
 from photogrammetry.profiles import get_profile
 
 log = logging.getLogger("photogrammetry.jobs")
 
-ACTIVE = ("CREATED", "UPLOADING", "QUEUED", "PROCESSING", "DOWNLOADING", "EXTRACTING")
+ACTIVE = ("CREATED", "CHECKING", "UPLOADING", "QUEUED", "PROCESSING", "DOWNLOADING", "EXTRACTING")
 FINAL = ("COMPLETED", "FAILED", "CANCELED")
 
 MAX_FILE_BYTES = int(os.environ.get("ULPIN_MAX_PHOTO_MB", "80")) * 1024 * 1024
@@ -48,12 +49,16 @@ _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 _JOB_ID = re.compile(r"^[a-f0-9]{12}$")
 
 # Overall progress bands: ODM's 0-100 % maps into PROCESSING's band.
-_BANDS = {"UPLOADING": (0, 8), "QUEUED": (8, 9), "PROCESSING": (9, 90), "DOWNLOADING": (90, 95),
+_BANDS = {"CHECKING": (0, 1), "UPLOADING": (1, 8), "QUEUED": (8, 9), "PROCESSING": (9, 90), "DOWNLOADING": (90, 95),
           "EXTRACTING": (95, 99), "COMPLETED": (100, 100)}
 
 
 class JobError(ValueError):
     """Bad request against a job (unknown id, wrong state, invalid upload)."""
+
+
+class PreflightError(RuntimeError):
+    """The photos cannot produce a usable reconstruction."""
 
 
 @dataclass
@@ -79,6 +84,7 @@ class Job:
     building_count: Optional[int] = None
     error: Optional[str] = None
     log_tail: List[str] = field(default_factory=list)
+    preflight: Dict[str, Any] = field(default_factory=dict)
     published: bool = False
     started_at: Optional[float] = None
     finished_at: Optional[float] = None
@@ -100,12 +106,14 @@ def safe_filename(name: str) -> str:
 
 class JobManager:
     def __init__(self, root: str | Path, client_factory: Callable[[], ODMClient] = ODMClient,
-                 samples_dir: Optional[str | Path] = None, poll_s: float = 5.0):
+                 samples_dir: Optional[str | Path] = None, poll_s: float = 5.0,
+                 preflight: Callable[[Path], Dict[str, Any]] = analyse_survey):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.samples_dir = Path(samples_dir) if samples_dir else None
         self.client_factory = client_factory
         self.poll_s = poll_s
+        self.preflight = preflight
         self._jobs: Dict[str, Job] = {}
         self._lock = threading.RLock()
         self._threads: Dict[str, threading.Thread] = {}
@@ -181,6 +189,16 @@ class JobManager:
                 out.append({"name": d.name, "image_count": len(images),
                             "size_mb": round(sum(p.stat().st_size for p in images) / 1e6, 1)})
         return out
+
+    def sample_preflight(self, sample: str) -> Dict[str, Any]:
+        """Preflight report for a server-side sample dataset (cached per process)."""
+        if sample not in {s["name"] for s in self.list_samples()}:
+            raise JobError(f"Unknown sample dataset {sample!r}")
+        cache = self.__dict__.setdefault("_sample_reports", {})
+        if sample not in cache:
+            src = self.samples_dir / sample
+            cache[sample] = self.preflight(src / "images" if (src / "images").is_dir() else src)
+        return cache[sample]
 
     # ------------------------------------------------------------------ creation
     def _new_job(self, name: str, city: str, country_code: str, profile: str,
@@ -352,6 +370,14 @@ class JobManager:
         try:
             if job.started_at is None:
                 self._update(job, started_at=time.time())
+
+            # 0. preflight: stop bad surveys before they cost an hour of processing
+            if not job.odm_uuid and not job.preflight:
+                self._update(job, status="CHECKING", message="Checking photos (GPS, camera, overlap)")
+                report = self.preflight(jdir / "images")
+                self._update(job, preflight=report)
+                if not report["ok"]:
+                    raise PreflightError("Photos failed the preflight check: " + " ".join(report["errors"]))
 
             # 1. upload (skipped when resuming a job that already has an ODM task)
             if not job.odm_uuid:
