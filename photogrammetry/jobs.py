@@ -26,6 +26,8 @@ import shutil
 import threading
 import time
 import uuid as uuidlib
+
+import requests
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, BinaryIO, Callable, Dict, Iterable, List, Optional, Tuple
@@ -45,6 +47,8 @@ FINAL = ("COMPLETED", "FAILED", "CANCELED")
 MAX_FILE_BYTES = int(os.environ.get("ULPIN_MAX_PHOTO_MB", "80")) * 1024 * 1024
 MAX_FILES = int(os.environ.get("ULPIN_MAX_PHOTOS", "2000"))
 MIN_IMAGES = 5
+# Network errors that mean "try again", not "the reconstruction failed".
+TRANSIENT_ERRORS = (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 _JOB_ID = re.compile(r"^[a-f0-9]{12}$")
 
@@ -116,6 +120,7 @@ class JobManager:
         self.client_factory = client_factory
         self.poll_s = poll_s
         self.preflight = preflight
+        self.max_unreachable_s = float(os.environ.get("ULPIN_ODM_UNREACHABLE_S", "900"))
         self._jobs: Dict[str, Job] = {}
         self._lock = threading.RLock()
         self._threads: Dict[str, threading.Thread] = {}
@@ -442,7 +447,14 @@ class JobManager:
             # 3. download products
             if job.status == "DOWNLOADING" or not (jdir / "odm" / "odm_dem" / "dsm.tif").exists():
                 self._update(job, status="DOWNLOADING", message="Downloading orthophoto, DSM, DTM, mesh")
-                client.download_products(job.odm_uuid, jdir / "odm")
+                for attempt in range(3):
+                    try:
+                        client.download_products(job.odm_uuid, jdir / "odm")
+                        break
+                    except TRANSIENT_ERRORS:
+                        if attempt == 2:
+                            raise
+                        cancel.wait(self.poll_s * (attempt + 1))
 
             # 4. extract buildings
             self._update(job, status="EXTRACTING", message="Finding buildings")
@@ -464,16 +476,32 @@ class JobManager:
                              finished_at=time.time())
 
     def _wait_odm(self, job: Job, client: ODMClient, cancel: threading.Event) -> None:
+        """Poll the ODM task. A busy worker can drop a request; that is not a failure of an
+        hour-long reconstruction, so connection errors are retried with backoff until the
+        worker has been unreachable for `max_unreachable_s`."""
         log_line = 0
+        unreachable_since: Optional[float] = None
+        misses = 0
         while True:
             if cancel.is_set():
                 raise ODMError("canceled")
-            info = client.task_info(job.odm_uuid)
+            try:
+                info = client.task_info(job.odm_uuid)
+            except TRANSIENT_ERRORS as exc:
+                unreachable_since = unreachable_since or time.monotonic()
+                down = time.monotonic() - unreachable_since
+                if down > self.max_unreachable_s:
+                    raise ODMError(f"NodeODM worker not reachable for {down:.0f}s: {exc}") from exc
+                misses += 1
+                self._update(job, message=f"Worker not answering ({type(exc).__name__}); retrying")
+                cancel.wait(min(60.0, self.poll_s * 2 ** min(misses, 5)))
+                continue
+            unreachable_since, misses = None, 0
             try:
                 new_lines = client.task_output(job.odm_uuid, line=log_line)
                 log_line += len(new_lines)
                 tail = (job.log_tail + [ln[:300] for ln in new_lines])[-40:]
-            except ODMError:
+            except (ODMError, *TRANSIENT_ERRORS):
                 tail = job.log_tail
             if info.status_code == TaskStatus.COMPLETED:
                 self._update(job, status="DOWNLOADING", odm_progress=100.0, log_tail=tail,
