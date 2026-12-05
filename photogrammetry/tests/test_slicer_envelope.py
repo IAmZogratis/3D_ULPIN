@@ -54,3 +54,47 @@ def test_floor_above_roof_is_caught():
          "floors": floors}, None)
     assert report["overall_status"] == "INVALID"
     assert any("outside" in e for e in report["errors"])
+
+
+# ---------------------------------------------------------------- underground and missing footprints
+
+def _check(report, cid):
+    return next(c for c in report["checks"] if c["id"] == cid)
+
+
+def test_tunnel_without_above_ground_part_is_valid():
+    tunnel = {"building_id": "T", "footprint": FOOTPRINT, "ground_elevation": 2, "roof_elevation": 2,
+              "is_underground": True,
+              "floors": [{"floor_id": "U1", "level_index": -1, "z_min": -23, "z_max": -10}]}
+    r = TopologyValidationEngine().validate_building_volume(tunnel, None)
+    assert r["overall_status"] == "VALID", r["errors"]
+    assert "Subsurface extent 13.0m" in _check(r, "CHK_VERT_BOUNDS")["detail"]
+    assert _check(r, "CHK_3D_SOLID")["status"] == "PASS"
+
+
+def test_twin_bores_at_same_depth_need_review_not_fail():
+    twin = {"building_id": "T", "footprint": FOOTPRINT, "ground_elevation": 2, "roof_elevation": 2,
+            "is_underground": True,
+            "floors": [{"floor_id": "U1", "level_index": -1, "z_min": -23, "z_max": -10},
+                       {"floor_id": "U2", "level_index": -2, "z_min": -23, "z_max": -10}]}
+    r = TopologyValidationEngine().validate_building_volume(twin, None)
+    assert r["overall_status"] == "REVIEW" and "side by side" in r["warnings"][-1]
+
+
+def test_basement_without_flag_counts_as_underground():
+    b = {"building_id": "B", "footprint": FOOTPRINT, "ground_elevation": 900.0, "roof_elevation": 910.0,
+         "floors": [{"floor_id": "B1", "level_index": -1, "z_min": 896.5, "z_max": 900.0},
+                    {"floor_id": "F0", "level_index": 0, "z_min": 900.0, "z_max": 910.0}]}
+    assert TopologyValidationEngine().validate_building_volume(b, None)["overall_status"] == "VALID"
+    b["floors"][0].update(z_min=901.0, z_max=904.5)          # basement above ground
+    r = TopologyValidationEngine().validate_building_volume(b, None)
+    assert r["overall_status"] == "INVALID" and "rises above ground" in " ".join(r["errors"])
+
+
+def test_missing_footprint_is_skipped_not_invented():
+    b = {"building_id": "N", "lat": 12.97, "lon": 77.59, "ground_elevation": 0, "roof_elevation": 30,
+         "floors": [{"floor_id": f"F{i}", "level_index": i, "z_min": 3 * i, "z_max": 3 * i + 3} for i in range(10)]}
+    r = TopologyValidationEngine().validate_building_volume(b, None)
+    for cid in ("CHK_2D_RING", "CHK_2D_AREA", "CHK_3D_SOLID"):
+        assert _check(r, cid)["status"] == "SKIP"
+    assert r["overall_status"] == "VALID"     # nothing failed; the console shows T1 as UNVERIFIABLE
