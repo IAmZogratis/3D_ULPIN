@@ -229,6 +229,51 @@ def job_geojson(job_id: str):
     return FileResponse(path, media_type="application/geo+json", filename=f"{job_id}-buildings.geojson")
 
 
+@router.get("/jobs/{job_id}/overlays")
+def job_overlays(job_id: str) -> Dict[str, Any]:
+    """Orthophoto bounds, 3D Tiles path, survey centre and ground elevation."""
+    try:
+        return get_manager().overlays(job_id)
+    except JobError as exc:
+        raise _bad(exc)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, str(exc))
+
+
+@router.get("/jobs/{job_id}/overlays/orthophoto.png")
+def job_orthophoto(job_id: str):
+    try:
+        mgr = get_manager()
+        mgr.overlays(job_id)
+        path = mgr.job_dir(job_id) / "overlays" / "orthophoto.png"
+    except JobError as exc:
+        raise _bad(exc)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, str(exc))
+    if not path.exists():
+        raise HTTPException(404, "This survey has no orthophoto")
+    return FileResponse(path, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
+
+
+_TILE_TYPES = {".json": "application/json", ".b3dm": "application/octet-stream", ".pnts": "application/octet-stream",
+               ".glb": "model/gltf-binary", ".i3dm": "application/octet-stream", ".cmpt": "application/octet-stream",
+               ".subtree": "application/octet-stream"}
+
+
+@router.get("/jobs/{job_id}/tiles/{tile_path:path}")
+def job_tiles(job_id: str, tile_path: str):
+    """Serve the survey's OGC 3D Tiles (files under odm/3d_tiles only)."""
+    try:
+        root = (get_manager().job_dir(job_id) / "odm" / "3d_tiles").resolve()
+    except JobError as exc:
+        raise _bad(exc)
+    target = (root / tile_path).resolve()
+    if root not in target.parents or not target.is_file() or target.suffix.lower() not in _TILE_TYPES:
+        raise HTTPException(404, "No such tile")
+    return FileResponse(target, media_type=_TILE_TYPES[target.suffix.lower()],
+                        headers={"Cache-Control": "public, max-age=3600"})
+
+
 @router.post("/jobs/{job_id}/extract")
 def reextract(job_id: str, overrides: ExtractionOverrides) -> Dict[str, Any]:
     try:

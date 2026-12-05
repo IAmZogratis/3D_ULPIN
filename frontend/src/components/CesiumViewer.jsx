@@ -17,6 +17,7 @@ import {
   sampleTerrainMostDetailed, RequestScheduler,
   GoogleMaps,
   DistanceDisplayCondition,
+  SingleTileImageryProvider, Rectangle, Matrix4, Ellipsoid,
 } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
@@ -686,10 +687,66 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
   return ents;
 }
 
+// ── Drone surveys on the globe ───────────────────────────────────────────────
+// ODM heights follow the photos' GPS altitude (usually above mean sea level);
+// Cesium works in ellipsoid heights, so a mesh can sit tens of metres off.
+// Sample the terrain at the survey centre and lift the tileset so the survey's
+// ground lands on it. With no terrain (no ion token) the ground goes to the
+// ellipsoid, matching the flat globe.
+async function alignSurveyTileset(viewer, tileset, survey) {
+  const t = survey.tileset;
+  let [lon, lat] = t.center || [];
+  if (lon == null) {
+    const c = Cartographic.fromCartesian(tileset.boundingSphere.center);
+    lon = CesiumMath.toDegrees(c.longitude);
+    lat = CesiumMath.toDegrees(c.latitude);
+  }
+  let terrainHeight = 0;
+  try {
+    const [sample] = await sampleTerrainMostDetailed(viewer.terrainProvider, [Cartographic.fromDegrees(lon, lat)]);
+    if (Number.isFinite(sample?.height)) terrainHeight = sample.height;
+  } catch { /* ellipsoid terrain has nothing to sample */ }
+  if (t.groundElevation == null || viewer.isDestroyed() || tileset.isDestroyed()) return;
+  const offset = terrainHeight - t.groundElevation;
+  const up = Ellipsoid.WGS84.geodeticSurfaceNormal(Cartesian3.fromDegrees(lon, lat, 0), new Cartesian3());
+  tileset.modelMatrix = Matrix4.fromTranslation(Cartesian3.multiplyByScalar(up, offset, new Cartesian3()));
+  viewer.scene.requestRender();
+}
+
+function addSurveyToViewer(viewer, survey, visible) {
+  const entry = { imagery: null, tileset: null, removed: false, visible };
+  if (survey.orthophoto) {
+    const [w, s, e, n] = survey.orthophoto.bounds;
+    entry.imagery = ImageryLayer.fromProviderAsync(
+      SingleTileImageryProvider.fromUrl(survey.orthophoto.url, { rectangle: Rectangle.fromDegrees(w, s, e, n) }));
+    entry.imagery.show = visible;
+    viewer.imageryLayers.add(entry.imagery);
+  }
+  if (survey.tileset) {
+    Cesium3DTileset.fromUrl(survey.tileset.url, { maximumScreenSpaceError: Q.googleSse })
+      .then(async (ts) => {
+        if (entry.removed || viewer.isDestroyed()) { ts.destroy(); return; }
+        ts.show = entry.visible;          // the layer may have been toggled while loading
+        viewer.scene.primitives.add(ts);
+        entry.tileset = ts;
+        await alignSurveyTileset(viewer, ts, survey);
+      })
+      .catch(err => console.warn(`Survey ${survey.jobId} 3D Tiles:`, err?.message || err));
+  }
+  return entry;
+}
+
+function removeSurveyFromViewer(viewer, entry) {
+  entry.removed = true;
+  if (viewer.isDestroyed()) return;
+  if (entry.imagery) viewer.imageryLayers.remove(entry.imagery, true);
+  if (entry.tileset) viewer.scene.primitives.remove(entry.tileset);
+}
+
 export default function CesiumViewer({
   city, flyTimestamp, buildings, parcels = [], allBuildings, allParcels = [], layers, selectedBuilding, onBuildingClick, onCitySelect, _explodedFloor,
   onFlyToFloorReady, interiorMode, currentFloorIdx = 0, onCameraControlsReady,
-  quality, paused = false,
+  quality, paused = false, surveys = [],
 }) {
   const containerRef         = useRef(null);
   const viewerRef            = useRef(null);
@@ -1575,6 +1632,30 @@ export default function CesiumViewer({
     applyQualityToViewer(viewerRef.current, Q, { googleTileset: googleTilesetRef.current, city });
     if (tilesetRef.current && layers.tileset3d === undefined) tilesetRef.current.show = Q.osmDefault;
   }, [quality]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── Drone surveys: add new ones, drop removed ones, follow the layer toggle ──
+  const surveyEntriesRef = useRef(new Map());
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    const visible = layers?.surveys !== false;
+    const wanted = new Map((surveys || []).map(sv => [sv.jobId, sv]));
+    for (const [id, entry] of surveyEntriesRef.current) {
+      if (!wanted.has(id)) {
+        removeSurveyFromViewer(viewer, entry);
+        surveyEntriesRef.current.delete(id);
+      }
+    }
+    for (const [id, sv] of wanted) {
+      if (!surveyEntriesRef.current.has(id)) surveyEntriesRef.current.set(id, addSurveyToViewer(viewer, sv, visible));
+    }
+    for (const entry of surveyEntriesRef.current.values()) {
+      entry.visible = visible;
+      if (entry.imagery) entry.imagery.show = visible;
+      if (entry.tileset) entry.tileset.show = visible;
+    }
+    viewer.scene.requestRender();
+  }, [surveys, layers?.surveys]);
 
   // ── Pause rendering while a full-screen page covers the globe ──────────────
   useEffect(() => {

@@ -66,11 +66,13 @@ PROFILES: Dict[str, ProcessingProfile] = {p.id: p for p in (
     ProcessingProfile(
         id="standard",
         label="Standard",
-        summary="Most desktops (16 GB). Sharp orthophoto and elevation models, textured mesh.",
+        summary="Most desktops (16 GB). Sharp orthophoto and elevation models, textured mesh and "
+                "3D Tiles for the globe.",
         odm_options={**_COMMON, "feature-quality": "medium", "pc-quality": "medium",
-                     "dem-resolution": 10, "orthophoto-resolution": 5, "skip-report": True},
+                     "dem-resolution": 10, "orthophoto-resolution": 5, "3d-tiles": True,
+                     "skip-report": True},
         base_gb=2.0, per_image_gb=0.05, min_cores=4,
-        produces_mesh=True, produces_3d_tiles=False,
+        produces_mesh=True, produces_3d_tiles=True,
     ),
     ProcessingProfile(
         id="high",
