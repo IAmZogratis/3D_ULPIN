@@ -5,15 +5,15 @@ import LayerPanel          from './components/LayerPanel.jsx';
 // Cuts initial page load time by 70-80% — Landing Page appears instantly.
 const CesiumViewer = lazy(() => import('./components/CesiumViewer.jsx'));
 import DetailPanel         from './components/DetailPanel.jsx';
-import InteriorWalkthrough from './components/InteriorWalkthrough.jsx';
+const InteriorWalkthrough = lazy(() => import('./components/InteriorWalkthrough.jsx'));
 import { buildFullFloorList } from './utils/floorLayouts.js';
 import LandingPage         from './components/LandingPage.jsx';
-import ValidationConsole   from './components/ValidationConsole.jsx';
-import ConflictWorkflowModal from './components/ConflictWorkflowModal.jsx';
-import VerticalStrataExplorer from './components/VerticalStrataExplorer.jsx';
-import OpenAPISandboxModal from './components/OpenAPISandboxModal.jsx';
-import CadastreExportModal from './components/CadastreExportModal.jsx';
-import PhotogrammetryPage  from './components/PhotogrammetryPage.jsx';
+const ValidationConsole = lazy(() => import('./components/ValidationConsole.jsx'));
+const ConflictWorkflowModal = lazy(() => import('./components/ConflictWorkflowModal.jsx'));
+const VerticalStrataExplorer = lazy(() => import('./components/VerticalStrataExplorer.jsx'));
+const OpenAPISandboxModal = lazy(() => import('./components/OpenAPISandboxModal.jsx'));
+const CadastreExportModal = lazy(() => import('./components/CadastreExportModal.jsx'));
+const PhotogrammetryPage = lazy(() => import('./components/PhotogrammetryPage.jsx'));
 import { QUALITY_PRESETS, detectQuality, resolveQuality, saveQualityChoice } from './utils/graphicsQuality.js';
 import { getJobOverlays, listJobs, surveyLayerFor } from './photogrammetry/api.js';
 import { getBuildings, getParcels, getAllPilotDataAsync, ALL_FALLBACK_PARCELS } from './mock/api.js';
@@ -451,6 +451,8 @@ export default function App() {
       )}
 
       {/* 5. 3D ULPIN Registry & Dispute Workflows Modals */}
+      {/* On-demand panels load their code when first opened */}
+      <Suspense fallback={null}>
       {showValidation && (selectedBuilding || (buildings && buildings[0]) || (allBuildings && allBuildings[0])) && (
         <ValidationConsole
           building={selectedBuilding || buildings[0] || allBuildings[0]}
@@ -498,6 +500,8 @@ export default function App() {
       )}
 
       {/* Loading overlay */}
+      </Suspense>
+
       {loading && (
         <div className="city-loading">
           <div className="city-loading-spinner" />
@@ -517,12 +521,14 @@ export default function App() {
 
       {!showLanding && <IonNotice />}
 
+      <Suspense fallback={null}>
       {showPhotogrammetryPage && (
         <PhotogrammetryPage
           onBack={() => setShowPhotogrammetryPage(false)}
           onFlyToBuilding={handleFlyToBuilding}
         />
       )}
+      </Suspense>
 
       <style>{`
         .photogrammetry-fab {

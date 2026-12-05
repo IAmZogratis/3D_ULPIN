@@ -1,4 +1,5 @@
-import ModelEarth from './ModelEarth.jsx';
+import { lazy, Suspense } from 'react';
+const ModelEarth = lazy(() => import('./ModelEarth.jsx'));
 
 export default function LandingPage({ onEnter, isExiting = false }) {
   return (
@@ -193,7 +194,9 @@ export default function LandingPage({ onEnter, isExiting = false }) {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-            <ModelEarth />
+            <Suspense fallback={<div style={{ width: '100%', height: '100%' }} />}>
+              <ModelEarth />
+            </Suspense>
           </div>
         </div>
       </div>

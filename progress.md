@@ -3449,3 +3449,23 @@ kept as designs.
 
 ### Status
 Complete.
+
+---
+
+## Entry 0099 — 2026-12-06 00:10 IST
+
+### Type
+PERFORMANCE — LOAD HEAVY UI ON DEMAND
+
+### Change
+The main bundle was 1 066 kB (280 kB gzip): three.js (landing Earth, interior view) and seven
+on-demand panels were imported up front. Now lazy: InteriorWalkthrough, ValidationConsole,
+ConflictWorkflowModal, VerticalStrataExplorer, OpenAPISandboxModal, CadastreExportModal,
+PhotogrammetryPage, and the landing ModelEarth (with an empty placeholder while it loads).
+Main bundle 356 kB (105 kB gzip); three.js is its own chunk.
+
+### Verification
+Build; Playwright: landing renders the Earth, the app launches, the studio opens; no page errors.
+
+### Status
+Complete.
