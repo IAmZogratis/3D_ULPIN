@@ -92,42 +92,42 @@
   {
     "file_path": "data/real/mz1_overture_footprints.geojson",
     "source_id": "mz1_overture_footprints",
-    "data_provenance": "REAL",
+    "data_provenance": "SYNTHETIC",
     "crs": "EPSG:4326",
     "datum": "WGS84",
-    "license": "ODbL-1.0",
-    "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-    "notes": "Real footprints in MZ-1"
+    "license": "n/a (generated)",
+    "url_or_ref": "backend/ingestion/seed_phase0.py",
+    "notes": "Synthetic placeholder rectangles in MZ-1"
   },
   {
     "file_path": "data/real/mz2_overture_footprints.geojson",
     "source_id": "mz2_overture_footprints",
-    "data_provenance": "REAL",
+    "data_provenance": "SYNTHETIC",
     "crs": "EPSG:4326",
     "datum": "WGS84",
-    "license": "ODbL-1.0",
-    "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-    "notes": "Real footprints in MZ-2"
+    "license": "n/a (generated)",
+    "url_or_ref": "backend/ingestion/seed_phase0.py",
+    "notes": "Synthetic placeholder rectangles in MZ-2"
   },
   {
     "file_path": "data/real/bz1_overture_footprints.geojson",
     "source_id": "bz1_overture_footprints",
-    "data_provenance": "REAL",
+    "data_provenance": "SYNTHETIC",
     "crs": "EPSG:4326",
     "datum": "WGS84",
-    "license": "ODbL-1.0",
-    "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-    "notes": "Real footprints in BZ-1"
+    "license": "n/a (generated)",
+    "url_or_ref": "backend/ingestion/seed_phase0.py",
+    "notes": "Synthetic placeholder rectangles in BZ-1"
   },
   {
     "file_path": "data/real/bz2_overture_footprints.geojson",
     "source_id": "bz2_overture_footprints",
-    "data_provenance": "REAL",
+    "data_provenance": "SYNTHETIC",
     "crs": "EPSG:4326",
     "datum": "WGS84",
-    "license": "ODbL-1.0",
-    "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-    "notes": "Real footprints in BZ-2"
+    "license": "n/a (generated)",
+    "url_or_ref": "backend/ingestion/seed_phase0.py",
+    "notes": "Synthetic placeholder rectangles in BZ-2"
   },
   {
     "file_path": "data/real/mmrc_alignment.geojson",
@@ -168,5 +168,15 @@
     "license": "Singapore Open Data License v1.0",
     "url_or_ref": "https://www.sla.gov.sg/3d-cadastre",
     "notes": "Singapore SLA 3D strata parcel benchmark"
+  },
+  {
+    "file_path": "data/real/pilot_footprints_overture.geojson",
+    "source_id": "pilot_footprints_overture",
+    "data_provenance": "REAL",
+    "crs": "EPSG:4326",
+    "datum": "WGS84",
+    "license": "ODbL-1.0 (OSM-derived) / CDLA-Permissive-2.0 / per-feature sources",
+    "url_or_ref": "Overture Maps Foundation, buildings theme (scripts/fetch_pilot_footprints.py)",
+    "notes": "Real outlines matched to pilot buildings (point inside or within 15 m)"
   }
 ]

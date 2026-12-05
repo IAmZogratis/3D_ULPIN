@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "name": "Overture_bz1_Footprints",
+  "name": "Synthetic_bz1_Footprints",
   "features": [
     {
       "type": "Feature",
@@ -9,12 +9,12 @@
         "height_m": 38.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -51,12 +51,12 @@
         "height_m": 16.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -93,12 +93,12 @@
         "height_m": 63.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -135,12 +135,12 @@
         "height_m": 29.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -177,12 +177,12 @@
         "height_m": 78.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -219,12 +219,12 @@
         "height_m": 32.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -261,12 +261,12 @@
         "height_m": 67.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -303,12 +303,12 @@
         "height_m": 22.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -345,12 +345,12 @@
         "height_m": 16.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -387,12 +387,12 @@
         "height_m": 32.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -429,12 +429,12 @@
         "height_m": 62.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -471,12 +471,12 @@
         "height_m": 67.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -513,12 +513,12 @@
         "height_m": 43.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -555,12 +555,12 @@
         "height_m": 22.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -597,12 +597,12 @@
         "height_m": 47.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -639,12 +639,12 @@
         "height_m": 26.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -681,12 +681,12 @@
         "height_m": 58.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -723,12 +723,12 @@
         "height_m": 17.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -765,12 +765,12 @@
         "height_m": 23.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -807,12 +807,12 @@
         "height_m": 66.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -849,12 +849,12 @@
         "height_m": 29.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -891,12 +891,12 @@
         "height_m": 42.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -933,12 +933,12 @@
         "height_m": 42.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -975,12 +975,12 @@
         "height_m": 76.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -1017,12 +1017,12 @@
         "height_m": 17.0,
         "sources": [
           {
-            "dataset": "OpenStreetMap",
-            "property": "height"
+            "dataset": "seed_phase0.py random placeholder",
+            "property": "geometry,height"
           }
         ],
-        "data_provenance": "REAL",
-        "license": "ODbL-1.0"
+        "data_provenance": "SYNTHETIC",
+        "license": "n/a (generated)"
       },
       "geometry": {
         "type": "Polygon",
@@ -1052,5 +1052,6 @@
         ]
       }
     }
-  ]
+  ],
+  "note": "Random axis-aligned placeholder rectangles generated by backend/ingestion/seed_phase0.py; NOT Overture/OSM data. Real outlines for pilot buildings: data/real/pilot_footprints_overture.geojson"
 }

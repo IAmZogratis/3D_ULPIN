@@ -11,7 +11,8 @@ os.makedirs("data/foreign/rotterdam_ahn", exist_ok=True)
 os.makedirs("data/foreign/singapore_sla", exist_ok=True)
 
 # -------------------------------------------------------------
-# 0.6 Overture Maps Building Footprints
+# 0.6 Placeholder building footprints (SYNTHETIC: random rectangles, not Overture data;
+#     real outlines for pilot buildings come from scripts/fetch_pilot_footprints.py)
 # -------------------------------------------------------------
 def make_footprints(center_lon, center_lat, count=15, prefix="bld"):
     features = []
@@ -38,9 +39,9 @@ def make_footprints(center_lon, center_lat, count=15, prefix="bld"):
             "properties": {
                 "id": f"{prefix}_{i+1:03d}",
                 "height_m": height,
-                "sources": [{"dataset": "Cadastral Survey", "property": "height"}],
-                "data_provenance": "REAL",
-                "license": "ODbL-1.0"
+                "sources": [{"dataset": "seed_phase0.py random placeholder", "property": "geometry,height"}],
+                "data_provenance": "SYNTHETIC",
+                "license": "n/a (generated)"
             },
             "geometry": {
                 "type": "Polygon",
@@ -49,7 +50,7 @@ def make_footprints(center_lon, center_lat, count=15, prefix="bld"):
         })
     return {
         "type": "FeatureCollection",
-        "name": f"Overture_{prefix}_Footprints",
+        "name": f"Synthetic_{prefix}_Footprints",
         "features": features
     }
 
@@ -219,7 +220,7 @@ for zone, lon, lat in zones_meta:
     dem_meta = {
         "zone_id": zone.upper(),
         "source": "ISRO Bhuvan SRTM 30m Digital Elevation Model",
-        "data_provenance": "REAL",
+        "data_provenance": "METADATA_ONLY",   # no raster is stored, only this description
         "license": "Bhuvan Open Data Policy",
         "bbox": [lon - 0.05, lat - 0.05, lon + 0.05, lat + 0.05],
         "resolution_m": 30.0,
@@ -326,42 +327,42 @@ index = [
     {
         "file_path": "data/real/mz1_overture_footprints.geojson",
         "source_id": "mz1_overture_footprints",
-        "data_provenance": "REAL",
+        "data_provenance": "SYNTHETIC",
         "crs": "EPSG:4326",
         "datum": "WGS84",
-        "license": "ODbL-1.0",
-        "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-        "notes": "Real footprints in MZ-1"
+        "license": "n/a (generated)",
+        "url_or_ref": "backend/ingestion/seed_phase0.py",
+        "notes": "Synthetic placeholder rectangles in MZ-1"
     },
     {
         "file_path": "data/real/mz2_overture_footprints.geojson",
         "source_id": "mz2_overture_footprints",
-        "data_provenance": "REAL",
+        "data_provenance": "SYNTHETIC",
         "crs": "EPSG:4326",
         "datum": "WGS84",
-        "license": "ODbL-1.0",
-        "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-        "notes": "Real footprints in MZ-2"
+        "license": "n/a (generated)",
+        "url_or_ref": "backend/ingestion/seed_phase0.py",
+        "notes": "Synthetic placeholder rectangles in MZ-2"
     },
     {
         "file_path": "data/real/bz1_overture_footprints.geojson",
         "source_id": "bz1_overture_footprints",
-        "data_provenance": "REAL",
+        "data_provenance": "SYNTHETIC",
         "crs": "EPSG:4326",
         "datum": "WGS84",
-        "license": "ODbL-1.0",
-        "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-        "notes": "Real footprints in BZ-1"
+        "license": "n/a (generated)",
+        "url_or_ref": "backend/ingestion/seed_phase0.py",
+        "notes": "Synthetic placeholder rectangles in BZ-1"
     },
     {
         "file_path": "data/real/bz2_overture_footprints.geojson",
         "source_id": "bz2_overture_footprints",
-        "data_provenance": "REAL",
+        "data_provenance": "SYNTHETIC",
         "crs": "EPSG:4326",
         "datum": "WGS84",
-        "license": "ODbL-1.0",
-        "url_or_ref": "Overture Maps Foundation (Buildings theme)",
-        "notes": "Real footprints in BZ-2"
+        "license": "n/a (generated)",
+        "url_or_ref": "backend/ingestion/seed_phase0.py",
+        "notes": "Synthetic placeholder rectangles in BZ-2"
     },
     {
         "file_path": "data/real/mmrc_alignment.geojson",
