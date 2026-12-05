@@ -1,7 +1,12 @@
 """
-Photogrammetry Engine for Drone Imagery
-Executes Structure-from-Motion (SfM) geometry extraction, elevation profiling,
-and building envelope derivation for Indian drone surveys.
+Telemetry-only survey estimator (demo mode).
+
+This does NOT process imagery. It derives a survey envelope from camera
+positions and places a placeholder structure in it, so the UI can be exercised
+without a NodeODM worker. Real reconstruction lives in
+photogrammetry.ingestion.odm_client + photogrammetry.geometry.building_extraction
+(see photogrammetry/run_survey.py). Everything produced here is labelled
+SYNTHETIC.
 """
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Tuple
@@ -28,8 +33,8 @@ class PhotogrammetrySurveyResult:
 
 class PhotogrammetryEngine:
     """
-    Processes drone image telemetry and generates georeferenced 3D spatial models.
-    Supports live NodeODM dispatch or internal calibrated reconstruction.
+    Demo estimator: turns camera telemetry into a placeholder survey result.
+    Use run_survey / the jobs API for real reconstruction.
     """
 
     def process_telemetry_survey(
@@ -69,7 +74,7 @@ class PhotogrammetryEngine:
         center_lat = (min_lat + max_lat) / 2.0
         center_lon = (min_lon + max_lon) / 2.0
 
-        # Construct detected building structure derived from dense cloud
+        # Placeholder structure in the middle of the survey envelope
         d_lat = (max_lat - min_lat) * 0.35
         d_lon = (max_lon - min_lon) * 0.35
 
@@ -77,11 +82,10 @@ class PhotogrammetryEngine:
             [round(center_lon - d_lon, 6), round(center_lat - d_lat, 6)],
             [round(center_lon + d_lon, 6), round(center_lat - d_lat, 6)],
             [round(center_lon + d_lon, 6), round(center_lat + d_lat, 6)],
-            [round(center_lon - d_lon, 6), round(center_lat - d_lat, 6)],
+            [round(center_lon - d_lon, 6), round(center_lat + d_lat, 6)],
         ]
 
-        # Estimated building height based on SfM disparity / photogrammetric elevation
-        # Example height between 24m and 72m depending on urban context
+        # Placeholder height: telemetry alone cannot measure a building.
         roof_height_m = 48.0 if city.lower() == "mumbai" else 36.0
         roof_z = ground_z + roof_height_m
 
@@ -93,7 +97,7 @@ class PhotogrammetryEngine:
             "roof_elevation": round(roof_z, 2),
             "height": round(roof_height_m, 2),
             "estimated_floors": max(1, int(round(roof_height_m / 3.0))),
-            "reconstruction_quality": "HIGH_CONFIDENCE_RTK",
+            "reconstruction_quality": "SYNTHETIC",
             "point_cloud_density_pts_m2": round(250.0 / (mean_gsd * 0.1), 1)
         }]
 
@@ -104,11 +108,11 @@ class PhotogrammetryEngine:
             "focal_length_mm": image_records[0].focal_length_mm,
             "mean_gsd_cm": round(mean_gsd, 2),
             "total_images": len(image_records),
-            "rtk_gnss_status": "FIXED (Survey of India CORS Network)",
+            "rtk_gnss_status": "UNKNOWN (simulated telemetry)",
             "crs": target_crs,
-            "processed_at": time.strftime("%Y-%m-%d %H:%M:%S IST"),
-            "processing_engine": "OpenDroneMap SfM / 3D-ULPIN Photogrammetry Engine v1.0",
-            "confidence": "AUTHORITATIVE_SURVEY"
+            "processed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "processing_engine": "3D-ULPIN demo estimator (no imagery processed)",
+            "confidence": "SYNTHETIC"
         }
 
         return PhotogrammetrySurveyResult(

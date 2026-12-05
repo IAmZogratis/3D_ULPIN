@@ -113,50 +113,53 @@ The **SVAMITVA Scheme** (Survey of Villages and Mapping with Improvised Technolo
 
 ---
 
-## 5. Quick-Start Deployment Guide
+## 5. Quick-Start: Real Reconstruction from Drone Photos
 
-### A. Run OpenDroneMap (NodeODM) via Docker
+### What is real and what is demo
+
+| Path | Input | Output | Label |
+|---|---|---|---|
+| `python -m photogrammetry.run_survey` | A folder of geotagged drone photos | Orthophoto, DSM, DTM, point cloud from OpenDroneMap; building footprints, heights, floors | `DERIVED` (footprint, height), `INFERRED` (floors) |
+| `POST /api/drone/process` | Nothing but a survey id | A placeholder building pushed through the slicer and validator | `SYNTHETIC` |
+
+### A. Start a NodeODM worker
+
 ```bash
-# Pull and start NodeODM worker
 docker run -d --name nodeodm -p 3000:3000 opendronemap/nodeodm
 ```
 
-### B. Ingest Drone Survey via Python Client (`pyodm`)
-```python
-from pyodm import Node
+### B. Run a survey end to end
 
-node = Node("localhost", 3000)
-
-task = node.create_task(
-    files=["flight_01.jpg", "flight_02.jpg", "flight_03.jpg"],
-    options={
-        "orthophoto-resolution": 2.5,
-        "dsm": True,
-        "dtm": True,
-        "3d-tiles": True,
-        "pc-las": True,
-        "feature-quality": "high"
-    }
-)
-print(f"Task created: {task.uuid}. Processing photogrammetry...")
-task.wait_for_completion()
-task.download_assets("./output_odm")
-```
-
-### C. Trigger 3D ULPIN Ingestion via Backend API
 ```bash
-curl -X POST http://localhost:8000/api/drone/process \
-  -H "Content-Type: application/json" \
-  -d '{
-    "survey_id": "SURV-IN-BLR-UAV-01",
-    "city": "bengaluru",
-    "survey_name": "Bengaluru Electronic City Tech Corridor UAV Photogrammetry",
-    "flight_altitude_m": 120.0,
-    "gsd_cm": 2.4,
-    "has_underground": true,
-    "units_per_floor": 2
-  }'
+pip install -r requirements.txt
+python -m photogrammetry.run_survey \
+    --images /path/to/drone/photos \
+    --out runs/my-survey \
+    --city bengaluru
 ```
+
+Steps: photos are uploaded to NodeODM in batches; Structure-from-Motion and
+Multi-View Stereo build the orthophoto, DSM and DTM; the building extractor
+finds roofs in `nDSM = DSM - DTM` (vegetation and rough tree crowns removed);
+each building is sliced into floors and validated. Results:
+
+- `runs/my-survey/buildings.json` - every building with footprint, ground and roof elevation, floors, validation report and provenance
+- `runs/my-survey/buildings.geojson` - footprints for QGIS / Cesium
+- `runs/my-survey/odm/` - all OpenDroneMap products
+
+Useful flags: `--odm-dir` re-runs extraction on an existing ODM output without
+reprocessing, `--min-height` / `--min-area` tune the extractor, `--debug` writes
+the intermediate masks as GeoTIFFs.
+
+A public test set: `https://github.com/OpenDroneMap/odm_data_toledo` (87 DJI
+photos of a church and houses).
+
+### C. Limits to state honestly
+
+- Footprints are roof outlines seen from above; eaves overhang the walls.
+- Floor counts are inferred from height (4 m ground floor, 3 m above) unless a plan supplies them.
+- Basements are never observed by aerial sensors; the pipeline does not create them from drone data.
+- Nothing here is a legal boundary. Every record carries `legal_status: NOT A LEGAL BOUNDARY`.
 
 ---
 
@@ -165,7 +168,7 @@ curl -X POST http://localhost:8000/api/drone/process \
 When presenting to SIH judges, emphasize the following key technical points:
 1. **Separation of Inferred vs. Authoritative Geometry**:
    - Drone photogrammetry infers external building envelopes. It does not replace registered legal deeds.
-   - We clearly label all derived spatial objects with their exact confidence class (`AUTHORITATIVE_SURVEY`, `DERIVED_HIGH`, or `INFERRED`).
+   - We clearly label all derived spatial objects with their exact confidence class (`DERIVED` for measured envelopes, `INFERRED` for floors from height, `ASSUMED` for anything no sensor saw, `SYNTHETIC` for demo data).
 2. **Determinism in 3D ULPINs**:
    - Our 3D ULPIN generator produces deterministic spatial hashes based on physical location, vertical level, and height bounds. If the geometry is unchanged, the identifier is mathematically identical.
 3. **Rigorous 3D Topology Validation**:

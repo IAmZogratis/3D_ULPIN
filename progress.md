@@ -3052,3 +3052,42 @@ We will authenticate the push non-interactively without persisting, logging, or 
 
 ### Status
 In progress.
+
+---
+
+## Entry 0086 — 2026-12-05 18:30 IST
+
+### Type
+CHANGE — REAL PHOTOGRAMMETRY PIPELINE (OpenDroneMap) REPLACES SIMULATED RECONSTRUCTION
+
+### Context & Goal
+Audit finding: no branch processed imagery. `PhotogrammetryEngine` invented 16 camera positions, a
+box footprint and a fixed 36 m / 48 m roof; `ODMClient` never sent a request. Outputs were labelled
+`AUTHORITATIVE_SURVEY` / "FIXED (Survey of India CORS)", contradicting AGENT_CONTRACT rules 6-8.
+
+### Changes
+1. `photogrammetry/ingestion/odm_client.py`: real NodeODM REST client (init -> batched upload -> commit ->
+   poll -> download all.zip -> safe unzip). Verified against NodeODM 3.6.2 (`/options`, download route).
+2. `photogrammetry/geometry/building_extraction.py`: buildings from nDSM = DSM - DTM; excess-green
+   vegetation mask; smooth roof cores grown over elevated area (roughness alone shrank footprints by
+   the filter window); polygonise, simplify, ground from DTM ring, height from nDSM p90, floors inferred.
+3. `photogrammetry/pipeline.py` + `photogrammetry/run_survey.py`: photos -> ODM -> buildings -> floors ->
+   validation -> `buildings.json` / `buildings.geojson`; building-level prototype 3D ID; `--country`.
+4. Vertical slicer: floors now exactly fill ground..roof (they overshot: 4 m ground floor + round(h/3)
+   floors); optional `floor_count`; `confidence` recorded; basements labelled `ASSUMED`.
+5. Validator: floors outside the envelope are errors; missing parent parcel is `SKIP`, not `PASS`;
+   ISO timestamps instead of a hard-coded "IST" suffix.
+6. Demo path (`/api/drone/process`) kept but labelled `SYNTHETIC`; fixed its footprint (4th vertex
+   repeated the 1st, producing a triangle).
+7. Stale test fixed: BLR-BLD-00001 was renamed to "Vishweshwariah Towers" in the data.
+8. `requirements.txt`: `rasterio`.
+
+### Errors & Fixes
+- First extractor version lost ~1.5 m on every wall (roughness fires on roof edges) -> two-pass
+  seed-and-grow. Caught by the synthetic-house test (205 m2 vs 300 m2).
+
+### Tests
+`pytest photogrammetry/tests tests`: all pass (new: ODM client, extraction, pipeline, slicer envelope).
+
+### Status
+Complete.

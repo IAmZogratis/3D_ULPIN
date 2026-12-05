@@ -35,14 +35,32 @@ class VerticalPropertySlicer:
         roof_elevation: float,
         parent_parcel_id: str,
         has_underground: bool = True,
-        units_per_floor: int = 2
+        units_per_floor: int = 2,
+        floor_count: Optional[int] = None,
+        confidence: str = "INFERRED",
     ) -> Dict[str, Any]:
         """
         Produce structured floors and 3D volumetric units for a building solid.
+
+        The above-ground floors exactly fill [ground_elevation, roof_elevation]:
+        the ground floor is taller (4 m nominal vs 3 m), and all heights are
+        scaled so the top slab meets the roof. Pass `floor_count` when it is
+        known (building plan, RERA record); otherwise it is inferred from the
+        height. `confidence` is recorded on every volume. A basement, when
+        requested, is always ASSUMED: no aerial sensor observes it.
         """
         height = max(3.0, roof_elevation - ground_elevation)
         typical_floor_height = 3.0
-        floor_count = max(1, int(round(height / typical_floor_height)))
+        ground_floor_height = 4.0
+        if floor_count is None:
+            if height <= ground_floor_height:
+                floor_count = 1
+            else:
+                floor_count = 1 + int(round((height - ground_floor_height) / typical_floor_height))
+        floor_count = max(1, int(floor_count))
+        nominal = [ground_floor_height] + [typical_floor_height] * (floor_count - 1)
+        scale = height / sum(nominal)
+        floor_heights = [h * scale for h in nominal]
 
         floors: List[Dict[str, Any]] = []
         property_volumes: List[Dict[str, Any]] = []
@@ -85,17 +103,19 @@ class VerticalPropertySlicer:
                 "volume_m3": calculate_3d_volume_m3(footprint, b_zmin, b_zmax),
                 "is_underground": True,
                 "prototype_3d_id": b_ulpin,
-                "confidence": "AUTHORITATIVE_SURVEY",
+                "confidence": "ASSUMED",
                 "status": "VALID"
             })
 
         # 2. Above-Ground Floors
         current_z = ground_elevation
         for floor_idx in range(floor_count):
-            f_height = 4.0 if floor_idx == 0 else typical_floor_height
+            f_height = floor_heights[floor_idx]
             f_zmin = round(current_z, 2)
-            f_zmax = round(current_z + f_height, 2)
             current_z += f_height
+            if floor_idx == floor_count - 1:
+                current_z = ground_elevation + height
+            f_zmax = round(current_z, 2)
 
             floor_label = "Ground Level" if floor_idx == 0 else f"Level {floor_idx}"
             floor_id = f"{building_id}-FL-{floor_idx:02d}"
@@ -136,7 +156,7 @@ class VerticalPropertySlicer:
                     "volume_m3": round(calculate_3d_volume_m3(footprint, f_zmin, f_zmax) / units_per_floor, 2),
                     "is_underground": False,
                     "prototype_3d_id": unit_ulpin,
-                    "confidence": "DERIVED_HIGH",
+                    "confidence": confidence,
                     "status": "VALID"
                 })
 
