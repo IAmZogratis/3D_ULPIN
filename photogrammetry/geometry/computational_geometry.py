@@ -3,7 +3,7 @@
 Pure-Python / NumPy implementations for 2D polygon topology,
 Shoelace area calculation, ray-casting containment, and 3D prism volumetric analysis.
 """
-from typing import List, Tuple, Dict, Any, Optional
+from typing import List, Tuple, Dict, Any
 import math
 from photogrammetry.adapters.india.crs_transformer import wgs84_to_utm
 

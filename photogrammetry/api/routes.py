@@ -2,9 +2,9 @@
 FastAPI Router for Photogrammetry & Drone Ingestion Pipeline
 Completely isolated from the core 3D ULPIN registry/allocation endpoints.
 """
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 import time
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 
 from photogrammetry.api.models import (
     DroneSurveyRequest,

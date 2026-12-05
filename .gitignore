@@ -28,9 +28,11 @@ scratch/
 *.sqlite
 *.sqlite3
 
-# Environment files (strict: exclude any env file, normal or example)
+# Environment files: never commit real ones; the documented examples are allowed
 .env*
 *.env*
+!.env.example
+!frontend/.env.example
 
 # IDE
 .vscode/

@@ -3,7 +3,7 @@ import { useEffect, useRef, useCallback, useMemo } from 'react';
 import { buildFullFloorList } from '../utils/floorLayouts.js';
 import { ensureBuildingULPIN, getFloorULPIN } from '../utils/ulpinGenerator.js';
 import {
-  Viewer, Ion, Cartesian3, Cartographic, Color, HeightReference,
+  Viewer, Ion, ArcGisMapServerImageryProvider, Cartesian3, Cartographic, Color, HeightReference,
   VerticalOrigin, HorizontalOrigin, LabelStyle, Cartesian2,
   ScreenSpaceEventHandler, ScreenSpaceEventType,
   createOsmBuildingsAsync, createGooglePhotorealistic3DTileset,
@@ -20,11 +20,16 @@ import {
 } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
-// ── Cesium Ion Token ─────────────────────────────────────────────────────────
-// Asset 2275207 = Google Photorealistic 3D Tiles (Google Maps Platform 3D Photogrammetry Mesh)
-// Tile server: tile.googleapis.com:443  |  CesiumJS: ^1.145.0
-const CESIUM_ION_DEFAULT_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6Im1fdHMtZlgyVUlLckFFMW0iLCJqdGkiOiJmODlmMDIxZi1hZTNiLTQwYTQtYTQ3Ny0xNjU0Y2Y5OGJlZDAiLCJpZCI6NDc2MjM5LCJzdWIiOiJ6b2dyYXRpcyIsImlzcyI6Imh0dHBzOi8vYXBpLmNlc2l1bS5jb20iLCJhdWQiOiJoYWNrYXRob24iLCJpYXQiOjE3ODk3MzU5Njh9.JQSDT4EmP0MXaKawkKy4AHPE-qc1iG_Chm2kim7wFTs';
-Ion.defaultAccessToken = import.meta.env.VITE_CESIUM_ION_TOKEN || CESIUM_ION_DEFAULT_TOKEN;
+// ── Cesium ion ───────────────────────────────────────────────────────────────
+// The token comes only from the environment (VITE_CESIUM_ION_TOKEN in
+// frontend/.env.local or the deploy settings). Without one the globe still
+// works: ArcGIS World Imagery (keyless) and a smooth ellipsoid instead of ion
+// imagery and terrain; OSM Buildings (ion only) are skipped, and the Google 3D
+// mesh needs either ion or VITE_GOOGLE_MAPS_API_KEY.
+const ION_TOKEN = import.meta.env.VITE_CESIUM_ION_TOKEN || '';
+const ION_ENABLED = Boolean(ION_TOKEN);
+if (ION_ENABLED) Ion.defaultAccessToken = ION_TOKEN;
+const ARCGIS_WORLD_IMAGERY = 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer';
 
 // ── Google Maps direct API key (optional) ────────────────────────────────────
 // When VITE_GOOGLE_MAPS_API_KEY is set, CesiumJS streams tiles directly from
@@ -998,15 +1003,17 @@ export default function CesiumViewer({
 
     // High-resolution photorealistic satellite imagery via ESRI World Imagery (Maxar/DigitalGlobe sub-meter)
     // Delivers 30cm to 1m per-pixel crisp optical satellite photography worldwide (including Bengaluru, Mumbai, Netherlands, Singapore)
-    const baseLayer = ImageryLayer.fromWorldImagery({
-      style: IonWorldImageryStyle.AERIAL,
-    });
+    const baseLayer = ION_ENABLED
+      ? ImageryLayer.fromWorldImagery({ style: IonWorldImageryStyle.AERIAL })
+      : ImageryLayer.fromProviderAsync(ArcGisMapServerImageryProvider.fromUrl(ARCGIS_WORLD_IMAGERY));
 
-    // 3D elevation terrain with realistic water masking & normals
-    const terrain = Terrain.fromWorldTerrain({
-      requestWaterMask: true,
-      requestVertexNormals: false, // only needed for globe lighting, which is disabled
-    });
+    // 3D elevation terrain with realistic water masking (ion only; else the ellipsoid)
+    const terrain = ION_ENABLED
+      ? Terrain.fromWorldTerrain({
+          requestWaterMask: true,
+          requestVertexNormals: false, // only needed for globe lighting, which is disabled
+        })
+      : undefined;
 
     const viewer = new Viewer(containerRef.current, {
       animation:            false,
@@ -1259,6 +1266,11 @@ export default function CesiumViewer({
     // Server   : tile.googleapis.com:443  (HTTP/2, global CDN)
     // Library  : cesium ^1.145.0  |  vite-plugin-cesium ^1.2.23
     async function initGoogle3DTiles() {
+      if (!ION_ENABLED && !_gmapsKey) {
+        googleOkRef.current = false;   // no way to authenticate: skip quietly
+        tileReadyRef.current = true;
+        return;
+      }
       try {
         const tilesetOptions = {
           maximumScreenSpaceError:        Q.googleSse, // high: 12; balanced: 16
@@ -1342,6 +1354,7 @@ export default function CesiumViewer({
 
     // ── 3D Architectural Buildings Layer (OSM) ──────────────────────────────
     async function init3DBuildings() {
+      if (!ION_ENABLED) return;        // OSM Buildings are an ion asset
       try {
         const osmTileset = await createOsmBuildingsAsync({
           defaultColor: Color.fromCssColorString('#ded8c4'),

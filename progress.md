@@ -3215,3 +3215,38 @@ live changed MSAA 1 -> 2, HDR off -> on, globe SSE -> 8, and saved the choice. `
 
 ### Status
 Complete.
+
+---
+
+## Entry 0091 — 2026-12-05 19:40 IST
+
+### Type
+FIX — SECRETS, CORS, CONFIGURATION, AUDIT-LOG INTEGRITY, CRS HANDLING
+
+### Findings and fixes
+1. A Cesium ion access token was hard-coded in `CesiumViewer.jsx` of a public repository (since the
+   first commit). Removed; the token now comes only from `VITE_CESIUM_ION_TOKEN`. Without a token
+   the globe uses ArcGIS World Imagery (keyless) and the ellipsoid, skips ion-only layers, and shows
+   a dismissible notice. The exposed token must be revoked at ion.cesium.com (it remains in history).
+2. CORS used `allow_origins=["*"]` with `allow_credentials=True` (any site could make credentialed
+   calls). Credentials off (the frontend sends none); origins configurable with `CORS_ORIGINS`.
+3. `.gitignore` excluded even `.env.example`, so configuration was undocumented. Added
+   `.env.example` and `frontend/.env.example`; the backend now loads `.env` (python-dotenv was a
+   dependency but never used).
+4. Audit log: `append_audit_log` was defined twice (the first dead); the "tamper-evident" chain was
+   never verified; concurrent writers could link to the same head and fork it (reproduced: 3/3
+   failures with 4 threads x 10 writes). Now `BEGIN IMMEDIATE` before reading the head,
+   `RegistryStore.verify_audit_chain()`, and `GET /audit/verify`.
+5. `GISReader.read_vector`: a file without CRS was stamped with the *target* CRS, so lon/lat read
+   with a UTM target was mislabelled as metres. Now assumed WGS84 and reprojected; the source CRS
+   and transformation are recorded in provenance notes.
+6. `run.sh` for Linux/macOS (venv + npm install on first run, optional NodeODM worker, TMPDIR on
+   disk for uploads); README quick start and a repository map that only lists files that exist.
+7. Unused imports removed from the photogrammetry package (pyflakes clean).
+
+### Tests
+`tests/test_security_config.py` (CORS, no JWTs in tracked source), `tests/unit/test_audit_chain.py`
+(valid, tampered, deleted row, concurrency), CRS-less vector test. Full suite: 219 passed.
+
+### Status
+Complete.

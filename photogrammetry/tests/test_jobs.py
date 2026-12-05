@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from photogrammetry.api import jobs_routes
-from photogrammetry.ingestion.odm_client import ODMError, TaskInfo, TaskStatus
+from photogrammetry.ingestion.odm_client import TaskInfo, TaskStatus
 from photogrammetry.jobs import JobError, JobManager
 
 

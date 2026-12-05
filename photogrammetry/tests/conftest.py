@@ -22,7 +22,7 @@ def _write(path, bands, dtype="float32"):
 
 @pytest.fixture
 def survey(tmp_path):
-    rasterio = pytest.importorskip("rasterio")
+    pytest.importorskip("rasterio")
     rng = np.random.default_rng(7)
     yy, xx = np.mgrid[0:SIZE, 0:SIZE]
     # gentle terrain slope

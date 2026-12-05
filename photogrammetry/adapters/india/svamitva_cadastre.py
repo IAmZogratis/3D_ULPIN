@@ -3,8 +3,8 @@ SVAMITVA and Indian Cadastral Data Adapter
 Maps drone-extracted spatial structures to Indian Cadastral standards
 (LGD codes, Khasra/Survey numbers, 2D Bhu-Aadhaar references).
 """
-from dataclasses import dataclass, field
-from typing import Dict, Any, List, Optional
+from dataclasses import dataclass
+from typing import Dict, Any, List
 
 @dataclass
 class IndianCadastralParcel:

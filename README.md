@@ -39,24 +39,42 @@ Data adapters -> normalization/CRS -> building/parcel ingestion -> 3D reconstruc
 9. Validate before publishing a 3D property volume.
 10. Build for scale, but demonstrate a controlled pilot first.
 
+## Quick start
+
+```bash
+./run.sh                 # Linux / macOS: API on :8000, frontend on :5173 (first run installs deps)
+./run.sh --odm           # also start a NodeODM worker for drone photogrammetry (Docker)
+run.bat                  # Windows (expects .venv and frontend/node_modules to exist)
+```
+
+Configuration lives in `.env` (backend) and `frontend/.env.local` (frontend); see `.env.example` and
+`frontend/.env.example`. Without a Cesium ion token the globe still runs with ArcGIS imagery and
+flat terrain.
+
+- **Drone photogrammetry**: real reconstruction with OpenDroneMap, building extraction, floors,
+  validation and prototype 3D IDs. Processing profiles (lite / standard / high / ultra) match the
+  hardware; see `photogrammetry/README.md`.
+- **Graphics quality**: the globe has Low / Balanced / High / Ultra presets with auto-detection, so it
+  runs on integrated GPUs too; see `frontend/README.md`.
+
+Tests: `pytest` (backend and photogrammetry) and `cd frontend && npm test && npm run lint`.
+
 ## Repository map
 
-- `ps.md` — locked source problem statement transcription available from the supplied image(s)
+- `ps.md`, `ps-2.md` — locked problem statement (ps-2 is the complete transcription)
 - `solution.md` — locked baseline proposed solution
-- `ai-rules.md` — rules every AI/developer agent must follow
-- `architecture.md` — system architecture
-- `validation-pipeline.md` — geometry/data validation contract
-- `data-and-provenance.md` — source-data policy and provenance model
-- `city-pilots.md` — Bengaluru/Mumbai/Singapore/Netherlands pilot strategy
-- `cesium.md` — Cesium visualization and 3D Tiles design
-- `data-model.md` — canonical 3D property data model
-- `identifier-spec.md` — prototype identifier rules; explicitly NOT an official ULPIN specification
-- `security-privacy.md` — security, privacy and legal-status safeguards
-- `demo-plan.md` — SIH demonstration flow
-- `testing.md` — test strategy
-- `development.md` — development workflow
+- `ai-rules.md`, `AGENT_CONTRACT.md` — rules for anyone (human or tool) changing the repo
 - `progress.md` — append-only engineering log
-- `ps-source-status.md` — source completeness/verification notes
+- `docs/` — architecture, contracts, data, pipeline, validation, AI/ML, decisions, features
+- `backend/` — FastAPI cadastre API: registry, grammar, ICT, allocator, rights, T0–T4 validation
+- `photogrammetry/` — drone pipeline: NodeODM client, building extraction, slicer, jobs API
+- `frontend/` — React + CesiumJS client
+- `ml/` — H2–H4 models (level inference, delineation, topology triage)
+- `services/` — prototype building store and identifier generator used by the demo API
+- `tests/` — backend unit, integration, conformance and benchmark tests
+- `data/` — pilot boundaries, alignments and footprints
+- `docker-compose.yml` — NodeODM workers (CPU, or NVIDIA GPU with `--profile gpu`)
+- `development.md`, `testing.md` — workflow and test strategy
 
 ## Build philosophy
 

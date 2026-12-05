@@ -8,9 +8,8 @@ photogrammetry.ingestion.odm_client + photogrammetry.geometry.building_extractio
 (see photogrammetry/run_survey.py). Everything produced here is labelled
 SYNTHETIC.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional, Tuple
-import math
+from dataclasses import dataclass
+from typing import List, Dict, Any
 import time
 from photogrammetry.ingestion.drone_exif import DroneImageMetadata
 

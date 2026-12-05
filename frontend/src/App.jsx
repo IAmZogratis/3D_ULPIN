@@ -17,6 +17,34 @@ import PhotogrammetryPage  from './components/PhotogrammetryPage.jsx';
 import { QUALITY_PRESETS, detectQuality, resolveQuality, saveQualityChoice } from './utils/graphicsQuality.js';
 import { getBuildings, getParcels, getAllPilotDataAsync, ALL_FALLBACK_PARCELS } from './mock/api.js';
 
+// Without a Cesium ion token the globe falls back to keyless imagery and flat
+// terrain (see CesiumViewer); tell the user what they are missing, once per session.
+const ION_ENABLED = Boolean(import.meta.env.VITE_CESIUM_ION_TOKEN);
+
+function IonNotice() {
+  const [hidden, setHidden] = useState(() => {
+    try { return sessionStorage.getItem('tesseract.ionNotice') === 'hidden'; } catch { return false; }
+  });
+  if (ION_ENABLED || hidden) return null;
+  return (
+    <div role="status" style={{
+      position: 'fixed', right: 24, bottom: 76, zIndex: 95, maxWidth: 340, padding: '10px 12px',
+      borderRadius: 10, background: 'rgba(9, 11, 17, 0.95)', border: '1px solid #334155',
+      color: '#cbd5e1', fontSize: 12, lineHeight: 1.45, boxShadow: '0 8px 24px rgba(0,0,0,.5)',
+    }}>
+      <strong style={{ color: '#f8fafc' }}>No Cesium ion token</strong>: flat terrain and ArcGIS imagery;
+      3D buildings and the Google mesh are off. Set <code>VITE_CESIUM_ION_TOKEN</code> in
+      {' '}<code>frontend/.env.local</code> to enable them.
+      <button type="button" onClick={() => {
+        try { sessionStorage.setItem('tesseract.ionNotice', 'hidden'); } catch { /* private mode */ }
+        setHidden(true);
+      }} style={{ marginLeft: 8, background: 'none', border: 0, color: '#38bdf8', cursor: 'pointer', font: 'inherit' }}>
+        Dismiss
+      </button>
+    </div>
+  );
+}
+
 // Graphics quality decides which heavy layers start on (Google 3D mesh, OSM buildings).
 const INITIAL_QUALITY = resolveQuality();
 
@@ -465,6 +493,8 @@ export default function App() {
           <div className="city-banner-desc">{cityBanner.desc}</div>
         </div>
       )}
+
+      {!showLanding && <IonNotice />}
 
       {showPhotogrammetryPage && (
         <PhotogrammetryPage
