@@ -16,6 +16,6 @@
   "metro_line": "BMRCL Purple Line Phase 2 Extension",
   "has_elevated_metro": true,
   "carpet_area_total_sqm": 8200.0,
-  "data_provenance": "REAL",
-  "source_notes": "Disclosed K-RERA filings & KIADB Whitefield spatial cadastral plan"
+  "data_provenance": "UNVERIFIED",
+  "source_notes": "Names, RERA ids and counts have not been verified against the RERA portal."
 }

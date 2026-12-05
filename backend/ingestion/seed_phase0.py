@@ -287,42 +287,42 @@ index = [
     {
         "file_path": "data/real/mz1_hero_tower.json",
         "source_id": "mz1_hero_tower_meta",
-        "data_provenance": "REAL",
+        "data_provenance": "UNVERIFIED",
         "crs": "EPSG:4326",
         "datum": "WGS84",
         "license": "MahaRERA Public Disclosure",
         "url_or_ref": "MahaRERA Project P51900008345",
-        "notes": "Worli Horizon Heights real counts"
+        "notes": "Worli Horizon Heights counts, not verified against the RERA portal"
     },
     {
         "file_path": "data/real/mz2_hero_tower.json",
         "source_id": "mz2_hero_tower_meta",
-        "data_provenance": "REAL",
+        "data_provenance": "UNVERIFIED",
         "crs": "EPSG:4326",
         "datum": "WGS84",
         "license": "MahaRERA Public Disclosure",
         "url_or_ref": "MahaRERA Project P51800004521",
-        "notes": "BKC Finance Centre real counts"
+        "notes": "BKC Finance Centre counts, not verified against the RERA portal"
     },
     {
         "file_path": "data/real/bz1_hero_tower.json",
         "source_id": "bz1_hero_tower_meta",
-        "data_provenance": "REAL",
+        "data_provenance": "UNVERIFIED",
         "crs": "EPSG:4326",
         "datum": "WGS84",
         "license": "K-RERA Public Disclosure",
         "url_or_ref": "K-RERA PRM/KA/RERA/1251/310/PR/170916/000234",
-        "notes": "MG Residency real counts"
+        "notes": "MG Residency counts, not verified against the RERA portal"
     },
     {
         "file_path": "data/real/bz2_hero_tower.json",
         "source_id": "bz2_hero_tower_meta",
-        "data_provenance": "REAL",
+        "data_provenance": "UNVERIFIED",
         "crs": "EPSG:4326",
         "datum": "WGS84",
         "license": "K-RERA Public Disclosure",
         "url_or_ref": "K-RERA PRM/KA/RERA/1251/446/PR/180516/001789",
-        "notes": "Whitefield Pinnacle real counts"
+        "notes": "Whitefield Pinnacle counts, not verified against the RERA portal"
     },
     {
         "file_path": "data/real/mz1_overture_footprints.geojson",

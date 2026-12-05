@@ -23,6 +23,7 @@ VALID_PROVENANCE_TAGS = frozenset({
     "SYNTHETIC",     # Entirely procedurally generated
     "REAL-FOREIGN",  # Real data from a foreign jurisdiction (e.g. AHN, SLA)
     "REAL-OWN",      # Real data we acquired or produced ourselves
+    "UNVERIFIED",    # Claims a real source that nobody has checked
 })
 
 
@@ -88,7 +89,7 @@ class LedgerStore:
                     source_id    TEXT NOT NULL UNIQUE,
                     file_path    TEXT NOT NULL,
                     data_provenance TEXT NOT NULL CHECK(data_provenance IN (
-                        'REAL','PROXY','SYNTHETIC','REAL-FOREIGN','REAL-OWN'
+                        'REAL','PROXY','SYNTHETIC','REAL-FOREIGN','REAL-OWN','UNVERIFIED'
                     )),
                     crs          TEXT NOT NULL,
                     datum        TEXT NOT NULL,

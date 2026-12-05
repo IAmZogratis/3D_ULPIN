@@ -3587,3 +3587,28 @@ geometry checks now run on real outlines for 68 buildings.
 
 ### Status
 Complete.
+
+## Entry 0104 — 2026-12-06 IST
+
+### Type
+FIX — UNVERIFIED RECORDS AND UNBACKED UI CLAIMS
+
+### Findings
+1. The four hero-tower records (names, RERA ids, unit counts) were labelled REAL. A web search found
+   no page confirming them; the official portals were not queried.
+2. The landing page claimed "authoritative" parcels, "< 0.05 m" precision and "100% watertight
+   solids"; nothing measures the last two, and the project must not claim legal authority.
+3. Cadastre exports labelled a building with no provenance as REAL.
+4. `DigitalTwinTelemetryCard` (hardcoded telemetry, AUTHORITATIVE badge) was unreachable.
+
+### Changes
+New ledger tag UNVERIFIED, applied to the hero records, their index entries and the seed generator;
+landing copy replaced with statements about what exists; export fallback is UNKNOWN; the API sandbox
+example allocates SYNTHETIC; the dead telemetry card is removed.
+
+### Not changed
+BLR-BLD-00001 (basement above ground) and NLD-BLD-00001 (floor 44 above roof) stay flagged INVALID:
+the correct values are not known. A ledger database created earlier keeps its old rows (append-only).
+
+### Status
+Complete.

@@ -16,6 +16,6 @@
   "metro_line": "MMRC Aqua Line 3",
   "has_elevated_metro": false,
   "carpet_area_total_sqm": 7200.0,
-  "data_provenance": "REAL",
-  "source_notes": "Disclosed MahaRERA public project page & MCGM DP 2034 sanctioned layout"
+  "data_provenance": "UNVERIFIED",
+  "source_notes": "Names, RERA ids and counts have not been verified against the RERA portal."
 }

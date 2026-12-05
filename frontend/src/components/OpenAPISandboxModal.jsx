@@ -34,7 +34,7 @@ export default function OpenAPISandboxModal({ building, onClose }) {
         building_seq: allocBld,
         cls: allocCls,
         boundary_convention: allocBoundary,
-        data_provenance: 'REAL'
+        data_provenance: 'SYNTHETIC'
       });
       setAllocResult(res);
     } finally {

@@ -16,6 +16,6 @@
   "metro_line": "MMRC Aqua Line 3 (BKC Station vicinity)",
   "has_elevated_metro": false,
   "carpet_area_total_sqm": 8400.0,
-  "data_provenance": "REAL",
-  "source_notes": "Disclosed MahaRERA public commercial disclosure & MMRDA master plan"
+  "data_provenance": "UNVERIFIED",
+  "source_notes": "Names, RERA ids and counts have not been verified against the RERA portal."
 }
