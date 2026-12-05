@@ -317,3 +317,41 @@ def test_http_retry(api):
     _wait(mgr, job_id)
     r = client.post(f"/api/drone/jobs/{job_id}/retry", json={"profile": "lite"})
     assert r.status_code == 201 and r.json()["profile"] == "lite" and r.json()["retry_of"] == job_id
+
+
+# ---------------------------------------------------------------- flaky worker
+
+def test_dropped_connections_while_polling_do_not_fail_the_job(make_manager, monkeypatch):
+    import requests
+    mgr, fake = make_manager(steps=2)
+    real = fake.task_info
+    drops = {"n": 0}
+
+    def flaky(uuid):
+        if drops["n"] < 3:                                # what a busy NodeODM did on the real run
+            drops["n"] += 1
+            raise requests.ConnectionError("Remote end closed connection without response")
+        return real(uuid)
+
+    monkeypatch.setattr(fake, "task_info", flaky)
+    job = mgr.create_from_uploads(_photos(), "s", "c")
+    mgr.start(job.id)
+    job = _wait(mgr, job.id)
+    assert job.status == "COMPLETED", job.error
+    assert drops["n"] == 3
+
+
+def test_worker_gone_for_too_long_fails_clearly(make_manager, monkeypatch):
+    import requests
+    mgr, fake = make_manager()
+    mgr.max_unreachable_s = 0.05
+
+    def down(uuid):
+        raise requests.ConnectionError("refused")
+
+    monkeypatch.setattr(fake, "task_info", down)
+    job = mgr.create_from_uploads(_photos(), "s", "c")
+    mgr.start(job.id)
+    job = _wait(mgr, job.id)
+    assert job.status == "FAILED" and "not reachable" in job.error
+    assert job.failure["kind"] == "worker_offline"

@@ -3406,3 +3406,30 @@ retry survives deleting the original; retry rules; HTTP retry. Screenshot of a r
 
 ### Status
 Complete.
+
+---
+
+## Entry 0097 — 2026-12-05 23:55 IST
+
+### Type
+FIX — A DROPPED CONNECTION TO NODEODM FAILED AN HOUR-LONG JOB
+
+### Context
+End-to-end run through the jobs API (Toledo sample, standard profile): after 162 s the job failed
+with `RemoteDisconnected('Remote end closed connection without response')` on one status poll,
+while the ODM task kept running unwatched (confirmed via NodeODM: RUNNING, 24.75 %).
+
+### Changes
+1. Status polls: requests connection errors, timeouts and chunked-encoding errors are transient;
+   polling backs off (up to 60 s) and the job fails only after the worker has been unreachable for
+   `ULPIN_ODM_UNREACHABLE_S` (default 900 s), with a clear message (diagnosed as worker offline).
+   Log-tail fetch errors are ignored the same way.
+2. Product download: up to three attempts on transient errors.
+
+### Verification
+Tests: three dropped connections then success -> COMPLETED; worker gone past the limit -> FAILED
+"not reachable". Real: the stranded job was set back to PROCESSING and the API restarted on this
+code; it re-attached to the same ODM task (no re-upload) and continued from 25 %.
+
+### Status
+Complete.
