@@ -162,15 +162,19 @@ export default function App() {
     }, 520);
   }, [handleCitySelect]);
 
-  // Seamless jump from Photogrammetry reconstruction to live 3D Cesium globe
-  const handleFlyToBuilding = useCallback((bld) => {
+  // Jump from a photogrammetry result to the 3D globe. `siblings` are the other
+  // buildings of the same survey, so the whole survey appears, not just one.
+  const handleFlyToBuilding = useCallback((bld, siblings = []) => {
     if (!bld) return;
     const targetCity = bld.city || 'bengaluru';
     if (city !== targetCity) {
       setCity(targetCity);
       setFlyTimestamp(Date.now());
     }
-    setBuildings(prev => [bld, ...prev.filter(b => b.building_id !== bld.building_id)]);
+    const added = [bld, ...siblings.filter(s => s.building_id !== bld.building_id)];
+    const addedIds = new Set(added.map(b => b.building_id));
+    setBuildings(prev => [...added, ...prev.filter(b => !addedIds.has(b.building_id))]);
+    setAllBuildings(prev => [...added, ...prev.filter(b => !addedIds.has(b.building_id))]);
     setSelected(bld);
     setShowLanding(false);
     setShowPhotogrammetryPage(false);
@@ -450,15 +454,6 @@ export default function App() {
       {showPhotogrammetryPage && (
         <PhotogrammetryPage
           onBack={() => setShowPhotogrammetryPage(false)}
-          onBuildingGenerated={(bld) => {
-            const targetCity = bld.city || 'bengaluru';
-            if (city !== targetCity) {
-              setCity(targetCity);
-              setFlyTimestamp(Date.now());
-            }
-            setSelected(bld);
-            setBuildings(prev => [bld, ...prev.filter(b => b.building_id !== bld.building_id)]);
-          }}
           onFlyToBuilding={handleFlyToBuilding}
         />
       )}

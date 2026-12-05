@@ -251,3 +251,14 @@ def test_http_profiles_and_hardware(api):
     hw = client.get("/api/drone/hardware", params={"images": 87}).json()
     assert hw["worker_online"] and hw["sized_against"] == "worker"
     assert hw["recommendation"]["recommended"] in profiles["order"]
+
+
+def test_crs_convert_bengaluru(api):
+    client, _ = api
+    r = client.get("/api/drone/crs/convert", params={"lat": 12.9716, "lon": 77.5946}).json()
+    assert r["epsg"] == 32643 and r["name"].endswith("43N")
+    assert r["easting"] == pytest.approx(781_481, abs=5)            # old UI computed lon*10000+1234.5
+    assert r["northing"] == pytest.approx(1_435_426, abs=5)
+    r = client.get("/api/drone/crs/convert", params={"lat": 12.9716, "lon": 77.5946, "epsg": 7755}).json()
+    assert r["epsg"] == 7755
+    assert client.get("/api/drone/crs/convert", params={"lat": 1, "lon": 1, "epsg": 4326}).status_code == 400
