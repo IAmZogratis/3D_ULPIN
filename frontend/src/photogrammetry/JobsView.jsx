@@ -83,7 +83,7 @@ function JobDetail({ job, onChanged, onFlyToBuilding }) {
           </>
         )}
         {job.status === 'COMPLETED' && (
-          <p className="ps-small">{job.message} in {fmtDuration(job.elapsed_s)}
+          <p className="ps-small">Processed in {fmtDuration(job.elapsed_s)} · {job.message}
             {job.odm_engine_version && ` · OpenDroneMap ${job.odm_engine_version}`}</p>
         )}
         {job.status === 'FAILED' && (
