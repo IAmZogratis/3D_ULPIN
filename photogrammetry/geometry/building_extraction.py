@@ -65,6 +65,8 @@ class ExtractionParams:
     texture_seed_max: float = 12.0     # roof seeds must be smoother than this
     texture_strong: float = 24.0       # pixels this busy are never part of a building
     max_texture_median: float = 14.0   # drop detections whose median texture is higher
+    min_rectangularity: float = 0.35   # area / minimum rotated rectangle; buildings measured >= 0.45
+    max_edge_nodata: float = 0.2       # drop blobs whose surroundings are mostly outside the survey
 
 
 @dataclass
@@ -308,6 +310,8 @@ def extract_buildings(
     buildings: List[ExtractedBuilding] = []
     rejected_canopy = 0
     rejected_texture = 0
+    rejected_shape = 0
+    rejected_edge = 0
     min_px = p.min_area_m2 / pixel_area
     sizes = ndimage.sum(np.ones_like(labels), labels, index=np.arange(1, n_labels + 1))
     for label_id, size in enumerate(sizes, start=1):
@@ -332,6 +336,16 @@ def extract_buildings(
                 if texture_median > p.max_texture_median:
                     rejected_texture += 1
                     continue
+        rectangularity = poly.area / poly.minimum_rotated_rectangle.area
+        if rectangularity < p.min_rectangularity:
+            rejected_shape += 1
+            continue
+        # Survey edges reconstruct poorly (few overlapping photos): a blob whose
+        # surroundings are mostly no-data is an edge artifact, not a building.
+        edge_ring = ndimage.binary_dilation(comp, structure=struct, iterations=max(2, int(2.0 / pixel_m))) & ~comp
+        if edge_ring.any() and (~valid[edge_ring]).mean() > p.max_edge_nodata:
+            rejected_edge += 1
+            continue
         canopy_fraction = None
         if spread is not None:
             measured = comp & ~np.isnan(spread)
@@ -430,6 +444,8 @@ def extract_buildings(
             "point_cloud_used": spread is not None,
             "rejected_as_canopy": rejected_canopy,
             "rejected_as_textured": rejected_texture,
+            "rejected_as_irregular": rejected_shape,
+            "rejected_at_survey_edge": rejected_edge,
             "params": p.__dict__,
         },
     }

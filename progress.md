@@ -3525,3 +3525,32 @@ public deployment cannot be filled up. Documented in `.env.example` and the phot
 
 ### Status
 Complete.
+
+---
+
+## Entry 0102 — 2026-12-06 01:05 IST
+
+### Type
+VALIDATION — FULL END-TO-END RUN THROUGH THE PRODUCT; SHAPE AND SURVEY-EDGE FILTERS
+
+### End-to-end run
+Toledo sample through the jobs API (what the studio uses), standard profile: preflight ->
+upload -> NodeODM (27 min processing) -> download -> extraction -> overlays (orthophoto PNG and
+the ODM 3D Tiles mesh) -> COMPLETED. The job survived an API restart (re-attached to its ODM task)
+and the keep-alive drops fixed in 0101.
+
+### Finding
+7 detections, 5 real (hall, three houses, the bottom house in two parts), 2 false positives: a
+thin jagged blob in bare trees at the forest edge (area / minimum rotated rectangle 0.27) and a
+sliver on the ragged survey edge. Real buildings measured 0.45–0.79 on that ratio over both runs.
+
+### Change
+`min_rectangularity` 0.35 and `max_edge_nodata` 0.2 (share of the 2 m ring around a blob that lies
+outside the reconstruction); stats report each rejection reason.
+
+### Result
+Earlier reconstruction: 6 detections, all buildings (unchanged). End-to-end reconstruction: 5, all
+buildings. Garage missed in the second run (partly under trees).
+
+### Status
+Complete.
