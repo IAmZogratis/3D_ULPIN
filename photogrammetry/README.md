@@ -194,7 +194,9 @@ Jobs live in `runs/<id>/` (`ULPIN_RUNS_DIR` to move it) and survive restarts: a 
 NodeODM re-attaches to its task. `ULPIN_SAMPLE_DATASETS=/path/to/datasets` exposes server-side photo
 folders (one sub-folder per dataset) through `POST /api/drone/jobs/from-sample`, so a demo does not
 have to upload hundreds of megabytes through the browser. Limits: `ULPIN_MAX_PHOTOS` (default 2000),
-`ULPIN_MAX_PHOTO_MB` (default 80). Large uploads are spooled to `TMPDIR`; point it at a disk, not a
+`ULPIN_MAX_PHOTO_MB` (default 80), `ULPIN_MAX_ACTIVE_JOBS` (default 3), `ULPIN_MIN_FREE_DISK_GB`
+(default 5; new jobs and uploads are refused below it), `ULPIN_ODM_UNREACHABLE_S` (default 900: how
+long a busy or restarting worker may drop requests before a job is failed). Large uploads are spooled to `TMPDIR`; point it at a disk, not a
 RAM-backed `/tmp`.
 
 ### Photo check (preflight)

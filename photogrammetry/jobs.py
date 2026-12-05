@@ -46,6 +46,9 @@ FINAL = ("COMPLETED", "FAILED", "CANCELED")
 
 MAX_FILE_BYTES = int(os.environ.get("ULPIN_MAX_PHOTO_MB", "80")) * 1024 * 1024
 MAX_FILES = int(os.environ.get("ULPIN_MAX_PHOTOS", "2000"))
+# Guards for a shared deployment: running jobs at once, and disk left for the OS.
+MAX_ACTIVE_JOBS = int(os.environ.get("ULPIN_MAX_ACTIVE_JOBS", "3"))
+MIN_FREE_DISK_GB = float(os.environ.get("ULPIN_MIN_FREE_DISK_GB", "5"))
 MIN_IMAGES = 5
 # Network errors that mean "try again", not "the reconstruction failed".
 TRANSIENT_ERRORS = (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)
@@ -121,6 +124,8 @@ class JobManager:
         self.poll_s = poll_s
         self.preflight = preflight
         self.max_unreachable_s = float(os.environ.get("ULPIN_ODM_UNREACHABLE_S", "900"))
+        self.max_active_jobs = MAX_ACTIVE_JOBS
+        self.min_free_disk_gb = MIN_FREE_DISK_GB
         self._jobs: Dict[str, Job] = {}
         self._lock = threading.RLock()
         self._threads: Dict[str, threading.Thread] = {}
@@ -208,9 +213,20 @@ class JobManager:
         return cache[sample]
 
     # ------------------------------------------------------------------ creation
+    def _check_capacity(self) -> None:
+        active = sum(1 for j in self.list() if j.status in ACTIVE)
+        if active >= self.max_active_jobs:
+            raise JobError(f"{active} jobs are already running (limit {self.max_active_jobs}); "
+                           "wait for one to finish or cancel one")
+        free_gb = shutil.disk_usage(self.root).free / 1024 ** 3
+        if free_gb < self.min_free_disk_gb:
+            raise JobError(f"Only {free_gb:.1f} GB of disk left for photogrammetry runs "
+                           f"(need {self.min_free_disk_gb:.0f} GB free); delete old jobs first")
+
     def _new_job(self, name: str, city: str, country_code: str, profile: str,
                  extraction: Optional[Dict[str, Any]]) -> Job:
         prof = get_profile(profile)
+        self._check_capacity()
         params = dict(prof.extraction)
         params.update({k: float(v) for k, v in (extraction or {}).items()
                        if k in ExtractionParams.__dataclass_fields__ and v is not None})
@@ -239,6 +255,8 @@ class JobManager:
                     raise JobError(f"Too many files (limit {MAX_FILES})")
                 target = img_dir / fname
                 written = 0
+                if count % 50 == 0 and shutil.disk_usage(self.root).free / 1024 ** 3 < self.min_free_disk_gb:
+                    raise JobError("Disk space ran low during upload; delete old jobs and try again")
                 with open(target, "wb") as fh:
                     while chunk := stream.read(1 << 20):
                         written += len(chunk)

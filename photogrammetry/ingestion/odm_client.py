@@ -93,13 +93,29 @@ def find_images(folder: str | Path) -> List[Path]:
     return [p for p in files if p.suffix.lower() in IMAGE_EXTENSIONS or p.name in AUX_FILENAMES]
 
 
+def _session_with_get_retries() -> requests.Session:
+    """NodeODM (Node.js) closes idle keep-alive connections after ~5 s. Polling at
+    about that interval hits connections the server has just closed and fails with
+    RemoteDisconnected (measured: 4 of 16 polls at 5 s). Idempotent GETs are retried
+    on a fresh connection; POSTs (uploads, commits) never are."""
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    retry = Retry(total=3, connect=3, read=3, status=0, backoff_factor=0.2,
+                  allowed_methods=frozenset({"GET"}), raise_on_status=False)
+    session = requests.Session()
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
+
+
 class ODMClient:
     def __init__(self, base_url: str = DEFAULT_NODEODM_URL, token: str = DEFAULT_NODEODM_TOKEN,
                  timeout_s: float = 30.0, session: Optional[requests.Session] = None):
         self.base_url = base_url.rstrip("/")
         self.token = token
         self.timeout_s = timeout_s
-        self.http = session or requests.Session()
+        self.http = session or _session_with_get_retries()
 
     # ------------------------------------------------------------------ helpers
     def _url(self, path: str) -> str:

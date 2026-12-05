@@ -123,3 +123,10 @@ def test_health_offline():
     def boom(**_):
         raise ConnectionError("refused")
     assert ODMClient(session=FakeSession({("GET", "/info"): boom})).check_health()["online"] is False
+
+
+def test_default_session_retries_gets_but_not_posts():
+    adapter = ODMClient().http.get_adapter("http://odm:3000/info")
+    retry = adapter.max_retries
+    assert retry.total == 3 and retry.read == 3
+    assert "GET" in retry.allowed_methods and "POST" not in retry.allowed_methods

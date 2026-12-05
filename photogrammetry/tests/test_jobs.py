@@ -355,3 +355,36 @@ def test_worker_gone_for_too_long_fails_clearly(make_manager, monkeypatch):
     job = _wait(mgr, job.id)
     assert job.status == "FAILED" and "not reachable" in job.error
     assert job.failure["kind"] == "worker_offline"
+
+
+# ---------------------------------------------------------------- deployment guards
+
+def test_active_job_limit(make_manager):
+    mgr, fake = make_manager(steps=10_000)
+    mgr.max_active_jobs = 2
+    a = mgr.create_from_uploads(_photos(), "a", "c")
+    mgr.start(a.id)
+    b = mgr.create_from_uploads(_photos(), "b", "c")
+    mgr.start(b.id)
+    with pytest.raises(JobError, match="already running"):
+        mgr.create_from_uploads(_photos(), "c", "c")
+    mgr.cancel(a.id)
+    _wait(mgr, a.id)
+    mgr.create_from_uploads(_photos(), "c", "c")          # room again
+    mgr.cancel(b.id)
+
+
+def test_low_disk_refuses_new_jobs(make_manager):
+    mgr, _ = make_manager()
+    mgr.min_free_disk_gb = 10 ** 9                           # more than any disk has
+    with pytest.raises(JobError, match="disk left"):
+        mgr.create_from_uploads(_photos(), "s", "c")
+    assert mgr.list() == []
+
+
+def test_http_limit_is_a_clear_400(api):
+    client, mgr = api
+    mgr.min_free_disk_gb = 10 ** 9
+    files = [("photos", (n, d.getvalue(), "image/jpeg")) for n, d in _photos()]
+    r = client.post("/api/drone/jobs", files=files)
+    assert r.status_code == 400 and "disk" in r.json()["detail"]
