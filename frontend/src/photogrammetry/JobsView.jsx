@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ResultsView from './ResultsView.jsx';
+import PreflightCard from './PreflightCard.jsx';
 import { cancelJob, deleteJob, getJob, listJobs } from './api.js';
 import { ACTIVE, STATUS_LABEL, fmtDuration, fmtTime, statusTone } from './format.js';
 
@@ -71,6 +72,8 @@ function JobDetail({ job, onChanged, onFlyToBuilding }) {
         {error && <div className="ps-error">{error}</div>}
         {showLog && <pre className="ps-log">{job.log_tail.join('\n')}</pre>}
       </div>
+
+      <PreflightCard report={job.preflight} />
 
       {job.status === 'COMPLETED' && (
         <ResultsView job={job} onFlyToBuilding={onFlyToBuilding} onJobChanged={() => onChanged(job.id)} />

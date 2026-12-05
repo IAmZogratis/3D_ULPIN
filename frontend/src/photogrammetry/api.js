@@ -48,6 +48,8 @@ export const getProfiles = () => request('/profiles');
 export const getHardware = (images = 100, megapixels = 12) =>
   request(`/hardware?images=${encodeURIComponent(images)}&megapixels=${encodeURIComponent(megapixels)}`);
 export const getSamples = () => request('/samples');
+export const getSamplePreflight = (name) =>
+  request(`/samples/${encodeURIComponent(name)}/preflight`, { timeoutMs: 120000 });
 export const listJobs = () => request('/jobs');
 export const getJob = (id) => request(`/jobs/${encodeURIComponent(id)}`);
 export const getJobResult = (id) => request(`/jobs/${encodeURIComponent(id)}/result`, { timeoutMs: 30000 });

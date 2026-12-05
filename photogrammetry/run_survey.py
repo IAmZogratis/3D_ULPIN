@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional
 
 from photogrammetry.geometry.building_extraction import ExtractionParams
 from photogrammetry.ingestion.odm_client import ODMClient, find_images
+from photogrammetry.preflight import analyse as analyse_survey, summary_lines
 from photogrammetry.pipeline import process_products, products_from_dir, survey_fingerprint
 from photogrammetry.profiles import (PROFILE_ORDER, ProcessingProfile, detect_local_hardware, get_profile,
                                      recommend_profile, worker_hardware)
@@ -96,6 +97,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--min-height", type=float, default=None, help="metres above ground (default 2.5)")
     ap.add_argument("--min-area", type=float, default=None, help="square metres (default 30)")
     ap.add_argument("--debug", action="store_true", help="write intermediate masks as GeoTIFFs")
+    ap.add_argument("--skip-preflight", action="store_true",
+                    help="process even when the photo check finds blocking problems")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s", datefmt="%H:%M:%S")
@@ -106,6 +109,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         images = find_images(args.images)
         if not images:
             raise SystemExit(f"No images in {args.images}")
+        report = analyse_survey(args.images)
+        log.info("preflight:")
+        for line in summary_lines(report):
+            log.info("  %s", line)
+        if not report["ok"] and not args.skip_preflight:
+            raise SystemExit("Preflight failed (use --skip-preflight to run anyway)")
         survey_id = survey_fingerprint(images)
         client = ODMClient(args.node) if args.node else ODMClient()
         health = client.check_health()

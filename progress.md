@@ -3277,3 +3277,35 @@ integration, tiles route incl. traversal attempts, on-demand overlays, bad input
 
 ### Status
 Complete.
+
+---
+
+## Entry 0093 — 2026-12-05 23:15 IST
+
+### Type
+FEATURE — SURVEY PREFLIGHT CHECK
+
+### Context
+A survey without usable GPS or overlap only fails after an hour of reconstruction. The EXIF reader
+fixed in #8 makes a fast check possible.
+
+### Changes
+1. `photogrammetry/preflight.py`: per-photo EXIF/XMP -> GPS share, cameras, megapixels, flight height
+   and its range, GSD, photo footprint, flight area (hull of camera positions), forward overlap from
+   along-line photo spacing, side overlap from the nearest photo on another line, oblique count.
+   Errors: < 5 readable photos; < 50 % with GPS and no gcp_list.txt. Warnings: unreadable photos,
+   partial GPS, several cameras, altitude only from GPS (estimates), height varying > 30 %,
+   forward < 60 %, side < 45 %.
+2. Jobs: new `CHECKING` stage before upload; the report is stored on the job; failures stop the job
+   without contacting NodeODM. Injectable for tests.
+3. `GET /api/drone/samples/{name}/preflight`; CLI prints the report, `--skip-preflight` overrides.
+4. UI: photo-check card in job details and when a sample dataset is selected.
+
+### Verification
+Toledo (87 real photos, 3.8 s): all with GPS, ~120 m, GSD 5.2 cm, 2.8 ha, and a real finding: two
+cameras (DJI FC300X x39, FC350 x48) from two flights. Tests on generated JPEGs with real EXIF/GPS:
+lawnmower survey (spacing 20 m / lines 30 m recovered), no GPS fails and passes with GCPs, sparse
+survey warns, mixed cameras warn, a job without GPS fails before upload.
+
+### Status
+Complete.

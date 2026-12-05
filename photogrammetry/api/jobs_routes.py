@@ -144,6 +144,15 @@ def samples() -> List[Dict[str, Any]]:
     return get_manager().list_samples()
 
 
+@router.get("/samples/{sample}/preflight")
+def sample_preflight(sample: str) -> Dict[str, Any]:
+    """GPS, camera, flight height, GSD and overlap check of a sample dataset."""
+    try:
+        return get_manager().sample_preflight(sample)
+    except JobError as exc:
+        raise _bad(exc)
+
+
 @router.get("/jobs")
 def list_jobs() -> List[Dict[str, Any]]:
     return [j.to_dict() for j in get_manager().list()]

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getHardware, getProfiles, getSamples, startSampleJob, uploadJob } from './api.js';
+import { getHardware, getProfiles, getSamplePreflight, getSamples, startSampleJob, uploadJob } from './api.js';
+import PreflightCard from './PreflightCard.jsx';
 import { PILOT_CITIES, fmtBytes, imageMegapixels } from './format.js';
 
 const PHOTO_RE = /\.(jpe?g|tiff?|png|dng)$/i;
@@ -45,6 +46,7 @@ export default function NewSurvey({ onCreated, onOffline }) {
   const [files, setFiles] = useState([]);
   const [megapixels, setMegapixels] = useState(12);
   const [samples, setSamples] = useState([]);
+  const [samplePreflight, setSamplePreflight] = useState({ name: '', report: null });
   const [sample, setSample] = useState('');
   const [name, setName] = useState('');
   const [cityChoice, setCityChoice] = useState('bengaluru');
@@ -66,6 +68,14 @@ export default function NewSurvey({ onCreated, onOffline }) {
     getProfiles().then(d => setProfiles(d.profiles)).catch(e => onOffline?.(e.message));
     getSamples().then(setSamples).catch(() => setSamples([]));
   }, [onOffline]);
+
+  useEffect(() => {
+    if (!sample) return;
+    let live = true;
+    getSamplePreflight(sample).then(r => live && setSamplePreflight({ name: sample, report: r }))
+      .catch(() => live && setSamplePreflight({ name: sample, report: null }));
+    return () => { live = false; };
+  }, [sample]);
 
   const photos = useMemo(() => files.filter(f => PHOTO_RE.test(f.name)), [files]);
   const totalBytes = useMemo(() => files.reduce((s, f) => s + f.size, 0), [files]);
@@ -178,6 +188,11 @@ export default function NewSurvey({ onCreated, onOffline }) {
               <option key={s.name} value={s.name}>{s.name} · {s.image_count} photos · {s.size_mb} MB</option>
             ))}
           </select>
+        )}
+        {mode === 'sample' && sample && (
+          samplePreflight.name === sample && samplePreflight.report
+            ? <PreflightCard report={samplePreflight.report} compact />
+            : <p className="ps-dim ps-small">Checking photos…</p>
         )}
       </section>
 

@@ -1,5 +1,6 @@
 export const STATUS_LABEL = {
   CREATED: 'Created',
+  CHECKING: 'Checking photos',
   UPLOADING: 'Uploading',
   QUEUED: 'Queued',
   PROCESSING: 'Reconstructing',
@@ -10,7 +11,7 @@ export const STATUS_LABEL = {
   CANCELED: 'Canceled',
 };
 
-export const ACTIVE = new Set(['CREATED', 'UPLOADING', 'QUEUED', 'PROCESSING', 'DOWNLOADING', 'EXTRACTING']);
+export const ACTIVE = new Set(['CREATED', 'CHECKING', 'UPLOADING', 'QUEUED', 'PROCESSING', 'DOWNLOADING', 'EXTRACTING']);
 
 export function statusTone(status) {
   if (status === 'COMPLETED' || status === 'VALID' || status === 'PASS') return 'ok';

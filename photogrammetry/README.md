@@ -197,6 +197,16 @@ have to upload hundreds of megabytes through the browser. Limits: `ULPIN_MAX_PHO
 `ULPIN_MAX_PHOTO_MB` (default 80). Large uploads are spooled to `TMPDIR`; point it at a disk, not a
 RAM-backed `/tmp`.
 
+### Photo check (preflight)
+
+Before anything is uploaded to the worker, every photo's EXIF/XMP is read (about 4 s for 87 photos)
+and the survey is checked: photos with GPS (or a `gcp_list.txt`), cameras, flight height, ground
+resolution, flight area, and forward/side overlap estimated from GPS spacing and the photo
+footprint. Too few photos, or too little GPS without ground control, stop the job immediately;
+low overlap, mixed cameras and uneven flight height are warnings. The CLI prints the same report
+(`--skip-preflight` overrides a failure), jobs store it, and sample datasets have
+`GET /api/drone/samples/<name>/preflight`.
+
 ### D. Seeing a survey on the globe
 
 Every finished job gets web overlays (`GET /api/drone/jobs/<id>/overlays`):

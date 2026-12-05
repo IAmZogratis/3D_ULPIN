@@ -204,3 +204,13 @@ code { font-family: var(--font-mono); font-size: 12px; color: var(--cyan-bright)
   .ps-header { height: auto; flex-wrap: wrap; padding: var(--gap-sm) var(--gap-md); }
   .ps-span2 { grid-column: auto; }
 }
+
+/* Preflight */
+.ps-preflight { margin-top: var(--gap-sm); }
+.ps-preflight p { margin: 4px 0 0; }
+.ps-pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--gap-sm);
+  margin: var(--gap-sm) 0; }
+.ps-pf-grid > div { display: flex; flex-direction: column; padding: 8px 10px; border-radius: var(--r-sm);
+  background: var(--bg-deep); border: 1px solid var(--border); }
+.ps-pf-grid strong { font-size: 15px; }
+.ps-pf-grid span { font-size: 11px; color: var(--text-secondary); }
