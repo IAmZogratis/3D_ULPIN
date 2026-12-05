@@ -98,3 +98,21 @@ export async function getAppBuildings(city) {
   if (!res.ok) throw new ApiError(`Could not load buildings for ${city}`, res.status);
   return res.json();
 }
+
+export const getJobOverlays = (id) => request(`/jobs/${encodeURIComponent(id)}/overlays`, { timeoutMs: 120000 });
+export const orthophotoUrl = (id) => `${BASE}/jobs/${encodeURIComponent(id)}/overlays/orthophoto.png`;
+export const tilesetUrl = (id, path) =>
+  `${BASE}/jobs/${encodeURIComponent(id)}/tiles/${path.split('/').map(encodeURIComponent).join('/')}`;
+
+/** Everything the globe needs to show a survey: orthophoto drape and 3D mesh. */
+export function surveyLayerFor(job, overlays) {
+  return {
+    jobId: job.id,
+    name: job.name,
+    orthophoto: overlays.orthophoto ? { url: orthophotoUrl(job.id), bounds: overlays.orthophoto.bounds } : null,
+    tileset: overlays.tileset && !overlays.tileset.path.startsWith('/')
+      ? { url: tilesetUrl(job.id, overlays.tileset.path), groundElevation: overlays.tileset.ground_elevation,
+          center: overlays.tileset.center }
+      : null,
+  };
+}

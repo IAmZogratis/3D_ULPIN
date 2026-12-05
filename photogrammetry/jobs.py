@@ -306,6 +306,18 @@ class JobManager:
             self._jobs.pop(job_id, None)
         shutil.rmtree(self._dir(job_id), ignore_errors=True)
 
+    def overlays(self, job_id: str) -> Dict[str, Any]:
+        """Overlay metadata; built on demand for jobs finished before overlays existed."""
+        result = self.result(job_id)
+        if "overlays" not in result:
+            from photogrammetry.overlays import build_overlays
+            jdir = self._dir(job_id)
+            result["overlays"] = build_overlays(products_from_dir(jdir / "odm"), jdir, result)
+            tmp = jdir / "buildings.json.tmp"
+            tmp.write_text(json.dumps(result, indent=2))
+            tmp.replace(jdir / "buildings.json")
+        return result["overlays"]
+
     def mark_published(self, job_id: str) -> Job:
         job = self.get(job_id)
         self._update(job, published=True)

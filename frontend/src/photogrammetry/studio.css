@@ -158,6 +158,9 @@ code { font-family: var(--font-mono); font-size: 12px; color: var(--cyan-bright)
   overflow: hidden; }
 .ps-map svg { width: 100%; height: 100%; display: block; }
 .ps-map.ps-empty { display: grid; place-items: center; color: var(--text-dim); }
+.ps-ortho { opacity: .9; }
+.ps-check { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); cursor: pointer; }
+.ps-check input { accent-color: var(--cyan); }
 .ps-fp { fill: rgba(56, 189, 248, .25); stroke: var(--cyan); cursor: pointer; vector-effect: non-scaling-stroke; }
 .ps-fp:hover { fill: rgba(56, 189, 248, .45); }
 .ps-fp-warn { fill: rgba(245, 158, 11, .25); stroke: var(--amber); }

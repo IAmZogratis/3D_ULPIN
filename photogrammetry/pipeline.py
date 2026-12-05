@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 from photogrammetry.geometry.building_extraction import ExtractionParams, extract_buildings
 from photogrammetry.geometry.vertical_slicer import VerticalPropertySlicer, generate_prototype_3d_id
 from photogrammetry.ingestion.odm_client import PRODUCT_PATHS, REQUIRED_PRODUCTS
+from photogrammetry.overlays import build_overlays
 from photogrammetry.validation.engine import TopologyValidationEngine
 
 METHOD = ("nDSM = DSM - DTM; pixels >= min height, not vegetation (excess green), smooth roof "
@@ -126,6 +127,7 @@ def process_products(products: Dict[str, Path], out_dir: str | Path, survey_id: 
                      for k, v in products.items()},
         "buildings": records,
     }
+    result["overlays"] = build_overlays(products, out_dir, result)
     (out_dir / "buildings.json").write_text(json.dumps(result, indent=2))
     (out_dir / "buildings.geojson").write_text(json.dumps(to_geojson(records)))
     return result

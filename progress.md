@@ -3250,3 +3250,30 @@ FIX — SECRETS, CORS, CONFIGURATION, AUDIT-LOG INTEGRITY, CRS HANDLING
 
 ### Status
 Complete.
+
+---
+
+## Entry 0092 — 2026-12-05 19:50 IST
+
+### Type
+FEATURE — DRONE SURVEYS ON THE GLOBE (orthophoto drape and 3D mesh)
+
+### Changes
+1. `photogrammetry/overlays.py`: per survey, the orthophoto warped to EPSG:4326 as a transparent PNG
+   (max 4096 px) with exact bounds; the ODM 3D Tiles path; survey centre and ground elevation.
+   Built in the pipeline; built on demand for older jobs; overlay failures never fail a job.
+2. API: `GET /jobs/{id}/overlays`, `/overlays/orthophoto.png`, `/tiles/{path}` (only files under
+   `odm/3d_tiles`, known 3D Tiles types, path traversal rejected).
+3. Standard profile now also produces 3D Tiles.
+4. Studio: orthophoto under the footprint map (toggle); "Publish to globe" passes the survey layers.
+5. Globe: survey orthophoto as an imagery layer, ODM mesh as a 3D tileset lifted by
+   (terrain height at the survey centre - survey ground elevation), because ODM heights follow the
+   photos' GPS altitude (MSL) and Cesium uses ellipsoid heights; "Drone Surveys" layer toggle;
+   published surveys restored after reload.
+
+### Tests
+`photogrammetry/tests/test_overlays.py`: warp to lon/lat with the right width, alpha, pipeline
+integration, tiles route incl. traversal attempts, on-demand overlays, bad input never raises.
+
+### Status
+Complete.

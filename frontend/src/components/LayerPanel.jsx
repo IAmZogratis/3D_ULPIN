@@ -9,6 +9,7 @@ const LAYER_DEFS = [
   { id: 'volumes',    label: 'Vertical Storey Slabs (Class L)', icon: '⬢', tag: 'STRATA', desc: 'Volumetric storey plates & strata division bands', color: '#818cf8' },
   { id: 'interior',   label: 'BIM Interior Layout (Class U & C)', icon: '◫', tag: 'openBIM',desc: 'As-built BIM units, corridors & stairwells', color: '#c084fc' },
   { id: 'underground',label: 'Subterranean & Utilities (Class T & I)', icon: '⊗', tag: 'GPR',   desc: 'Deep metro tunnels & underground utility networks', color: '#f43f5e' },
+  { id: 'surveys',    label: 'Drone Surveys (Orthophoto & Mesh)', icon: '◩', tag: 'UAV', desc: 'Your photogrammetry results: orthophoto drape and 3D mesh', color: '#22d3ee' },
   { id: 'shadows',    label: 'Sun & Shadow Analysis',    icon: '○', tag: 'SOLAR', desc: 'Real-time solar path & volumetric shadowing', color: '#facc15' },
 ];
 

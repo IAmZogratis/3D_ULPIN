@@ -137,7 +137,7 @@ Run one of them. Both listen on `127.0.0.1:3000`; point the API elsewhere with `
 | Profile | For | Surfaces | Mesh / 3D Tiles | RAM for 100 x 12 MP photos |
 |---|---|---|---|---|
 | `lite` | Laptops, integrated graphics | 20 cm DEM, 10 cm orthophoto | no / no | ~4 GB |
-| `standard` | Most desktops | 10 cm DEM, 5 cm orthophoto | yes / no | ~7 GB |
+| `standard` | Most desktops | 10 cm DEM, 5 cm orthophoto | yes / yes | ~7 GB |
 | `high` | Workstations | 5 cm DEM, 3 cm orthophoto | yes / yes | ~15 GB |
 | `ultra` | Servers, GPU workers | 2.5 cm DEM, 2 cm orthophoto, classified point cloud | yes / yes | ~34 GB |
 
@@ -197,7 +197,21 @@ have to upload hundreds of megabytes through the browser. Limits: `ULPIN_MAX_PHO
 `ULPIN_MAX_PHOTO_MB` (default 80). Large uploads are spooled to `TMPDIR`; point it at a disk, not a
 RAM-backed `/tmp`.
 
-### D. Limits to state honestly
+### D. Seeing a survey on the globe
+
+Every finished job gets web overlays (`GET /api/drone/jobs/<id>/overlays`):
+
+- the orthophoto warped to EPSG:4326 as a transparent PNG (`.../overlays/orthophoto.png`), shown
+  under the footprints in the studio and draped on the globe;
+- the OpenDroneMap 3D Tiles mesh (`.../tiles/...`, standard profile and up), loaded into Cesium.
+
+ODM heights follow the photos' GPS altitude, usually above mean sea level, while Cesium uses
+ellipsoid heights; the difference (the geoid undulation) is tens of metres: roughly -85 m around Bengaluru, -33 m in
+Ohio. The viewer samples the terrain at the survey centre and lifts the mesh so the survey's ground
+sits on it. "Publish to globe" in the studio adds both layers; the **Drone Surveys** entry in Layers
+toggles them, and published surveys return after a reload.
+
+### E. Limits to state honestly
 
 - Footprints are roof outlines seen from above; eaves overhang the walls.
 - Floor counts are inferred from height (4 m ground floor, 3 m above) unless a plan supplies them.

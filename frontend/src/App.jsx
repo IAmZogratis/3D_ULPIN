@@ -15,6 +15,7 @@ import OpenAPISandboxModal from './components/OpenAPISandboxModal.jsx';
 import CadastreExportModal from './components/CadastreExportModal.jsx';
 import PhotogrammetryPage  from './components/PhotogrammetryPage.jsx';
 import { QUALITY_PRESETS, detectQuality, resolveQuality, saveQualityChoice } from './utils/graphicsQuality.js';
+import { getJobOverlays, listJobs, surveyLayerFor } from './photogrammetry/api.js';
 import { getBuildings, getParcels, getAllPilotDataAsync, ALL_FALLBACK_PARCELS } from './mock/api.js';
 
 // Without a Cesium ion token the globe falls back to keyless imagery and flat
@@ -57,6 +58,7 @@ const DEFAULT_LAYERS = {
   interior:    true,
   volumes:     true,
   underground: true,
+  surveys:     true,
 };
 
 // City intro info shown on city change
@@ -102,6 +104,24 @@ export default function App() {
   const [selectedBuilding, setSelected]   = useState(null);
   const [layers, setLayers]               = useState(DEFAULT_LAYERS);
   const [quality, setQuality]             = useState(INITIAL_QUALITY);
+  // Drone surveys shown on the globe (orthophoto drape + 3D mesh), one per job.
+  const [surveyLayers, setSurveyLayers]   = useState([]);
+  const addSurveyLayer = useCallback((survey) => {
+    if (!survey) return;
+    setSurveyLayers(prev => [survey, ...prev.filter(s => s.jobId !== survey.jobId)]);
+  }, []);
+
+  // Published surveys come back after a reload (the backend keeps them).
+  useEffect(() => {
+    let live = true;
+    listJobs().then(async (jobs) => {
+      const published = jobs.filter(j => j.published && j.status === 'COMPLETED');
+      const layers = await Promise.all(published.map(j =>
+        getJobOverlays(j.id).then(o => surveyLayerFor(j, o)).catch(() => null)));
+      if (live) setSurveyLayers(layers.filter(Boolean));
+    }).catch(() => { /* backend offline: nothing to restore */ });
+    return () => { live = false; };
+  }, []);
 
   // User picked a graphics preset (or Auto): remember it, apply it live, and
   // switch the heavy layers to that preset's defaults.
@@ -203,8 +223,9 @@ export default function App() {
 
   // Jump from a photogrammetry result to the 3D globe. `siblings` are the other
   // buildings of the same survey, so the whole survey appears, not just one.
-  const handleFlyToBuilding = useCallback((bld, siblings = []) => {
+  const handleFlyToBuilding = useCallback((bld, siblings = [], survey = null) => {
     if (!bld) return;
+    addSurveyLayer(survey);
     const targetCity = bld.city || 'bengaluru';
     if (city !== targetCity) {
       setCity(targetCity);
@@ -218,7 +239,7 @@ export default function App() {
     setShowLanding(false);
     setShowPhotogrammetryPage(false);
     setSidebarCollapsed(false);
-  }, [city]);
+  }, [city, addSurveyLayer]);
 
   // Reset selection & synchronize cached data when switching to a different city during render
   const [prevCity, setPrevCity] = useState(city);
@@ -402,6 +423,7 @@ export default function App() {
               onCameraControlsReady={handleCameraControlsReady}
               quality={quality.id}
               paused={showPhotogrammetryPage}
+              surveys={surveyLayers}
             />
           </Suspense>
         )}

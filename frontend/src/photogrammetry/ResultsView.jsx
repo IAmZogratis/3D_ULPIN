@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import FootprintMap from './FootprintMap.jsx';
-import { geojsonUrl, getAppBuildings, getJobResult, publishJob, reextractJob } from './api.js';
+import {
+  geojsonUrl, getAppBuildings, getJobOverlays, getJobResult, orthophotoUrl, publishJob, reextractJob, surveyLayerFor,
+} from './api.js';
 import { statusTone } from './format.js';
 
 const SORTS = {
@@ -21,6 +23,16 @@ export default function ResultsView({ job, onFlyToBuilding, onJobChanged }) {
   const [minHeight, setMinHeight] = useState(job.extraction?.min_height_m ?? 2.5);
   const [minArea, setMinArea] = useState(job.extraction?.min_area_m2 ?? 30);
   const [busy, setBusy] = useState('');
+
+  const [overlays, setOverlays] = useState(null);
+  const [showOrtho, setShowOrtho] = useState(true);
+  useEffect(() => {
+    let live = true;
+    getJobOverlays(job.id).then(o => live && setOverlays(o)).catch(() => live && setOverlays({}));
+    return () => { live = false; };
+  }, [job.id]);
+  const backdrop = useMemo(() => (showOrtho && overlays?.orthophoto
+    ? { url: orthophotoUrl(job.id), bounds: overlays.orthophoto.bounds } : null), [showOrtho, overlays, job.id]);
 
   useEffect(() => {
     let live = true;
@@ -61,7 +73,8 @@ export default function ResultsView({ job, onFlyToBuilding, onJobChanged }) {
       onJobChanged?.();
       const appBuildings = await getAppBuildings(job.city);
       const target = appBuildings.find(b => b.building_id === (buildingId || buildings[0]?.building_id));
-      if (target) onFlyToBuilding?.(target, appBuildings.filter(b => b.photogrammetry_job === job.id));
+      const survey = overlays ? surveyLayerFor(job, overlays) : null;
+      if (target) onFlyToBuilding?.(target, appBuildings.filter(b => b.photogrammetry_job === job.id), survey);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -84,7 +97,17 @@ export default function ResultsView({ job, onFlyToBuilding, onJobChanged }) {
 
       <div className="ps-results-grid">
         <div>
-          <FootprintMap buildings={buildings} selectedId={selectedId} onSelect={setSelectedId} />
+          <FootprintMap buildings={buildings} selectedId={selectedId} onSelect={setSelectedId}
+                        backdrop={backdrop} height={420} />
+          <div className="ps-row ps-between ps-small">
+            {overlays?.orthophoto ? (
+              <label className="ps-check">
+                <input type="checkbox" checked={showOrtho} onChange={e => setShowOrtho(e.target.checked)} />
+                Orthophoto
+              </label>
+            ) : <span className="ps-dim">{overlays ? 'No orthophoto' : 'Loading orthophoto…'}</span>}
+            <span className="ps-dim">{overlays?.tileset ? '3D mesh available on the globe' : 'No 3D mesh (profile without 3D Tiles)'}</span>
+          </div>
           <p className="ps-dim ps-small">
             Footprints are roof outlines from the DSM; floors are inferred from height. Derived
             geometry for review, not legal boundaries. CRS {result.stats.crs}.
