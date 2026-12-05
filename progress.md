@@ -3183,3 +3183,35 @@ recommended, High/Ultra flagged too heavy for a 15 GB worker) and Tools (EPSG:32
 
 ### Status
 Complete.
+
+---
+
+## Entry 0090 — 2026-12-05 19:20 IST
+
+### Type
+CHANGE — GRAPHICS QUALITY PRESETS FOR THE 3D GLOBE (low / balanced / high / ultra, auto-detect)
+
+### Context
+Quality was a hidden `?quality=balanced` URL switch with two presets; weak GPUs had no way in the
+UI to lighten the globe, and the Google 3D mesh always downloaded.
+
+### Changes
+1. `frontend/src/utils/graphicsQuality.js`: four presets; auto-detection from the WebGL renderer,
+   device memory and cores (software -> Low, integrated/mobile -> Balanced, dedicated -> High; Ultra
+   only by choice); URL > saved choice > auto; live application to the viewer (resolution scale,
+   MSAA, HDR, FXAA, globe SSE and cache, water, atmosphere, Google tileset SSE and cache).
+2. `GraphicsMenu` next to Layers: Auto (with the detection reason) + four presets, average frame
+   time, remembered per device; switching also sets the preset's default heavy layers.
+3. `CesiumViewer`: reads the live preset; Google 3D Tiles load only when their layer is on (Low does
+   not download them); new props `quality` and `paused`; rendering pauses while the full-screen
+   photogrammetry studio is open (it was drawing an invisible globe).
+4. `npm test` (node --test) with detection and preset tests; frontend README replaced (was the Vite
+   template).
+
+### Verification
+Playwright (SwiftShader): Auto resolved to Low with the software-rendering reason; switching to High
+live changed MSAA 1 -> 2, HDR off -> on, globe SSE -> 8, and saved the choice. `npm test` 7/7,
+`oxlint` clean, `vite build` passes.
+
+### Status
+Complete.
