@@ -221,7 +221,33 @@ Ohio. The viewer samples the terrain at the survey centre and lifts the mesh so 
 sits on it. "Publish to globe" in the studio adds both layers; the **Drone Surveys** entry in Layers
 toggles them, and published surveys return after a reload.
 
-### E. Limits to state honestly
+### E. Measured on real data
+
+OpenDroneMap's Toledo set (87 DJI photos, two cameras, ~120 m, 5 cm GSD; a hall, three houses, a
+garage, a forest edge and autumn trees):
+
+| Extractor version | Detections | Real buildings | Trees |
+|---|---|---|---|
+| DSM height + green test + DSM roughness | 28 | 6 | 22 |
+| + point-cloud height spread | 19 | 5 (+1 merged with a tree) | 14 |
+| + orthophoto texture, canopy limit 20 % | **6** | **6** | **0** |
+
+Why: ODM smooths its DSM (51-pixel filter), so tree crowns are as smooth as roofs there; autumn
+leaves are not green; and ODM's point classifier labelled most of the forest as "building". What
+separates them is the photo (roof texture median 7–13 vs 15–37 for crowns, 0–255 scale) and the
+raw point cloud (share of 1 m cells whose non-ground points spread over 0.5 m: ≤ 15 % on roofs,
+19–83 % on crowns). Remaining misses: the bottom house comes out in two pieces where trees overhang
+it, and the north house's lower east wing is not found. Heights are p90 of DSM − DTM: 3.6–6.6 m for
+these one- and two-storey buildings.
+
+Memory: ODM's defaults (feature quality high, point cloud medium) on these 87 × 12 MP photos peaked
+at 6.5 GB (meshing), in line with the `standard` estimate.
+
+Recovering a run without DEMs: restart the ODM task with `rerun-from: odm_georeferencing` (not
+`odm_dem`) and `dsm`/`dtm` on. Ground points are classified in the georeferencing stage; starting
+later leaves no ground points and the DTM step allocates an empty-extent raster and is killed.
+
+### F. Limits to state honestly
 
 - Footprints are roof outlines seen from above; eaves overhang the walls.
 - Floor counts are inferred from height (4 m ground floor, 3 m above) unless a plan supplies them.
