@@ -3612,3 +3612,20 @@ the correct values are not known. A ledger database created earlier keeps its ol
 
 ### Status
 Complete.
+
+## Entry 0105 — 2026-12-06 IST
+
+### Request
+Restore the landing page design from before the Nov 21 restyle, which replaced it with a plain look.
+
+### Changes
+LandingPage.jsx restored from 1e3dd8f (PRODUCTION branch): Syne display type, starfield, white pill
+Launch button, round globe badge. Kept from later work: lazy-loaded globe, and the factual stats
+(UAV / ISO 19152 / 4 pilot cities) instead of "< 0.05 m" and "100% watertight". Added a phone layout
+(globe behind the text, stats wrap) and stopped the stat labels squeezing on mid-size screens.
+
+### Verification
+Screenshots at 1440x900, 1024x700 and 390x844; Launch enters the app; lint, 10 frontend tests and build pass.
+
+### Status
+Complete.
