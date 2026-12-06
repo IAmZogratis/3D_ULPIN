@@ -108,8 +108,11 @@ export function detectQuality(gpu = readGpuInfo(), nav = typeof navigator !== 'u
   if (mobile || /mali|adreno|powervr|apple gpu/.test(r)) {
     return { id: 'balanced', reason: `mobile GPU (${gpu.renderer})` };
   }
-  if (/intel|uhd|iris|hd graphics|vega \d+ graphics|radeon\(tm\) graphics|radeon graphics/.test(r)) {
-    return { id: 'balanced', reason: `integrated GPU (${gpu.renderer})` };
+  // Older integrated GPUs (Intel HD/UHD 6xx and earlier, Vega iGPUs) struggle at High. Current
+  // ones (Intel Arc and Iris Xe, Radeon 680M/780M, Apple M) run it well, so they keep High,
+  // which is what every device used before the presets existed.
+  if (/\b(uhd|hd) graphics\b|vega \d+ graphics/.test(r) && !/arc|iris/.test(r)) {
+    return { id: 'balanced', reason: `older integrated GPU (${gpu.renderer})` };
   }
   if ((memory && memory <= 4) || cores <= 4) {
     return { id: 'balanced', reason: `${memory ? `${memory} GB memory, ` : ''}${cores} CPU cores` };

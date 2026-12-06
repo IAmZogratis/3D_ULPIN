@@ -3629,3 +3629,31 @@ Screenshots at 1440x900, 1024x700 and 390x844; Launch enters the app; lint, 10 f
 
 ### Status
 Complete.
+
+## Entry 0106 — 2026-12-06 IST
+
+### Request
+Globe quality dropped compared with before the photogrammetry/quality work; restore it.
+
+### Root causes
+1. Google Photorealistic 3D Tiles never appeared. The "already loading" guard was a ref that outlived
+   the viewer: when the viewer was created a second time (React StrictMode in dev, or any remount),
+   the new viewer saw the old viewer's request in flight and skipped loading. The globe then showed
+   only the base imagery: blurry from orbit, flat in cities, with OSM boxes instead of the mesh.
+2. Auto-detection put every integrated GPU on Balanced (capped resolution, no MSAA/HDR). Before
+   the presets existed every device ran what is now High; Intel Arc (the maintainer's laptop),
+   Iris Xe and Radeon 680M/780M handle it.
+3. Locally the Cesium token was missing (it is now env-only), so ion terrain, imagery and Google
+   tiles were all off. Fixed by setting VITE_CESIUM_ION_TOKEN in frontend/.env (not committed).
+
+### Changes
+CesiumViewer: the loading guard is per viewer; the tileset ref is cleared when its viewer is
+destroyed. graphicsQuality: only older integrated GPUs (Intel HD/UHD, Vega iGPUs) default to
+Balanced; tests cover both groups.
+
+### Verification
+Same token, GPU-rendered Chromium on Intel Arc 140V: orbit and Bengaluru views match the original
+code (High, Google tileset streaming, 76 tiles selected in orbit). Lint, 11 frontend tests, build pass.
+
+### Status
+Complete.
