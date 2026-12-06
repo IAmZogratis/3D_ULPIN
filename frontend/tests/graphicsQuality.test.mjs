@@ -15,10 +15,17 @@ test('no WebGL gets Low', () => {
   assert.equal(detectQuality(null, nav()).id, 'low');
 });
 
-test('integrated and mobile GPUs get Balanced', () => {
+test('older integrated and mobile GPUs get Balanced', () => {
   assert.equal(detectQuality(gpu('ANGLE (Intel, Intel(R) UHD Graphics 620, D3D11)'), nav()).id, 'balanced');
-  assert.equal(detectQuality(gpu('AMD Radeon(TM) Graphics'), nav()).id, 'balanced');
+  assert.equal(detectQuality(gpu('ANGLE (Intel, Intel(R) HD Graphics 520, D3D11)'), nav()).id, 'balanced');
   assert.equal(detectQuality(gpu('Adreno (TM) 740'), nav({ userAgent: 'Android 14; Mobile' })).id, 'balanced');
+});
+
+test('current integrated GPUs keep High', () => {
+  for (const r of ['Mesa Intel(R) Arc(tm) Graphics (LNL)', 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics, D3D11)',
+                   'AMD Radeon(TM) Graphics', 'AMD Radeon 780M Graphics']) {
+    assert.equal(detectQuality(gpu(r), nav()).id, 'high', r);
+  }
 });
 
 test('dedicated GPUs get High, never Ultra', () => {

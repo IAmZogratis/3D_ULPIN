@@ -753,7 +753,6 @@ export default function CesiumViewer({
   const entityMapRef         = useRef({});
   const googleOkRef          = useRef(null); // null = loading, true = ok, false = failed
   const googleInitRef        = useRef(null); // starts the Google tileset on demand
-  const googleLoadingRef     = useRef(false);
   const mountTimeRef         = useRef(0); // set to performance.now() on mount for prewarm guard
   // Latest props mirrored into refs so effects can read them without re-running
   const layersRef            = useRef(layers);
@@ -1316,6 +1315,7 @@ export default function CesiumViewer({
     const removePreRender = { removeEventListener: () => { if (spinRafId) cancelAnimationFrame(spinRafId); } };
 
     let isCancelled = false;
+    let googleLoading = false;     // Google 3D Tiles request in flight for this viewer
 
     // ── Google Photorealistic 3D Tiles ── Ion Asset 2275207 ─────────────────────
     // Dataset  : Google Maps Platform 3D Photogrammetry Mesh
@@ -1395,9 +1395,11 @@ export default function CesiumViewer({
     // Google 3D Tiles are the heaviest layer. Presets that start with them off
     // (Low) do not download them at all until the user turns the layer on.
     googleInitRef.current = () => {
-      if (googleLoadingRef.current || googleTilesetRef.current) return Promise.resolve();
-      googleLoadingRef.current = true;
-      return initGoogle3DTiles().finally(() => { googleLoadingRef.current = false; });
+      // The guard is per viewer: a viewer created again (React StrictMode, remount) must load
+      // its own tileset, even while the destroyed viewer's request is still in flight.
+      if (googleLoading || googleTilesetRef.current) return Promise.resolve();
+      googleLoading = true;
+      return initGoogle3DTiles().finally(() => { googleLoading = false; });
     };
     const googleStart = (layers.google3d ?? Q.google3d) ? googleInitRef.current() : Promise.resolve();
     googleStart.then(() => {
@@ -1588,6 +1590,7 @@ export default function CesiumViewer({
 
     return () => {
       isCancelled = true;
+      googleTilesetRef.current = null;   // belonged to this viewer, destroyed with it
       if (resumeTimer) clearTimeout(resumeTimer);
       if (hoverRaf) cancelAnimationFrame(hoverRaf);
       canvas.removeEventListener('pointerdown', startInteraction);
